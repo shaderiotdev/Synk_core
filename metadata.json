@@ -1,0 +1,6 @@
+{
+  "name": "LINN | Intelligent Irrigation Controllers",
+  "description": "LINN builds offline-first intelligent irrigation controllers for farms, greenhouses, landscapes and water-management systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
