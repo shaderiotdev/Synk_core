@@ -10,6 +10,7 @@ import {
   Earth,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { IconBadge } from './IconBadge';
 
 const HUBS = [
   { id: 'in', name: 'India', status: 'Home market', x: 70, y: 55 },
@@ -170,11 +171,10 @@ export const DistributorMap: React.FC = () => {
             return (
               <div
                 key={benefit.title}
-                className="rounded-2xl border border-background/10 bg-background/5 p-6 hover:bg-background/10 transition-colors"
+                tabIndex={0}
+                className="card-interactive group rounded-2xl border border-background/10 bg-background/5 p-6 hover:bg-background/10 transition-colors cursor-default"
               >
-                <div className="h-10 w-10 rounded-xl bg-background/10 flex items-center justify-center text-secondary mb-4">
-                  <Icon className="h-5 w-5" />
-                </div>
+                <IconBadge icon={Icon} className="mb-4" />
                 <h3 className="text-lg font-semibold text-background mb-2">
                   {benefit.title}
                 </h3>

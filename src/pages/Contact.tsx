@@ -10,6 +10,7 @@ import {
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
+import { IconBadge } from '../components/IconBadge';
 
 const CONTACT_JUMPS = [
   {
@@ -75,9 +76,9 @@ export const Contact: React.FC = () => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all cursor-pointer"
+                className="card-interactive group rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all cursor-pointer"
               >
-                <Icon className="h-6 w-6 text-primary mb-5" />
+                <IconBadge icon={Icon} className="mb-5" />
                 <h3 className="text-xl font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>
@@ -107,12 +108,12 @@ export const Contact: React.FC = () => {
               Talk to the LINN team.
             </h2>
             <div className="space-y-4 text-foreground">
-              <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-primary" />
+              <div className="flex items-center gap-3 group">
+                <IconBadge icon={MapPin} size="sm" />
                 <span>Bangalore, India</span>
               </div>
-              <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-primary" />
+              <div className="flex items-center gap-3 group">
+                <IconBadge icon={Mail} size="sm" />
                 <a
                   className="hover:underline transition-colors"
                   href="mailto:hello@linnagro.com"
@@ -120,8 +121,8 @@ export const Contact: React.FC = () => {
                   hello@linnagro.com
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <Globe className="h-5 w-5 text-primary" />
+              <div className="flex items-center gap-3 group">
+                <IconBadge icon={Globe} size="sm" />
                 <span>linnagro.com</span>
               </div>
             </div>

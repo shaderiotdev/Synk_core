@@ -9,6 +9,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { IconBadge } from './IconBadge';
 
 const CAPABILITIES = [
   {
@@ -91,22 +92,17 @@ export const CapabilitiesGrid: React.FC = () => {
                 onClick={() => setActiveId(isActive ? null : id)}
                 style={{ animationDelay: `${idx * 60}ms` }}
                 className={cn(
-                  'animate-fade-in text-left rounded-2xl border p-7 transition-all duration-500 cursor-pointer',
+                  'group animate-fade-in text-left rounded-2xl border p-7 transition-all duration-500 cursor-pointer',
                   isActive
                     ? 'border-primary bg-primary/5 shadow-lg'
                     : 'border-border bg-background hover:border-primary/40 hover:-translate-y-1'
                 )}
               >
-                <div
-                  className={cn(
-                    'h-12 w-12 rounded-xl flex items-center justify-center mb-5 transition-all duration-500',
-                    isActive
-                      ? 'bg-primary text-primary-foreground scale-105'
-                      : 'bg-muted text-muted-foreground'
-                  )}
-                >
-                  <Icon className="h-5 w-5" />
-                </div>
+                <IconBadge
+                  icon={Icon}
+                  active={isActive}
+                  className="mb-5"
+                />
 
                 <h3 className="text-lg font-semibold mb-2 text-foreground">{title}</h3>
                 <p className="text-sm text-muted-foreground">{short}</p>

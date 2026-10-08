@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Droplets, Timer, Cpu, Check, X, Minus } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { IconBadge } from './IconBadge';
 
 const CRITERIA = [
   'Responds to real soil conditions',
@@ -82,7 +83,7 @@ export const ComparisonTable: React.FC = () => {
                 onMouseEnter={() => setSelectedId(item.id)}
                 style={{ animationDelay: `${idx * 90}ms` }}
                 className={cn(
-                  'animate-fade-in text-left rounded-2xl border p-8 transition-all duration-500 cursor-pointer',
+                  'group animate-fade-in text-left rounded-2xl border p-8 transition-all duration-500 cursor-pointer',
                   isSelected
                     ? 'border-primary bg-background shadow-xl md:-translate-y-2'
                     : 'border-border bg-background/60 hover:border-primary/40',
@@ -90,16 +91,7 @@ export const ComparisonTable: React.FC = () => {
                 )}
               >
                 <div className="flex items-center justify-between mb-6">
-                  <div
-                    className={cn(
-                      'h-12 w-12 rounded-xl flex items-center justify-center transition-colors duration-500',
-                      isSelected
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted text-muted-foreground'
-                    )}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </div>
+                  <IconBadge icon={Icon} active={isSelected} />
                   {item.featured && (
                     <span className="text-xs uppercase tracking-wider text-primary border border-primary/30 rounded-full px-3 py-1">
                       Recommended

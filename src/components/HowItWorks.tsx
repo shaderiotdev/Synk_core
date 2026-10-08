@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CloudSun, Cpu, Droplets, Waves, Sprout, Wifi, WifiOff } from 'lucide-react';
+import { IconBadge } from './IconBadge';
 
 const STEPS = [
   {
@@ -114,31 +115,18 @@ export const HowItWorks: React.FC = () => {
                       setActiveStep(idx);
                     }}
                     onBlur={() => setIsPaused(false)}
-                    className={`w-full text-left rounded-3xl border p-6 transition-all duration-500 ${
+                    className={`group w-full text-left rounded-3xl border p-6 transition-all duration-500 cursor-pointer ${
                       isCurrent
                         ? 'border-primary/40 bg-background shadow-[0_24px_60px_-30px_hsl(var(--primary)/0.6)] -translate-y-1'
                         : 'border-border bg-background/60 hover:border-primary/30'
                     }`}
                   >
                     <div className="flex items-center gap-3 mb-5">
-                      <span
-                        className={`relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-500 ${
-                          isPassedOrCurrent
-                            ? offlineMode
-                              ? 'bg-accent/20 text-foreground'
-                              : 'bg-primary text-primary-foreground'
-                            : 'bg-muted text-muted-foreground'
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                        {isCurrent && (
-                          <span
-                            className={`absolute inset-0 rounded-2xl animate-ping opacity-40 ${
-                              offlineMode ? 'bg-accent' : 'bg-primary'
-                            }`}
-                          />
-                        )}
-                      </span>
+                      <IconBadge
+                        icon={Icon}
+                        active={isPassedOrCurrent}
+                        size="md"
+                      />
                       <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                         Step {idx + 1}
                       </span>

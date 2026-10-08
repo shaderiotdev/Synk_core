@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, Mail, FlaskConical, Handshake, CheckCircle2 } from 'lucide-react';
+import { IconBadge } from './IconBadge';
 
 const PIONEER_BENEFITS = [
   {
@@ -71,9 +72,10 @@ export const PioneerProgram: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-sm"
+                  tabIndex={0}
+                  className="card-interactive group rounded-2xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-sm cursor-default"
                 >
-                  <Icon className="h-5 w-5 text-primary mb-3" />
+                  <IconBadge icon={Icon} className="mb-3" />
                   <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {item.desc}

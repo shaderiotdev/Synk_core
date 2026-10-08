@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Zap, Plug, MonitorSmartphone, Usb, Cpu } from 'lucide-react';
+import { IconBadge } from './IconBadge';
 
 const HOTSPOTS = [
   {
@@ -145,9 +146,7 @@ export const HardwareExplorer: React.FC = () => {
               className="animate-fade-in rounded-3xl border border-border bg-background p-8 shadow-[0_30px_70px_-40px_hsl(var(--primary)/0.5)] mb-6"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-                  <activeHotspot.icon className="h-5 w-5" />
-                </span>
+                <IconBadge icon={activeHotspot.icon} active={true} />
                 <h3 className="text-xl font-semibold text-foreground">
                   {activeHotspot.label}
                 </h3>
@@ -176,15 +175,11 @@ export const HardwareExplorer: React.FC = () => {
                       }}
                       onBlur={() => setIsPaused(false)}
                       onClick={() => setSelectedIndex(idx)}
-                      className={`w-full h-full text-left px-5 py-4 flex items-center gap-3 transition-colors duration-300 ${
+                      className={`group w-full h-full text-left px-5 py-4 flex items-center gap-3 transition-colors duration-300 cursor-pointer ${
                         isSelected ? 'bg-primary/10' : 'bg-background hover:bg-muted/50'
                       }`}
                     >
-                      <Icon
-                        className={`h-4 w-4 flex-shrink-0 transition-colors ${
-                          isSelected ? 'text-primary' : 'text-muted-foreground'
-                        }`}
-                      />
+                      <IconBadge icon={Icon} active={isSelected} size="sm" />
                       <span className="text-sm font-medium text-foreground">
                         {hotspot.label}
                       </span>

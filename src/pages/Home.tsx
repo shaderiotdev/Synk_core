@@ -30,6 +30,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import { Layout } from '../components/Layout';
+import { IconBadge } from '../components/IconBadge';
 import { IrrigationFlow } from '../components/IrrigationFlow';
 import { LiveTelemetryWidget } from '../components/LiveTelemetryWidget';
 import { HowItWorks } from '../components/HowItWorks';
@@ -233,7 +234,7 @@ export const Home: React.FC = () => {
                 </Link>
                 <Link
                   to="/contact#pioneer-program"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-7 text-base font-medium text-foreground transition-colors hover:bg-muted"
+                  className="btn-nav inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-7 text-base font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   Join Pioneer Program
                 </Link>
@@ -282,10 +283,8 @@ export const Home: React.FC = () => {
             ].map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={idx} className="flex items-center gap-3">
-                  <span className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <Icon className="h-5 w-5 text-primary" />
-                  </span>
+                <div key={idx} tabIndex={0} className="group flex items-center gap-3 cursor-default">
+                  <IconBadge icon={Icon} size="md" />
                   <span className="text-sm font-semibold text-foreground">
                     {item.label}
                   </span>
@@ -357,7 +356,7 @@ export const Home: React.FC = () => {
                 </Link>
                 <Link
                   to="/contact#pioneer-program"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-base font-medium text-foreground hover:bg-muted transition-colors"
+                  className="btn-nav inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-base font-medium text-foreground hover:bg-muted transition-colors"
                 >
                   Join Pioneer Program
                 </Link>
@@ -385,11 +384,10 @@ export const Home: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-md transition-all"
+                  tabIndex={0}
+                  className="card-interactive group rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-md transition-all cursor-default"
                 >
-                  <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                    <Icon className="h-6 w-6 text-primary" />
-                  </div>
+                  <IconBadge icon={Icon} className="mb-6" />
                   <h3 className="text-xl font-semibold text-foreground mb-2">
                     {item.title}
                   </h3>
@@ -479,9 +477,10 @@ export const Home: React.FC = () => {
               return (
                 <div
                   key={feat.title}
-                  className="rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-sm transition-all"
+                  tabIndex={0}
+                  className="card-interactive group rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-sm transition-all cursor-default"
                 >
-                  <Icon className="h-6 w-6 text-primary mb-4" />
+                  <IconBadge icon={Icon} className="mb-4" />
                   <h3 className="text-xl font-semibold text-foreground mb-2">
                     {feat.title}
                   </h3>
@@ -661,7 +660,8 @@ export const Home: React.FC = () => {
               return (
                 <div
                   key={tier.name}
-                  className={`rounded-3xl border p-8 flex flex-col justify-between transition-all ${
+                  tabIndex={0}
+                  className={`card-interactive group rounded-3xl border p-8 flex flex-col justify-between transition-all cursor-default ${
                     tier.flagship
                       ? 'bg-foreground text-background border-foreground'
                       : 'bg-card border-border hover:border-primary/40'
@@ -669,7 +669,7 @@ export const Home: React.FC = () => {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <Icon className={`h-6 w-6 ${tier.flagship ? 'text-secondary' : 'text-primary'}`} />
+                      <IconBadge icon={Icon} active={tier.flagship} />
                       <span
                         className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${
                           tier.active
@@ -741,7 +741,7 @@ export const Home: React.FC = () => {
           </p>
           <Link
             to="/technology"
-            className="inline-flex h-12 items-center justify-center rounded-xl bg-background px-7 text-base font-medium text-foreground shadow hover:bg-background/90 transition-colors"
+            className="btn-nav inline-flex h-12 items-center justify-center rounded-xl bg-background px-7 text-base font-medium text-foreground shadow hover:bg-background/90 transition-colors"
           >
             Explore our technology <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
@@ -831,11 +831,10 @@ export const Home: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-border bg-card p-5 flex items-start gap-4"
+                    tabIndex={0}
+                    className="card-interactive group rounded-2xl border border-border bg-card p-5 flex items-start gap-4 cursor-default"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                      <Icon className="h-4 w-4 text-primary" />
-                    </div>
+                    <IconBadge icon={Icon} className="shrink-0" />
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">
                         {item.title}

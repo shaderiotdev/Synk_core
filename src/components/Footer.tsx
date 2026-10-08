@@ -16,6 +16,7 @@ import {
   Instagram,
   CheckCircle2,
 } from 'lucide-react';
+import { IconBadge } from './IconBadge';
 
 const FOOTER_GROUPS = [
   {
@@ -108,24 +109,24 @@ export const Footer: React.FC = () => {
             </p>
 
             <div className="space-y-2.5 text-sm text-background/70">
-              <div className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-secondary" />
+              <div className="flex items-center gap-2.5 group">
+                <IconBadge icon={MapPin} size="sm" />
                 <span>Bangalore, India</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-secondary" />
+              <div className="flex items-center gap-2.5 group">
+                <IconBadge icon={Mail} size="sm" />
                 <a href="mailto:hello@linnagro.com" className="hover:text-background transition-colors">
                   hello@linnagro.com
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-secondary" />
+              <div className="flex items-center gap-2.5 group">
+                <IconBadge icon={Phone} size="sm" />
                 <a href="tel:+918000000000" className="hover:text-background transition-colors">
                   +91 80 0000 0000
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 text-secondary" />
+              <div className="flex items-center gap-2.5 group">
+                <IconBadge icon={Globe} size="sm" />
                 <span>linnagro.com</span>
               </div>
             </div>
@@ -193,10 +194,8 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3">
               {CERTIFICATIONS.map(({ label, Icon }) => (
-                <li key={label} className="flex items-center gap-3 text-sm text-background/70">
-                  <span className="h-8 w-8 rounded-lg border border-background/15 flex items-center justify-center">
-                    <Icon className="h-4 w-4 text-secondary" />
-                  </span>
+                <li key={label} tabIndex={0} className="flex items-center gap-3 text-sm text-background/70 group cursor-default">
+                  <IconBadge icon={Icon} size="sm" />
                   {label}
                 </li>
               ))}

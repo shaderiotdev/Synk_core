@@ -11,6 +11,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { IconBadge } from './IconBadge';
 
 interface NodeItem {
   id: string;
@@ -160,21 +161,16 @@ export const EcosystemTopology: React.FC = () => {
                     opacity: isCloudDimmed ? 0.35 : 1,
                   }}
                 >
-                  <div className="flex flex-col items-center gap-2 text-center">
+                  <div className="group flex flex-col items-center gap-2 text-center cursor-default">
                     <div className="relative">
                       {isPulsing && (
                         <span className="absolute inset-0 rounded-2xl bg-primary/25 animate-ping" />
                       )}
-                      <div
-                        className={cn(
-                          'relative h-11 w-11 md:h-14 md:w-14 rounded-2xl border flex items-center justify-center bg-background transition-all duration-500 shadow-sm',
-                          node.id === 'controller'
-                            ? 'border-primary bg-primary/10 text-primary scale-110 shadow-md ring-2 ring-primary/20'
-                            : 'border-border text-foreground hover:border-primary/50'
-                        )}
-                      >
-                        <Icon className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-                      </div>
+                      <IconBadge
+                        icon={Icon}
+                        active={node.id === 'controller'}
+                        size="lg"
+                      />
                     </div>
                     <div>
                       <p className="text-xs md:text-sm font-semibold text-foreground whitespace-nowrap">

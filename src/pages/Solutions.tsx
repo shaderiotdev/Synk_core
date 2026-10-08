@@ -3,6 +3,7 @@ import { House, Trees, Building, Sprout, Building2, Wheat } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
+import { IconBadge } from '../components/IconBadge';
 
 const SOLUTIONS = [
   {
@@ -105,12 +106,11 @@ export const Solutions: React.FC = () => {
             return (
               <div
                 key={sol.title}
-                className="group rounded-3xl border border-border bg-card p-8 md:p-10 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all"
+                tabIndex={0}
+                className="card-interactive group rounded-3xl border border-border bg-card p-8 md:p-10 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all cursor-default"
               >
                 <div className="flex items-start justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
-                    <Icon className="h-5 w-5 text-primary group-hover:text-primary-foreground transition-colors" />
-                  </div>
+                  <IconBadge icon={Icon} />
                 </div>
 
                 <h2 className="text-2xl font-semibold text-foreground mb-6">

@@ -11,6 +11,7 @@ import {
   CloudRain,
   Clock,
 } from 'lucide-react';
+import { IconBadge } from './IconBadge';
 
 const WEATHER_DAYS = [
   { day: 'Mon', icon: Sun, temp: 32, rain: 0 },
@@ -146,9 +147,7 @@ export const LivePlatformDashboard: React.FC = () => {
             <div className="lg:col-span-2 bg-card p-6 md:p-8">
               <div className="flex items-start justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10">
-                    <Droplets className="h-5 w-5 text-primary" />
-                  </span>
+                  <IconBadge icon={Droplets} size="sm" />
                   <div>
                     <p className="text-sm text-muted-foreground">Soil Moisture</p>
                     <p className="text-3xl font-semibold text-foreground tabular-nums transition-all duration-700">
@@ -195,7 +194,7 @@ export const LivePlatformDashboard: React.FC = () => {
               <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <Waves className="h-4 w-4 text-primary" />
+                    <IconBadge icon={Waves} size="sm" />
                     <p className="text-sm font-medium text-foreground">Pump Status</p>
                   </div>
                   <span className="flex items-center gap-1.5 text-xs font-semibold text-primary">
@@ -230,7 +229,7 @@ export const LivePlatformDashboard: React.FC = () => {
                 <div key={item.label}>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <item.icon className="h-4 w-4 text-primary" />
+                      <IconBadge icon={item.icon} size="sm" />
                       <p className="text-sm font-medium text-foreground">{item.label}</p>
                     </div>
                     <p className="text-sm font-semibold text-foreground tabular-nums">
@@ -254,7 +253,7 @@ export const LivePlatformDashboard: React.FC = () => {
           <div className="grid lg:grid-cols-3 gap-px bg-border border-t border-border">
             <div className="bg-card p-6 md:p-8">
               <div className="flex items-center gap-2 mb-5">
-                <CloudSun className="h-4 w-4 text-primary" />
+                <IconBadge icon={CloudSun} size="sm" />
                 <p className="text-sm font-medium text-foreground">Weather Forecast</p>
               </div>
 
@@ -264,16 +263,19 @@ export const LivePlatformDashboard: React.FC = () => {
                   return (
                     <div
                       key={forecast.day}
+                      tabIndex={0}
                       style={{
                         animationDelay: `${idx * 90}ms`,
                         animationFillMode: 'backwards',
                       }}
-                      className="animate-fade-in-up rounded-2xl bg-muted/50 px-2 py-3 text-center"
+                      className="group animate-fade-in-up rounded-2xl bg-muted/50 px-2 py-3 text-center cursor-default"
                     >
                       <p className="text-[0.7rem] text-muted-foreground mb-1.5">
                         {forecast.day}
                       </p>
-                      <Icon className="mx-auto h-4 w-4 text-primary mb-1.5" />
+                      <div className="flex justify-center mb-1.5">
+                        <IconBadge icon={Icon} size="sm" />
+                      </div>
                       <p className="text-sm font-semibold text-foreground tabular-nums">
                         {forecast.temp}°
                       </p>
@@ -292,7 +294,7 @@ export const LivePlatformDashboard: React.FC = () => {
 
             <div className="lg:col-span-2 bg-card p-6 md:p-8">
               <div className="flex items-center gap-2 mb-5">
-                <Clock className="h-4 w-4 text-primary" />
+                <IconBadge icon={Clock} size="sm" />
                 <p className="text-sm font-medium text-foreground">
                   Irrigation Schedule
                 </p>

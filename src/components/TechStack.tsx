@@ -10,6 +10,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
+import { IconBadge } from './IconBadge';
 
 const TECH_STACK = [
   { name: 'ESP32-S3', role: 'Controller core', icon: Cpu },
@@ -44,13 +45,12 @@ export const TechStack: React.FC = () => {
           {TECH_STACK.map(({ name, role, icon: Icon }, idx) => (
             <div
               key={name}
+              tabIndex={0}
               style={{ animationDelay: `${idx * 70}ms` }}
-              className="group animate-fade-in rounded-2xl border border-background/10 bg-background/5 p-6 transition-all duration-500 hover:bg-background/10 hover:border-secondary/40 hover:-translate-y-1"
+              className="group animate-fade-in rounded-2xl border border-background/10 bg-background/5 p-6 transition-all duration-500 hover:bg-background/10 hover:border-secondary/40 hover:-translate-y-1 cursor-default"
             >
               <div className="relative mb-4">
-                <div className="h-10 w-10 rounded-xl bg-background/10 flex items-center justify-center text-secondary transition-transform group-hover:scale-110">
-                  <Icon className="h-5 w-5" />
-                </div>
+                <IconBadge icon={Icon} size="sm" />
               </div>
               <h3 className="text-lg font-semibold text-background mb-1">{name}</h3>
               <p className="text-sm text-background/60">{role}</p>

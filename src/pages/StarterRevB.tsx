@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { cn } from '../lib/utils';
+import { IconBadge } from '../components/IconBadge';
 
 interface ProductView {
   label: string;
@@ -191,7 +192,7 @@ export const StarterRevB: React.FC = () => {
               </Link>
               <a
                 href="#product-views"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-background/25 bg-transparent px-6 text-sm font-medium text-background hover:bg-background/10 transition-colors"
+                className="btn-nav inline-flex h-12 items-center justify-center rounded-xl border border-background/25 bg-transparent px-6 text-sm font-medium text-background hover:bg-background/10 transition-colors"
               >
                 Explore the product <ArrowDown className="ml-2 h-4 w-4" />
               </a>
@@ -394,17 +395,13 @@ export const StarterRevB: React.FC = () => {
                       aria-selected={isSelected}
                       onClick={() => setActiveDetailIndex(idx)}
                       className={cn(
-                        'h-auto min-h-20 justify-start whitespace-normal rounded-xl border p-4 text-left transition-all cursor-pointer flex flex-col gap-2',
+                        'group h-auto min-h-20 justify-start whitespace-normal rounded-xl border p-4 text-left transition-all cursor-pointer flex flex-col gap-2',
                         isSelected
                           ? 'border-primary bg-primary/10 shadow-sm'
                           : 'border-border bg-card hover:border-primary/40'
                       )}
                     >
-                      <Icon
-                        className={`h-5 w-5 ${
-                          isSelected ? 'text-primary' : 'text-muted-foreground'
-                        }`}
-                      />
+                      <IconBadge icon={Icon} active={isSelected} size="md" />
                       <span className="text-sm font-semibold text-foreground">
                         {detail.title}
                       </span>
@@ -446,9 +443,10 @@ export const StarterRevB: React.FC = () => {
               {APPLICATIONS.map(({ title, description, icon: Icon }) => (
                 <article
                   key={title}
-                  className="bg-card p-7 transition-colors hover:bg-muted/40"
+                  tabIndex={0}
+                  className="card-interactive group bg-card p-7 transition-colors hover:bg-muted/40 cursor-default"
                 >
-                  <Icon className="mb-8 h-6 w-6 text-primary" />
+                  <IconBadge icon={Icon} className="mb-8" />
                   <h3 className="text-lg font-semibold text-foreground mb-2">
                     {title}
                   </h3>
@@ -486,16 +484,16 @@ export const StarterRevB: React.FC = () => {
             </p>
 
             <div className="grid grid-cols-3 gap-5 border-y border-background/20 py-6">
-              <div>
-                <Factory className="mb-2 h-5 w-5 text-secondary" />
+              <div tabIndex={0} className="group cursor-default">
+                <IconBadge icon={Factory} className="mb-2" />
                 <span className="text-sm text-background/70">Industrial sites</span>
               </div>
-              <div>
-                <CloudSun className="mb-2 h-5 w-5 text-secondary" />
+              <div tabIndex={0} className="group cursor-default">
+                <IconBadge icon={CloudSun} className="mb-2" />
                 <span className="text-sm text-background/70">Outdoor-ready</span>
               </div>
-              <div>
-                <Sun className="mb-2 h-5 w-5 text-secondary" />
+              <div tabIndex={0} className="group cursor-default">
+                <IconBadge icon={Sun} className="mb-2" />
                 <span className="text-sm text-background/70">Solar-ready path</span>
               </div>
             </div>
@@ -539,7 +537,7 @@ export const StarterRevB: React.FC = () => {
       {/* 8. BRING LINN STARTER TO YOUR MARKET CTA */}
       <section className="py-24 text-center md:py-32">
         <div className="container mx-auto max-w-3xl px-6">
-          <Shield className="mx-auto mb-6 h-9 w-9 text-primary" />
+          <IconBadge icon={Shield} size="lg" className="mx-auto mb-6" />
           <h2 className="text-4xl font-semibold leading-tight tracking-normal text-foreground md:text-6xl">
             Bring LINN STARTER Rev-B to your market.
           </h2>
@@ -557,7 +555,7 @@ export const StarterRevB: React.FC = () => {
             </Link>
             <Link
               to="/contact"
-              className="inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-7 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+              className="btn-nav inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-7 text-sm font-medium text-foreground hover:bg-muted transition-colors"
             >
               Contact LINN
             </Link>

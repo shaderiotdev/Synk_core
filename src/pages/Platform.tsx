@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   Brain,
   Activity,
@@ -10,10 +11,12 @@ import {
   Layers,
   Sliders,
   Smartphone,
+  ArrowRight,
 } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
+import { IconBadge } from '../components/IconBadge';
 
 const PLATFORM_CAPABILITIES = [
   {
@@ -97,7 +100,52 @@ export const Platform: React.FC = () => {
           </>
         }
         description="Bring together monitoring, automation and intelligent insights through a unified platform designed for modern growers."
-      />
+      >
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            to="/demo"
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+          >
+            Launch Live Demo <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+          <a
+            href="#capabilities"
+            className="btn-nav inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+          >
+            View Capabilities
+          </a>
+        </div>
+      </PageHeader>
+
+      {/* Live Demo Callout Card */}
+      <section className="pb-8">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto rounded-3xl border border-primary/30 bg-primary/5 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+                  Interactive Preview
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25">
+                  LIVE DEMO
+                </span>
+              </div>
+              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
+                A look inside Synk Core
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                Experience our read-only live demo dashboard. See how Synk watches a pot, evaluates root-zone moisture, explains every watering decision, and records a tamper-evident audit log.
+              </p>
+            </div>
+            <Link
+              to="/demo"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors shrink-0"
+            >
+              Open Live Demo <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Dashboard Graphic Showcase */}
       <section className="pb-12">
@@ -135,11 +183,10 @@ export const Platform: React.FC = () => {
                 <div
                   key={cap.id}
                   id={cap.id}
-                  className="scroll-mt-32 group rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all"
+                  tabIndex={0}
+                  className="card-interactive scroll-mt-32 group rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all cursor-default"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
-                    <Icon className="h-5 w-5 text-primary group-hover:text-primary-foreground transition-colors" />
-                  </div>
+                  <IconBadge icon={Icon} className="mb-6" />
                   <h3 className="text-lg font-semibold mb-2 text-foreground">
                     {cap.title}
                   </h3>
@@ -160,8 +207,8 @@ export const Platform: React.FC = () => {
             {PLATFORM_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <div key={pillar.title}>
-                  <Icon className="h-6 w-6 text-primary mb-5" />
+                <div key={pillar.title} tabIndex={0} className="card-interactive group rounded-3xl border border-transparent p-6 transition-all cursor-default">
+                  <IconBadge icon={Icon} className="mb-5" />
                   <h3 className="text-2xl font-semibold mb-3 text-foreground">
                     {pillar.title}
                   </h3>

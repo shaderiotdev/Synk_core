@@ -48,21 +48,70 @@ export const Navbar: React.FC = () => {
 
           {/* Desktop Nav Items */}
           <div className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `text-sm font-medium transition ${
-                    isActive
-                      ? 'text-foreground font-semibold'
-                      : 'text-foreground/65 hover:text-foreground'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+            {NAV_LINKS.map((link) => {
+              if (link.to === '/platform') {
+                return (
+                  <div key={link.to} className="relative group">
+                    <NavLink
+                      to={link.to}
+                      className={({ isActive }) =>
+                        `text-sm font-medium transition flex items-center gap-1 ${
+                          isActive
+                            ? 'text-foreground font-semibold'
+                            : 'text-foreground/65 hover:text-foreground'
+                        }`
+                      }
+                    >
+                      {link.label}
+                    </NavLink>
+                    {/* Link inside / beneath Platform */}
+                    <div className="absolute left-0 top-full pt-2 opacity-0 translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 min-w-[170px]">
+                      <div className="rounded-xl border border-border bg-card/95 backdrop-blur-xl p-1.5 shadow-lg">
+                        <NavLink
+                          to="/platform"
+                          className={({ isActive }) =>
+                            `block px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                              isActive ? 'bg-primary/10 text-primary font-semibold' : 'text-foreground/80 hover:bg-muted'
+                            }`
+                          }
+                        >
+                          Platform Overview
+                        </NavLink>
+                        <NavLink
+                          to="/demo"
+                          className={({ isActive }) =>
+                            `px-3 py-1.5 text-xs font-medium rounded-lg transition-colors flex items-center justify-between gap-2 ${
+                              isActive ? 'bg-primary/10 text-primary font-semibold' : 'text-foreground/80 hover:bg-muted'
+                            }`
+                          }
+                        >
+                          <span>Live demo</span>
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-primary/15 text-primary uppercase">
+                            Demo
+                          </span>
+                        </NavLink>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `text-sm font-medium transition ${
+                      isActive
+                        ? 'text-foreground font-semibold'
+                        : 'text-foreground/65 hover:text-foreground'
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              );
+            })}
 
             <Link
               to="/contact#pioneer-program"
@@ -86,13 +135,25 @@ export const Navbar: React.FC = () => {
         {mobileMenuOpen && (
           <div className="lg:hidden py-4 space-y-1 border-t border-border animate-fade-in">
             {NAV_LINKS.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="block w-full text-left py-2.5 text-foreground/80 font-medium hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </Link>
+              <React.Fragment key={link.to}>
+                <Link
+                  to={link.to}
+                  className="block w-full text-left py-2.5 text-foreground/80 font-medium hover:text-foreground transition-colors"
+                >
+                  {link.label}
+                </Link>
+                {link.to === '/platform' && (
+                  <Link
+                    to="/demo"
+                    className="flex items-center justify-between w-full text-left py-2 pl-4 pr-2 text-xs font-medium text-primary bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors"
+                  >
+                    <span>↳ Live demo</span>
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-primary/20 text-primary uppercase">
+                      Demo
+                    </span>
+                  </Link>
+                )}
+              </React.Fragment>
             ))}
             <Link
               to="/contact#pioneer-program"

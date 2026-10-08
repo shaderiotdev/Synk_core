@@ -4,6 +4,7 @@ import { Droplets, Wheat, Leaf, Earth, ArrowRight } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
+import { IconBadge } from '../components/IconBadge';
 
 const GUIDING_THEMES = [
   {
@@ -127,9 +128,10 @@ export const About: React.FC = () => {
               return (
                 <div
                   key={theme.title}
-                  className="rounded-3xl border border-border bg-card p-8 shadow-sm"
+                  tabIndex={0}
+                  className="card-interactive group rounded-3xl border border-border bg-card p-8 shadow-sm hover:border-primary/40 transition-all cursor-default"
                 >
-                  <Icon className="h-6 w-6 text-primary mb-5" />
+                  <IconBadge icon={Icon} className="mb-5" />
                   <h3 className="text-lg font-semibold mb-2 text-foreground">
                     {theme.title}
                   </h3>
@@ -181,7 +183,7 @@ export const About: React.FC = () => {
           </p>
           <Link
             to="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+            className="btn-nav inline-flex h-11 items-center justify-center rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground hover:bg-muted transition-colors"
           >
             Say hello <ArrowRight className="ml-2 h-4 w-4" />
           </Link>

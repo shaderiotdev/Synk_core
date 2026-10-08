@@ -10,6 +10,7 @@ import {
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
+import { IconBadge } from '../components/IconBadge';
 
 const TECH_PILLARS = [
   {
@@ -67,11 +68,10 @@ export const Technology: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all"
+                  tabIndex={0}
+                  className="card-interactive group rounded-3xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.4)] transition-all cursor-default"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                    <Icon className="h-5 w-5 text-primary" />
-                  </div>
+                  <IconBadge icon={Icon} className="mb-6" />
                   <h3 className="text-xl font-semibold mb-2 text-foreground">
                     {item.title}
                   </h3>

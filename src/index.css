@@ -159,3 +159,199 @@
 .animate-fade-in-up {
   animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Universal Icon Badge styling */
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.icon-badge svg {
+  color: inherit;
+  stroke: currentColor;
+  transition: color 250ms ease, stroke 250ms ease;
+}
+
+/* Hover, focus, active, selected states directly on badge */
+.icon-badge:hover,
+.icon-badge:focus-visible,
+.icon-badge:active,
+.icon-badge[data-active="true"],
+.icon-badge.active {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* Hover, keyboard focus, touch active, or selection triggered by parent card or container */
+:is(
+  .group,
+  button,
+  a,
+  article,
+  [role="button"],
+  [role="tab"],
+  [tabindex],
+  .cursor-pointer,
+  .cursor-default,
+  .card,
+  [data-card]
+):hover .icon-badge,
+:is(
+  .group,
+  button,
+  a,
+  article,
+  [role="button"],
+  [role="tab"],
+  [tabindex],
+  .cursor-pointer,
+  .cursor-default,
+  .card,
+  [data-card]
+):focus-within .icon-badge,
+:is(
+  .group,
+  button,
+  a,
+  article,
+  [role="button"],
+  [role="tab"],
+  [tabindex],
+  .cursor-pointer,
+  .cursor-default,
+  .card,
+  [data-card]
+):focus-visible .icon-badge,
+:is(
+  .group,
+  button,
+  a,
+  article,
+  [role="button"],
+  [role="tab"],
+  [tabindex],
+  .cursor-pointer,
+  .cursor-default,
+  .card,
+  [data-card]
+):active .icon-badge,
+:is(
+  .group,
+  button,
+  a,
+  article,
+  [role="button"],
+  [role="tab"],
+  [tabindex],
+  .cursor-pointer,
+  .cursor-default,
+  .card,
+  [data-card]
+)[data-state="active"] .icon-badge,
+:is(
+  .group,
+  button,
+  a,
+  article,
+  [role="button"],
+  [role="tab"],
+  [tabindex],
+  .cursor-pointer,
+  .cursor-default,
+  .card,
+  [data-card]
+)[aria-selected="true"] .icon-badge {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* ========================================================
+   PART A: NAVIGATION BUTTONS
+   Reusable class: .btn-nav
+   ======================================================== */
+.btn-nav {
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, box-shadow 250ms ease !important;
+  cursor: pointer;
+}
+
+.btn-nav:hover,
+.btn-nav:focus-visible,
+.btn-nav:active,
+.btn-nav[data-active="true"],
+.btn-nav[aria-selected="true"],
+.btn-nav.active {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 4px 15px hsl(var(--primary) / 0.15) !important;
+}
+
+.btn-nav:hover svg,
+.btn-nav:focus-visible svg,
+.btn-nav:active svg,
+.btn-nav[data-active="true"] svg,
+.btn-nav[aria-selected="true"] svg,
+.btn-nav.active svg {
+  color: hsl(var(--primary-foreground)) !important;
+  stroke: hsl(var(--primary-foreground)) !important;
+}
+
+/* ========================================================
+   PART B: CARD / COMPONENT HOVER & SELECTED STATE
+   Reusable class: .card-interactive
+   ======================================================== */
+.card-interactive {
+  transition: border-color 250ms ease, background-color 250ms ease, box-shadow 250ms ease !important;
+  transform: none !important;
+  outline: none;
+}
+
+/* Hover, keyboard focus, touch active, or selected state on the card */
+.card-interactive:hover,
+.card-interactive:focus-within,
+.card-interactive:focus-visible,
+.card-interactive:active,
+.card-interactive[data-active="true"],
+.card-interactive[data-selected="true"],
+.card-interactive[aria-selected="true"],
+.card-interactive.active,
+.card-interactive.selected {
+  border-color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--muted)) !important;
+  box-shadow: 0 4px 20px hsl(var(--primary) / 0.12) !important;
+  transform: none !important;
+}
+
+/* For cards inside dark sections (e.g. bg-foreground) */
+.bg-foreground .card-interactive:hover,
+.bg-foreground .card-interactive:focus-within,
+.bg-foreground .card-interactive:focus-visible,
+.bg-foreground .card-interactive:active,
+.bg-foreground .card-interactive[data-active="true"],
+.bg-foreground .card-interactive[data-selected="true"],
+.bg-foreground .card-interactive[aria-selected="true"] {
+  border-color: hsl(var(--primary)) !important;
+  background-color: hsl(var(--primary) / 0.22) !important;
+  box-shadow: 0 4px 20px hsl(var(--primary) / 0.3) !important;
+}
+
+/* Synchronize icon-badge inside .card-interactive */
+.card-interactive:hover .icon-badge,
+.card-interactive:focus-within .icon-badge,
+.card-interactive:focus-visible .icon-badge,
+.card-interactive:active .icon-badge,
+.card-interactive[data-active="true"] .icon-badge,
+.card-interactive[data-selected="true"] .icon-badge,
+.card-interactive[aria-selected="true"] .icon-badge,
+.card-interactive.active .icon-badge,
+.card-interactive.selected .icon-badge {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+

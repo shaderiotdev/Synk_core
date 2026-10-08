@@ -4,6 +4,7 @@ import { House, Trees, Building2, Wheat, ArrowRight, Check } from 'lucide-react'
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
+import { IconBadge } from '../components/IconBadge';
 
 const PRODUCTS = [
   {
@@ -106,7 +107,8 @@ export const Products: React.FC = () => {
               <div
                 key={prod.id}
                 id={prod.id}
-                className={`scroll-mt-32 rounded-3xl border p-8 md:p-12 transition-all ${
+                tabIndex={0}
+                className={`group scroll-mt-32 rounded-3xl border p-8 md:p-12 transition-all cursor-default ${
                   isFlagship
                     ? 'bg-foreground text-background border-foreground shadow-2xl'
                     : 'bg-card border-border hover:border-primary/40'
@@ -115,15 +117,7 @@ export const Products: React.FC = () => {
                 <div className="grid lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-7">
                     <div className="flex items-center gap-3 mb-4">
-                      <span
-                        className={`h-11 w-11 rounded-2xl flex items-center justify-center ${
-                          isFlagship
-                            ? 'bg-secondary/20 text-secondary'
-                            : 'bg-primary/10 text-primary'
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
+                      <IconBadge icon={Icon} active={isFlagship} />
                       <span
                         className={`text-xs px-3 py-1 rounded-full font-medium ${
                           prod.status === 'Available now'
@@ -207,10 +201,11 @@ export const Products: React.FC = () => {
                             : 'bg-muted/40 border-border'
                         }`}
                       >
-                        <Icon
-                          className={`h-12 w-12 mb-4 ${
-                            isFlagship ? 'text-secondary/60' : 'text-primary/60'
-                          }`}
+                        <IconBadge
+                          icon={Icon}
+                          size="lg"
+                          className="mb-4"
+                          active={isFlagship}
                         />
                         <h4
                           className={`text-lg font-semibold mb-2 ${
