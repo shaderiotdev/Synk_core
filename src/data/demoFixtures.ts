@@ -101,8 +101,7 @@ export const DEMO_DECISION_ENTRIES: DecisionEntry[] = [
     amount: '—',
     tag: 'Trusted',
     rawText: '2026-10-08T13:20:00Z|AUTOMATION_RESUMED|moisture steady 5 min, reading trusted again|0ml',
-    // SHA-256 pre-computed for rawText (real hash computed live)
-    fingerprint: '3b8f1a0e8d9c2e4f7a1b3c5d6e8f0a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f',
+    fingerprint: '4f7366bf5e8015ae655308ccc5359c8876aba432944895664267a1dc73ea9837',
   },
   {
     id: 'dec-3',
@@ -112,7 +111,7 @@ export const DEMO_DECISION_ENTRIES: DecisionEntry[] = [
     amount: '—',
     tag: 'Reading flagged',
     rawText: '2026-10-08T13:05:00Z|HELD_FLAGGED|moisture jumped 18 points in 2 seconds, reading ignored, pump kept off|0ml',
-    fingerprint: '7e2c9f4a1b0d3e5f8a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f',
+    fingerprint: 'fcb2d23c1a60784d83d73df87571893b6ee0d80d50ca7d4787f04548745b37f6',
   },
   {
     id: 'dec-2',
@@ -122,7 +121,7 @@ export const DEMO_DECISION_ENTRIES: DecisionEntry[] = [
     amount: '—',
     tag: 'Trusted',
     rawText: '2026-10-08T09:40:00Z|NO_WATERING|moisture 40.2% is inside the 35 to 50% band|0ml',
-    fingerprint: 'a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d',
+    fingerprint: 'b95b3cfcd2fb7bae18e4d14baba8d9718f902b96f5a67230dee989bff7e8c5e8',
   },
   {
     id: 'dec-1',
@@ -132,7 +131,7 @@ export const DEMO_DECISION_ENTRIES: DecisionEntry[] = [
     amount: '110 ml',
     tag: 'Executed',
     rawText: '2026-10-08T06:12:00Z|WATERED|moisture 34.1% fell below the 35% floor, reading trusted|110ml',
-    fingerprint: '9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e',
+    fingerprint: 'd62649e29a780261b13c0c2fb7f584de3dfa6ffedd458f38af526f580d579783',
   },
 ];
 
@@ -219,21 +218,21 @@ export const DEMO_DATA: DemoDataContract = {
       label: 'Soil temperature',
       status: 'Trusted',
       tag: 'SIMULATED',
-      note: 'Probe thermistor',
+      note: 'DS18B20 probe',
     },
     {
       id: 'chk-climate',
       label: 'Air temp and humidity',
       status: 'Trusted',
       tag: 'SIMULATED',
-      note: 'Ambient sensor cluster',
+      note: 'AHT10 ambient sensor',
     },
     {
       id: 'chk-calibration',
       label: 'Calibration',
       status: 'Trusted',
       tag: 'SIMULATED',
-      note: 'Zero-drift verified at startup',
+      note: 'Sanity bounds checked',
     },
     {
       id: 'chk-rain',
@@ -273,8 +272,9 @@ export const DEMO_DATA: DemoDataContract = {
   ],
   decisions: DEMO_DECISION_ENTRIES,
   record: {
-    batchFingerprint: 'e5b7c89a0123456789abcdef0123456789abcdef0123456789abcdef01234567',
+    batchFingerprint: 'e5b26ea678f9651c890a927ff25da8a61e33bba70169d4242752bf896af19408',
     anchor: 'demo anchor',
     note: 'Entries are bundled under one fingerprint. Change any entry and its fingerprint stops matching, so the edit shows.',
   },
 };
+

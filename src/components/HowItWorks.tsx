@@ -1,37 +1,50 @@
 import React, { useState, useEffect } from 'react';
-import { CloudSun, Cpu, Droplets, Waves, Sprout, Wifi, WifiOff } from 'lucide-react';
+import { Droplets, ShieldCheck, Sliders, Waves, KeyRound, Wifi, WifiOff } from 'lucide-react';
 import { IconBadge } from './IconBadge';
+import { SourceTag } from './SourceTag';
+import { type SourceType } from '../data/demoFixtures';
 
-const STEPS = [
-  {
-    icon: CloudSun,
-    title: 'Weather Forecast',
-    desc: 'Rain and temperature outlooks are pulled in and cached locally.',
-    offline: 'Uses the last synced forecast — no connection required.',
-  },
-  {
-    icon: Cpu,
-    title: 'LINN Controller',
-    desc: 'On-device intelligence turns data into an irrigation decision.',
-    offline: 'Decisions run entirely on the controller.',
-  },
+const STEPS: Array<{
+  icon: React.ElementType;
+  title: string;
+  tag: SourceType;
+  desc: string;
+  example: string;
+}> = [
   {
     icon: Droplets,
-    title: 'Soil Moisture Sensor',
-    desc: 'Live readings confirm what the ground actually needs.',
-    offline: 'Sensors keep reporting over the local wired link.',
+    title: 'Read',
+    tag: 'SIMULATED',
+    desc: 'The soil probe, soil temperature and air conditions are read.',
+    example: 'Example: 06:12, moisture 34.0%.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Check',
+    tag: 'SIMULATED',
+    desc: 'Readings that do not make sense are rejected.',
+    example: 'Example: 13:05, +18 points in 1 minute, held and not trusted.',
+  },
+  {
+    icon: Sliders,
+    title: 'Decide',
+    tag: 'SIMULATED',
+    desc: "Moisture is compared with the plant's target band of 35 to 46%, and the reason is written down.",
+    example: 'Example: 34.0% is below 35%, so water.',
   },
   {
     icon: Waves,
-    title: 'Pump & Valves',
-    desc: 'Water is released precisely — the right amount, the right moment.',
-    offline: 'Schedules execute exactly as planned.',
+    title: 'Water',
+    tag: 'SIMULATED',
+    desc: 'The pump runs only as long as needed, within a 60 s limit and a 10 min cooldown (Designed).',
+    example: 'Example: 110 ml, pump ran 22 s.',
   },
   {
-    icon: Sprout,
-    title: 'Healthy Crops',
-    desc: 'Consistent growing conditions, season after season.',
-    offline: 'Growth never pauses when the network does.',
+    icon: KeyRound,
+    title: 'Record',
+    tag: 'SIMULATED',
+    desc: 'The decision is fingerprinted with SHA-256 and stored in a daily record.',
+    example: 'Example: cb1016f3...07f2.',
   },
 ];
 
@@ -44,22 +57,20 @@ export const HowItWorks: React.FC = () => {
     if (isPaused) return;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % STEPS.length);
-    }, 2400);
+    }, 2600);
     return () => clearInterval(interval);
   }, [isPaused]);
 
   return (
-    <section id="how-it-works" className="py-24 md:py-32">
+    <section id="how-synk-decides" className="py-24 md:py-32 scroll-mt-20">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
           <div className="max-w-2xl">
             <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
-              How It Works
+              How Synk decides
             </p>
             <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
-              From forecast to field,
-              <br />
-              in one continuous loop.
+              From reading to record, in one continuous loop.
             </h2>
           </div>
 
@@ -67,34 +78,22 @@ export const HowItWorks: React.FC = () => {
             type="button"
             onClick={() => setOfflineMode((prev) => !prev)}
             aria-pressed={offlineMode}
-            className={`group inline-flex items-center gap-3 rounded-full border px-5 py-3 text-sm font-medium transition-all duration-500 ${
+            className={`group inline-flex items-center gap-3 rounded-full border px-5 py-3 text-sm font-medium transition-all duration-500 cursor-pointer ${
               offlineMode
-                ? 'border-accent bg-accent/15 text-foreground'
-                : 'border-border bg-background text-muted-foreground hover:border-primary/50'
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground'
             }`}
           >
             {offlineMode ? (
-              <WifiOff className="h-4 w-4 text-accent-foreground" />
+              <WifiOff className="h-4 w-4 text-primary-foreground" />
             ) : (
               <Wifi className="h-4 w-4 text-primary" />
             )}
-            {offlineMode
-              ? 'Internet disconnected — still running'
-              : 'Simulate internet outage'}
+            Simulate internet outage
           </button>
         </div>
 
         <div className="relative">
-          {/* Connecting Line */}
-          <div className="hidden lg:block absolute left-0 right-0 top-[3.25rem] h-px bg-border">
-            <div
-              className={`h-px transition-all duration-700 ease-out ${
-                offlineMode ? 'bg-accent' : 'bg-primary'
-              }`}
-              style={{ width: `${((activeStep + 1) / STEPS.length) * 100}%` }}
-            />
-          </div>
-
           <ol className="grid gap-6 lg:grid-cols-5">
             {STEPS.map((step, idx) => {
               const isCurrent = activeStep === idx;
@@ -115,29 +114,39 @@ export const HowItWorks: React.FC = () => {
                       setActiveStep(idx);
                     }}
                     onBlur={() => setIsPaused(false)}
-                    className={`group w-full text-left rounded-3xl border p-6 transition-all duration-500 cursor-pointer ${
+                    onClick={() => setActiveStep(idx)}
+                    className={`interactive-card group w-full h-full text-left rounded-3xl border p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                       isCurrent
-                        ? 'border-primary/40 bg-background shadow-[0_24px_60px_-30px_hsl(var(--primary)/0.6)] -translate-y-1'
-                        : 'border-border bg-background/60 hover:border-primary/30'
+                        ? 'border-primary bg-primary/5 shadow-md'
+                        : 'border-border bg-background/60'
                     }`}
                   >
-                    <div className="flex items-center gap-3 mb-5">
-                      <IconBadge
-                        icon={Icon}
-                        active={isPassedOrCurrent}
-                        size="md"
-                      />
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                        Step {idx + 1}
-                      </span>
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-5">
+                        <div className="flex items-center gap-2.5">
+                          <IconBadge
+                            icon={Icon}
+                            active={isPassedOrCurrent}
+                            size="md"
+                          />
+                          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                            Step {idx + 1}
+                          </span>
+                        </div>
+                        <SourceTag type={step.tag} />
+                      </div>
+
+                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                        {idx + 1} {step.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground mb-3">
+                        {step.desc}
+                      </p>
                     </div>
 
-                    <h3 className="text-lg font-semibold text-foreground mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {offlineMode ? step.offline : step.desc}
-                    </p>
+                    <div className="mt-4 pt-3 border-t border-border/60 text-xs font-mono text-foreground/90">
+                      {step.example}
+                    </div>
                   </button>
                 </li>
               );
@@ -145,43 +154,32 @@ export const HowItWorks: React.FC = () => {
           </ol>
         </div>
 
-        {/* Live Network State Explanation Card */}
+        {/* Online / Offline Banner */}
         <div
           className={`mt-10 rounded-3xl border p-6 md:p-8 transition-all duration-500 ${
             offlineMode
-              ? 'border-accent/50 bg-accent/10'
+              ? 'border-primary/50 bg-primary/10'
               : 'border-border bg-muted/30'
           }`}
         >
-          <div className="flex items-start gap-4">
-            <span className="relative mt-1 flex h-2.5 w-2.5 flex-shrink-0">
-              <span
-                className={`absolute inline-flex h-full w-full rounded-full opacity-70 animate-ping ${
-                  offlineMode ? 'bg-accent' : 'bg-primary'
-                }`}
-              />
-              <span
-                className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                  offlineMode ? 'bg-accent' : 'bg-primary'
-                }`}
-              />
-            </span>
-            <p className="text-base md:text-lg text-foreground leading-relaxed">
-              {offlineMode ? (
-                <>
-                  <span className="font-semibold">Offline mode active.</span> Cloud
-                  sync is down, yet LINN keeps sensing, deciding and irrigating on its
-                  own. Every event is logged locally and uploaded the moment
-                  connectivity returns.
-                </>
-              ) : (
-                <>
-                  <span className="font-semibold">Online and synced.</span> Forecasts,
-                  sensor history and remote controls stay live across every site in
-                  your dashboard.
-                </>
-              )}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <span className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0">
+                <span className="absolute inline-flex h-full w-full rounded-full opacity-70 animate-ping bg-primary" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+              </span>
+              <p className="text-base md:text-lg text-foreground leading-relaxed font-medium">
+                {offlineMode
+                  ? 'Offline. Decisions continue on the device. The record is kept and syncs when the connection returns.'
+                  : 'Online. Decisions are made on the device and the record is synced.'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span className="text-xs font-mono px-2.5 py-1 rounded-full border border-border bg-background text-foreground">
+                {offlineMode ? 'Sync: Queued on device' : 'Sync: Active'}
+              </span>
+              <SourceTag type="SIMULATED" />
+            </div>
           </div>
         </div>
       </div>

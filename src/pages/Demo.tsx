@@ -4,6 +4,7 @@ import { PageHeader } from '../components/PageHeader';
 import { SourceTag, SourceTagLegend } from '../components/SourceTag';
 import { MoistureChart } from '../components/MoistureChart';
 import { VerifyModal } from '../components/VerifyModal';
+import { PioneerProgram } from '../components/PioneerProgram';
 import { IconBadge } from '../components/IconBadge';
 import { DEMO_DATA, type DecisionEntry } from '../data/demoFixtures';
 import { calculateSha256, computeBatchFingerprint } from '../lib/crypto';
@@ -78,7 +79,7 @@ export const Demo: React.FC = () => {
     <Layout>
       {/* Page Header */}
       <PageHeader
-        eyebrow="PLATFORM · LIVE DEMO"
+        eyebrow="PLATFORM · SIMULATED DEMO"
         title="A look inside Synk Core"
         description="This demo shows how Synk watches a pot, decides whether to water, and records what it did. Every value carries a tag that says where it came from."
       >
@@ -95,8 +96,8 @@ export const Demo: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="inline-flex h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-            <span className="font-medium text-amber-700 dark:text-amber-400">
+            <span className="inline-flex h-2 w-2 rounded-full bg-primary animate-pulse" />
+            <span className="font-semibold text-foreground">
               Demo environment
             </span>
             <span>·</span>
@@ -188,7 +189,7 @@ export const Demo: React.FC = () => {
             {/* 3. Three Small Tiles: Soil Temp, Air Temp, Humidity */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {/* Soil Temperature */}
-              <div tabIndex={0} className="card-interactive group rounded-2xl border border-border bg-card p-5 shadow-sm cursor-default">
+              <div tabIndex={0} className="interactive-card group rounded-2xl border border-border bg-card p-5 shadow-sm cursor-default">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                     <IconBadge icon={Thermometer} size="sm" />
@@ -210,7 +211,7 @@ export const Demo: React.FC = () => {
               </div>
 
               {/* Air Temperature */}
-              <div tabIndex={0} className="card-interactive group rounded-2xl border border-border bg-card p-5 shadow-sm cursor-default">
+              <div tabIndex={0} className="interactive-card group rounded-2xl border border-border bg-card p-5 shadow-sm cursor-default">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                     <IconBadge icon={Thermometer} size="sm" />
@@ -232,7 +233,7 @@ export const Demo: React.FC = () => {
               </div>
 
               {/* Humidity */}
-              <div tabIndex={0} className="card-interactive group rounded-2xl border border-border bg-card p-5 shadow-sm cursor-default">
+              <div tabIndex={0} className="interactive-card group rounded-2xl border border-border bg-card p-5 shadow-sm cursor-default">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                     <IconBadge icon={Wind} size="sm" />
@@ -258,7 +259,7 @@ export const Demo: React.FC = () => {
           {/* 4. RIGHT COLUMN (Stacks under on mobile) */}
           <div className="lg:col-span-4 space-y-6">
             {/* Pump Card */}
-            <div tabIndex={0} className="card-interactive group rounded-3xl border border-border bg-card p-6 shadow-sm cursor-default">
+            <div tabIndex={0} className="interactive-card group rounded-3xl border border-border bg-card p-6 shadow-sm cursor-default">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
                   <IconBadge icon={Waves} size="sm" />
@@ -271,7 +272,7 @@ export const Demo: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 my-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 inline-block" />
+                <span className="h-2.5 w-2.5 rounded-full bg-primary inline-block" />
                 <span className="font-semibold text-sm text-foreground">
                   {DEMO_DATA.actuators.pump.state}
                 </span>
@@ -281,16 +282,16 @@ export const Demo: React.FC = () => {
               </div>
 
               <div className="pt-3 border-t border-border text-xs text-muted-foreground space-y-1">
-                <p className="font-medium text-foreground/80">Safety limits:</p>
+                <p className="font-medium text-foreground/80">Safety limits (Designed):</p>
                 <p>
                   {DEMO_DATA.actuators.pump.max_run_s} s maximum run,{' '}
-                  {DEMO_DATA.actuators.pump.cooldown_s / 60} minute cooldown
+                  {DEMO_DATA.actuators.pump.cooldown_s / 60} min cooldown, dry-run guard (Designed)
                 </p>
               </div>
             </div>
 
             {/* Water Tank Card */}
-            <div tabIndex={0} className="card-interactive group rounded-3xl border border-border bg-card p-6 shadow-sm cursor-default">
+            <div tabIndex={0} className="interactive-card group rounded-3xl border border-border bg-card p-6 shadow-sm cursor-default">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
                   <IconBadge icon={Droplets} size="sm" />
@@ -313,7 +314,7 @@ export const Demo: React.FC = () => {
                 </div>
                 <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-blue-500 transition-all duration-700"
+                    className="h-full rounded-full bg-primary transition-all duration-700"
                     style={{ width: `${DEMO_DATA.tank.percent}%` }}
                   />
                 </div>
@@ -325,7 +326,7 @@ export const Demo: React.FC = () => {
             </div>
 
             {/* Connection Card */}
-            <div tabIndex={0} className="card-interactive group rounded-3xl border border-border bg-card p-6 shadow-sm cursor-default">
+            <div tabIndex={0} className="interactive-card group rounded-3xl border border-border bg-card p-6 shadow-sm cursor-default">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
                   <IconBadge icon={Wifi} size="sm" />
@@ -497,8 +498,8 @@ export const Demo: React.FC = () => {
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                         isTrusted
-                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20'
-                          : 'bg-muted text-muted-foreground border border-border'
+                          ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
+                          : 'bg-muted text-muted-foreground border border-dashed border-border'
                       }`}
                     >
                       {isTrusted ? (
@@ -575,7 +576,7 @@ export const Demo: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <span>{entry.decision}</span>
                           {isFlagged && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28]">
                               <AlertTriangle className="h-3 w-3" />
                               Reading flagged
                             </span>
@@ -666,6 +667,8 @@ export const Demo: React.FC = () => {
           No control here is connected to real equipment.
         </div>
       </div>
+
+      <PioneerProgram />
 
       {/* Real Web Crypto Verification Modal */}
       <VerifyModal

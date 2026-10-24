@@ -4,28 +4,28 @@ import { cn } from '../lib/utils';
 
 const FAQS = [
   {
-    q: 'Does LINN really keep watering without internet?',
-    a: 'Yes. Schedules, moisture thresholds and the most recent weather forecast are stored on the controller. If your connection drops, irrigation continues exactly as programmed and every event is logged locally, then synced when the network returns.',
+    q: 'What exists today, and is anything for sale?',
+    a: 'Only a prototype (Synk Core) and this interactive demo exist today. The prototype runs on an ESP32-S3 with a capacitive soil moisture probe, a DS18B20 soil temperature sensor, an AHT10 air temperature and humidity sensor, and a small pump with Designed safety limits. LoRa, a tank-level sensor, a pump-run check, and the mobile app are Planned. Nothing is deployed or sold yet.',
   },
   {
-    q: 'How difficult is installation?',
-    a: 'Most installs take under an hour. LINN wires into standard 24V AC valves and pump relays, sensors plug into labelled terminals, and setup is completed over USB-C or the mobile app — no specialist tooling required.',
+    q: 'Does Synk keep working when the internet drops?',
+    a: 'Yes (Designed / Working in demo). Sensor checks, target-band comparisons, and pump decisions run on the controller itself. When offline, decisions continue and every entry is signed with SHA-256 and stored locally to sync later.',
   },
   {
-    q: 'What happens during a power cut?',
-    a: 'Onboard battery backup keeps the controller, real-time clock and sensor readings alive so schedules and history survive the outage. When mains power returns, LINN resumes the plan without a manual reset.',
+    q: 'How does Synk check its own sensors before watering?',
+    a: 'Before acting on a reading, Synk checks whether the value is within physical bounds and whether it jumped faster than water can move through soil (for example, +18 percentage points in 2 seconds). If a reading looks faulty, Synk flags it, keeps the pump off, and records the reason in the log.',
   },
   {
-    q: 'How does weather forecasting affect irrigation?',
-    a: 'LINN downloads local forecasts ahead of time. Cycles are deferred before expected rainfall and extended during heat, and because forecasts are cached, that intelligence still applies while offline.',
+    q: 'What safety limits protect against over-watering?',
+    a: 'Pump control is Designed with three guardrails: a 60 s maximum continuous run time, a 10 min mandatory cooldown between runs, and a dry-run guard (Designed).',
   },
   {
-    q: 'Which sensors are supported?',
-    a: 'Soil moisture and soil temperature probes, air temperature and humidity, water tank level and flow sensing. Additional probes can be added per zone as your site grows.',
+    q: 'What do the four source tags mean?',
+    a: 'Every reading, decision, or visual carries one of four labels: SIMULATED (sample value from a recorded demo run), COMPUTED (worked out by the controller from other values, such as estimated tank volume or SHA-256 hashes), AWAITING SENSOR (slot ready for hardware not connected yet), or LIVE (direct reading from a connected sensor — nothing is LIVE on this site today).',
   },
   {
-    q: 'Can irrigation be fully automated across multiple zones?',
-    a: 'Yes. Each zone gets its own schedule, moisture guardrails and priority. LINN sequences zones to respect pump capacity, and you can override or run any zone manually.',
+    q: 'How do I join a pilot?',
+    a: 'Use the Join a pilot form below or email info@synkcore.in directly. Pilot applications are open for early testing in India.',
   },
 ];
 
@@ -37,18 +37,19 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-24 md:py-32">
+    <section id="questions" className="py-24 md:py-32 scroll-mt-20">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">
-              FAQ
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary mb-4">
+              Questions
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
-              Questions, answered.
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-foreground">
+              Straight answers.
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Everything growers ask before deploying LINN in the field.
+              What works today on the bench and in the demo, how safety limits are
+              Designed, and what is Planned next.
             </p>
           </div>
 
@@ -61,7 +62,7 @@ export const FaqSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="flex w-full items-center justify-between text-left font-medium transition-colors hover:text-primary focus:outline-none"
+                    className="flex w-full items-center justify-between text-left font-medium transition-colors hover:text-primary focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-lg md:text-xl font-semibold text-foreground pr-4">

@@ -5,80 +5,88 @@ import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
 import { IconBadge } from '../components/IconBadge';
+import { SourceTag } from '../components/SourceTag';
 
 const PRODUCTS = [
   {
-    id: 'starter',
-    name: 'LINN Starter',
-    tagline: 'Smart monitoring for homes and balconies',
-    status: 'Available now',
+    id: 'core',
+    name: 'Synk Core',
+    tagline: 'Single-plant prototype',
+    status: 'Prototype',
     icon: House,
     description:
-      "An elegant, plug-and-play device that monitors your plant's environment and waters it precisely — designed for apartments, balconies and plant lovers.",
+      'A single-pot setup built to test the full loop on one plant: read the sensors, check the reading, water if needed, and log why.',
     features: [
-      'Continuous soil, climate and light monitoring',
-      'Automatic precision irrigation',
-      'Live access from your phone',
-      'Gentle, proactive alerts',
-      'Five-minute setup',
+      'ESP32-S3 controller running decisions on the device',
+      'Capacitive soil moisture, soil temperature (DS18B20) and air temperature & humidity (AHT10) sensors',
+      'Relay-driven pump with Designed safety limits: 60 s max run, 10 min cooldown, dry-run guard',
+      'Plain-language reason and SHA-256 fingerprint for every decision',
+      'Works without Wi-Fi; syncs when a connection is back',
     ],
-    cta: { label: 'Explore Rev-B', to: '/products/starter-rev-b' },
+    cta: { label: 'See the device', to: '/#the-device', isHash: false },
     accent: 'primary',
-    image: '/assets/linn-starter-Bs0uN2rg.jpg',
+    hasSvgDiagram: true,
+    previewText: '',
   },
   {
     id: 'home',
-    name: 'LINN Home',
-    tagline: 'Connected home gardening platform',
-    status: 'Coming 2026',
+    name: 'Synk Home',
+    tagline: 'For pots, balconies and home gardens',
+    status: 'In development',
     icon: Trees,
     description:
-      'Multi-zone intelligence for gardens, terraces and outdoor spaces — one connected platform across every plant you grow at home.',
+      'Brings Synk Core to a group of pots at home, with per-pot targets and a shared water tank.',
     features: [
-      'Multi-zone irrigation control',
-      'Garden-wide environmental sensing',
-      'Family-friendly app experience',
-      'Voice assistant integrations',
-      'Energy and water reporting',
+      'Per-pot moisture targets (Planned)',
+      'Shared tank estimate and dry-run protection (Designed)',
+      'Phone view for readings and decision history (Planned)',
+      'Works offline on your home network (Designed)',
     ],
-    cta: { label: 'Notify me', to: '/contact#early-access' },
+    cta: { label: 'Join a pilot', to: '#join-a-pilot', isHash: true },
     accent: 'neutral',
+    hasSvgDiagram: false,
+    previewText:
+      'In development — We are finishing Synk Core first, then testing multi-pot setups in early home pilots.',
   },
   {
-    id: 'pro',
-    name: 'LINN Pro',
-    tagline: 'Intelligence for nurseries and greenhouses',
-    status: 'In development',
+    id: 'grow',
+    name: 'Synk Grow',
+    tagline: 'For nurseries, greenhouses and beds',
+    status: 'Vision',
     icon: Building2,
     description:
-      'A professional-grade platform for greenhouses, nurseries and indoor farms — built for operators who care about every square meter.',
+      'Zone-by-zone watering and records for growers managing many beds or benches.',
     features: [
-      'Operator dashboards and roles',
-      'Multi-site management',
-      'Scheduled and adaptive irrigation',
-      'Climate-aware decision making',
-      'Data exports and reporting',
+      'Per-zone targets and schedules (Planned)',
+      'Sensor self-check across zones (Planned)',
+      'Tamper-evident watering log for each bed (Planned)',
+      'CSV and JSON export of daily records (Working in demo)',
     ],
-    cta: { label: 'Partner with us', to: '/contact#partnerships' },
+    cta: { label: 'Join a pilot', to: '#join-a-pilot', isHash: true },
     accent: 'neutral',
+    hasSvgDiagram: false,
+    previewText:
+      'Vision — Planned for future nursery and greenhouse pilots after Synk Core and Synk Home.',
   },
   {
-    id: 'agro',
-    name: 'LINN Agro',
-    tagline: 'Commercial agriculture intelligence',
-    status: 'Flagship platform',
+    id: 'field',
+    name: 'Synk Field',
+    tagline: 'For multi-zone farms',
+    status: 'Vision',
     icon: Wheat,
     description:
-      'Our most capable platform, built for broadacre agriculture, commercial orchards and high-value crops. Field-scale environmental intelligence paired with AI-driven irrigation strategy.',
+      'Long-range nodes and valve control for open fields and orchards, built on the same per-zone rules and verifiable log.',
     features: [
-      'Field-scale sensing network',
-      'AI water budget models',
-      'Satellite and forecast fusion',
-      'Enterprise telemetry & API',
-      'Agronomic advisory layers',
+      'LoRa link between field nodes (SX1278, Planned)',
+      'Per-plot moisture targets and pump guards (Planned)',
+      'Offline-first field controller with later sync (Planned)',
+      'Tamper-evident season log per plot (Planned)',
     ],
-    cta: { label: 'Learn about Agro', to: '/contact#partnerships' },
+    cta: { label: 'See Synk Twin', to: '/#synk-twin', isHash: false },
     accent: 'flagship',
+    hasSvgDiagram: false,
+    previewText:
+      'Vision — Our long-term direction for multi-zone farms. Explore the Farm view in Synk Twin on the home page.',
   },
 ];
 
@@ -87,14 +95,8 @@ export const Products: React.FC = () => {
     <Layout>
       <PageHeader
         eyebrow="Products"
-        title={
-          <>
-            Hardware and intelligence,
-            <br />
-            built for every scale.
-          </>
-        }
-        description="From single house plants to commercial fields — explore the LINN product family."
+        title="From one plant to a whole farm."
+        description="Four products on one idea: give each plant what it needs, check the sensors, explain the decision, and keep a record. Only Synk Core exists as a prototype today."
       />
 
       <section className="py-12 md:py-20">
@@ -102,6 +104,7 @@ export const Products: React.FC = () => {
           {PRODUCTS.map((prod) => {
             const Icon = prod.icon;
             const isFlagship = prod.accent === 'flagship';
+            const isPrototype = prod.status === 'Prototype';
 
             return (
               <div
@@ -110,21 +113,21 @@ export const Products: React.FC = () => {
                 tabIndex={0}
                 className={`group scroll-mt-32 rounded-3xl border p-8 md:p-12 transition-all cursor-default ${
                   isFlagship
-                    ? 'bg-foreground text-background border-foreground shadow-2xl'
-                    : 'bg-card border-border hover:border-primary/40'
+                    ? 'bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] border-[#2E3D28] dark:border-[#A9B887]/40 shadow-2xl'
+                    : 'interactive-card bg-card border-border'
                 }`}
               >
                 <div className="grid lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-7">
                     <div className="flex items-center gap-3 mb-4">
-                      <IconBadge icon={Icon} active={isFlagship} />
+                      <IconBadge icon={Icon} active={isFlagship || isPrototype} />
                       <span
-                        className={`text-xs px-3 py-1 rounded-full font-medium ${
-                          prod.status === 'Available now'
-                            ? 'bg-primary/15 text-primary'
+                        className={`text-xs px-3 py-1 rounded-full font-semibold ${
+                          isPrototype
+                            ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                             : isFlagship
-                            ? 'bg-background/20 text-background'
-                            : 'bg-muted text-muted-foreground'
+                            ? 'bg-[#A9B887] text-[#2E3D28]'
+                            : 'bg-muted text-muted-foreground border border-border'
                         }`}
                       >
                         {prod.status}
@@ -133,21 +136,21 @@ export const Products: React.FC = () => {
 
                     <h2
                       className={`text-3xl md:text-4xl font-semibold mb-2 ${
-                        isFlagship ? 'text-background' : 'text-foreground'
+                        isFlagship ? 'text-[#E8E9DF]' : 'text-foreground'
                       }`}
                     >
                       {prod.name}
                     </h2>
                     <p
                       className={`text-lg font-medium mb-4 ${
-                        isFlagship ? 'text-secondary' : 'text-primary'
+                        isFlagship ? 'text-[#A9B887]' : 'text-primary'
                       }`}
                     >
                       {prod.tagline}
                     </p>
                     <p
                       className={`leading-relaxed mb-8 max-w-xl ${
-                        isFlagship ? 'text-background/70' : 'text-muted-foreground'
+                        isFlagship ? 'text-[#B9C0AD]' : 'text-muted-foreground'
                       }`}
                     >
                       {prod.description}
@@ -159,45 +162,153 @@ export const Products: React.FC = () => {
                           <span
                             className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 ${
                               isFlagship
-                                ? 'bg-secondary/20 text-secondary'
+                                ? 'bg-[#A9B887] text-[#2E3D28]'
                                 : 'bg-primary/15 text-primary'
                             }`}
                           >
                             <Check className="h-3 w-3" />
                           </span>
-                          <span className={isFlagship ? 'text-background/90' : 'text-foreground/90'}>
+                          <span className={isFlagship ? 'text-[#E8E9DF]' : 'text-foreground'}>
                             {feature}
                           </span>
                         </div>
                       ))}
                     </div>
 
-                    <Link
-                      to={prod.cta.to}
-                      className={`inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold transition-colors shadow ${
-                        isFlagship
-                          ? 'bg-secondary text-secondary-foreground hover:bg-secondary/90'
-                          : 'bg-primary text-primary-foreground hover:bg-primary/90'
-                      }`}
-                    >
-                      {prod.cta.label} <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
+                    {prod.cta.isHash ? (
+                      <a
+                        href={prod.cta.to}
+                        className={`inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold transition-colors shadow ${
+                          isFlagship
+                            ? 'bg-[#A9B887] text-[#2E3D28] hover:bg-[#A9B887]/90'
+                            : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                        }`}
+                      >
+                        {prod.cta.label} <ArrowRight className="ml-2 h-4 w-4" />
+                      </a>
+                    ) : (
+                      <Link
+                        to={prod.cta.to}
+                        className={`inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold transition-colors shadow ${
+                          isFlagship
+                            ? 'bg-[#A9B887] text-[#2E3D28] hover:bg-[#A9B887]/90'
+                            : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                        }`}
+                      >
+                        {prod.cta.label} <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    )}
                   </div>
 
                   <div className="lg:col-span-5">
-                    {prod.image ? (
-                      <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl">
-                        <img
-                          src={prod.image}
-                          alt={prod.name}
-                          className="w-full h-auto object-cover"
-                        />
+                    {prod.hasSvgDiagram ? (
+                      <div className="rounded-2xl border border-border bg-background/70 p-4 shadow-md">
+                        <div className="flex items-center justify-between gap-2 mb-3 text-xs">
+                          <span className="font-semibold uppercase tracking-wider text-muted-foreground">
+                            Synk Core Benchtop Loop
+                          </span>
+                          <SourceTag type="SIMULATED" />
+                        </div>
+
+                        <svg
+                          viewBox="0 0 460 300"
+                          className="w-full h-auto rounded-xl border border-border bg-[#E8E9DF] select-none"
+                          role="img"
+                          aria-label="Illustration of Synk Core controller connected to capacitive soil moisture probe, DS18B20, AHT10 and relay-driven pump with Designed safety limits"
+                        >
+                          {/* Bench surface */}
+                          <rect x="0" y="0" width="460" height="225" fill="#E8E9DF" />
+                          <rect x="0" y="225" width="460" height="75" fill="#D5D8C8" />
+                          <line x1="0" y1="225" x2="460" y2="225" stroke="#2E3D28" strokeWidth="2" />
+
+                          {/* ESP32-S3 Synk Core Box */}
+                          <rect
+                            x="24"
+                            y="42"
+                            width="154"
+                            height="145"
+                            rx="14"
+                            fill="#2E3D28"
+                            stroke="#2E3D28"
+                            strokeWidth="2"
+                          />
+                          <rect x="38" y="56" width="126" height="54" rx="8" fill="#A9B887" />
+                          <text x="101" y="79" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-bold">
+                            SYNK CORE
+                          </text>
+                          <text x="101" y="96" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-mono font-semibold">
+                            ESP32-S3 · PROTOTYPE
+                          </text>
+                          <text x="101" y="136" textAnchor="middle" fill="#E8E9DF" className="text-[9.5px] font-mono">
+                            AHT10 · DS18B20 · CAP
+                          </text>
+                          <text x="101" y="156" textAnchor="middle" fill="#A9B887" className="text-[9px] font-mono">
+                            60s MAX · 10m COOLDOWN
+                          </text>
+                          <text x="101" y="172" textAnchor="middle" fill="#E8E9DF" className="text-[8.5px] font-mono">
+                            SHA-256 LOG ON DEVICE
+                          </text>
+
+                          {/* Plant & Pot */}
+                          <line x1="274" y1="145" x2="274" y2="68" stroke="#2E3D28" strokeWidth="3.5" strokeLinecap="round" />
+                          <path d="M 274 112 C 242 104, 238 80, 266 84 Z" fill="#A9B887" stroke="#2E3D28" strokeWidth="2" />
+                          <path d="M 274 96 C 306 88, 310 64, 282 70 Z" fill="#2E3D28" stroke="#2E3D28" strokeWidth="1.5" />
+                          <polygon
+                            points="230,145 318,145 306,225 242,225"
+                            fill="#EFF0E8"
+                            stroke="#2E3D28"
+                            strokeWidth="2.5"
+                          />
+                          <rect x="232" y="145" width="84" height="13" rx="3" fill="#2E3D28" />
+
+                          {/* Sensor Wires */}
+                          <path d="M 178 122 L 256 122 L 256 192" fill="none" stroke="#2E3D28" strokeWidth="2" />
+                          <circle cx="256" cy="192" r="4.5" fill="#A9B887" stroke="#2E3D28" strokeWidth="2" />
+                          <path
+                            d="M 178 152 L 292 152 L 292 200"
+                            fill="none"
+                            stroke="#2E3D28"
+                            strokeWidth="2"
+                            strokeDasharray="4 3"
+                          />
+
+                          {/* Relay Pump & Tank */}
+                          <rect
+                            x="352"
+                            y="108"
+                            width="84"
+                            height="117"
+                            rx="10"
+                            fill="#EFF0E8"
+                            stroke="#2E3D28"
+                            strokeWidth="2"
+                          />
+                          <rect x="358" y="148" width="72" height="71" rx="6" fill="#A9B887" />
+                          <text x="394" y="128" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-bold">
+                            PUMP GUARD
+                          </text>
+                          <text x="394" y="182" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono font-bold">
+                            DESIGNED
+                          </text>
+                          <text x="394" y="198" textAnchor="middle" fill="#2E3D28" className="text-[8.5px] font-mono">
+                            DRY-RUN GUARD
+                          </text>
+
+                          {/* Caption inside SVG */}
+                          <text x="230" y="264" textAnchor="middle" fill="#2E3D28" className="text-[10.5px] font-mono font-semibold">
+                            34.0% &lt; 35% band → Water 110 ml (22 s) · SIMULATED
+                          </text>
+                        </svg>
+
+                        <p className="text-xs text-muted-foreground mt-3 text-right">
+                          Illustration. Prototype photo to follow.
+                        </p>
                       </div>
                     ) : (
                       <div
                         className={`rounded-2xl border p-8 flex flex-col justify-center items-center text-center min-h-[16rem] ${
                           isFlagship
-                            ? 'bg-background/5 border-background/10'
+                            ? 'bg-[#364630] border-[#E8E9DF]/15'
                             : 'bg-muted/40 border-border'
                         }`}
                       >
@@ -207,19 +318,28 @@ export const Products: React.FC = () => {
                           className="mb-4"
                           active={isFlagship}
                         />
+                        <span
+                          className={`text-xs font-semibold px-3 py-1 rounded-full mb-3 ${
+                            isFlagship
+                              ? 'bg-[#A9B887] text-[#2E3D28]'
+                              : 'bg-background text-foreground border border-border'
+                          }`}
+                        >
+                          {prod.status}
+                        </span>
                         <h4
                           className={`text-lg font-semibold mb-2 ${
-                            isFlagship ? 'text-background' : 'text-foreground'
+                            isFlagship ? 'text-[#E8E9DF]' : 'text-foreground'
                           }`}
                         >
-                          {prod.name} Preview
+                          {prod.name}
                         </h4>
                         <p
-                          className={`text-xs max-w-xs ${
-                            isFlagship ? 'text-background/60' : 'text-muted-foreground'
+                          className={`text-sm max-w-xs leading-relaxed ${
+                            isFlagship ? 'text-[#B9C0AD]' : 'text-muted-foreground'
                           }`}
                         >
-                          Designed for future rollout across regional partners and enterprise grower pilots.
+                          {prod.previewText}
                         </p>
                       </div>
                     )}

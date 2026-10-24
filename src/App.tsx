@@ -1,7 +1,6 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { Products } from './pages/Products';
-import { StarterRevB } from './pages/StarterRevB';
 import { Platform } from './pages/Platform';
 import { Demo } from './pages/Demo';
 import { Solutions } from './pages/Solutions';
@@ -16,7 +15,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/products/starter-rev-b" element={<StarterRevB />} />
+        <Route path="/products/starter-rev-b" element={<Navigate to="/#the-device" replace />} />
         <Route path="/platform" element={<Platform />} />
         <Route path="/demo" element={<Demo />} />
         <Route path="/solutions" element={<Solutions />} />

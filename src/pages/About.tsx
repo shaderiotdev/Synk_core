@@ -1,31 +1,69 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Droplets, Wheat, Leaf, Earth, ArrowRight } from 'lucide-react';
+import {
+  FlaskConical,
+  Clock,
+  MapPin,
+  Mail,
+  ArrowRight,
+} from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { PioneerProgram } from '../components/PioneerProgram';
 import { IconBadge } from '../components/IconBadge';
 
-const GUIDING_THEMES = [
+const SIX_RULES = [
   {
-    icon: Droplets,
-    title: 'Water conservation',
-    desc: 'Make every drop count, at every scale.',
+    num: '01',
+    title: 'Each plant gets what it needs',
+    desc: 'Targets are set per plant, not per field.',
   },
   {
-    icon: Wheat,
-    title: 'Sustainable agriculture',
-    desc: 'Help growers do more with less.',
+    num: '02',
+    title: 'It checks its own sensors',
+    desc: 'A reading that makes no sense is rejected, not obeyed.',
   },
   {
-    icon: Leaf,
-    title: 'Better growing outcomes',
-    desc: 'Healthier plants, more resilient environments.',
+    num: '03',
+    title: 'It explains every decision',
+    desc: 'Every run or skip comes with a reason.',
   },
   {
-    icon: Earth,
-    title: 'Global impact',
-    desc: 'A platform that serves homes and farms worldwide.',
+    num: '04',
+    title: 'A record no one can quietly edit',
+    desc: 'Each decision gets a SHA-256 fingerprint.',
+  },
+  {
+    num: '05',
+    title: 'It keeps working offline',
+    desc: 'Decisions happen on the device, and the record syncs later.',
+  },
+  {
+    num: '06',
+    title: 'It starts with one plant',
+    desc: 'The same logic is built to scale from a pot to a farm. One plant today.',
+  },
+];
+
+const STAGE_CARDS = [
+  {
+    icon: FlaskConical,
+    title: 'What exists today',
+    body: 'Synk Core single-plant prototype (ESP32-S3, capacitive soil moisture sensor, DS18B20 soil temperature, AHT10 air temperature & humidity, and a relay-driven pump with Designed safety limits) and the interactive simulated demo on this site.',
+  },
+  {
+    icon: Clock,
+    title: 'What does not exist yet',
+    body: 'Nothing is deployed or sold today. Multi-pot setups (Synk Home, In development), nursery beds (Synk Grow, Vision), farm plots (Synk Field, Vision), LoRa links, tank-level sensors, and the mobile app are not built yet.',
+  },
+  {
+    icon: MapPin,
+    title: 'Where',
+    body: 'India',
+  },
+  {
+    icon: Mail,
+    title: 'Contact',
+    body: 'info@synkcore.in · synkcore.in',
   },
 ];
 
@@ -33,111 +71,112 @@ export const About: React.FC = () => {
   return (
     <Layout>
       <PageHeader
-        eyebrow="About LINN"
-        title={
-          <>
-            Building the intelligence layer
-            <br />
-            for the natural world.
-          </>
-        }
-        description="LINN exists to help every plant receive the right care at the right time — from a single home plant to global agriculture."
+        eyebrow="About Synk"
+        title="Why Synk exists, and the rules it follows."
+        description="Synk is built in India. Here is what it is for, how it is built, and what we won't do."
       />
 
-      {/* Mission & Vision */}
+      {/* Mission & Direction */}
       <section id="vision" className="py-12 md:py-20">
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-10">
-          {[
-            {
-              title: 'Our mission',
-              body: 'Help every plant receive the right care at the right time — with intelligence, precision and respect for the resources it takes to grow.',
-            },
-            {
-              title: 'Our vision',
-              body: 'Become the intelligence layer connecting plants, growers and environments worldwide — from windowsills to commercial agriculture.',
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-3xl border border-border bg-card p-10 shadow-sm"
-            >
-              <h2 className="text-3xl font-semibold tracking-tight text-foreground mb-4">
-                {item.title}
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Why LINN exists */}
-      <section className="relative py-24 md:py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/assets/mission-BZextt7R.jpg"
-            alt="Nature and plant cultivation"
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/40" />
-        </div>
-
-        <div className="relative container mx-auto px-6">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
-              Why LINN exists
+          <div className="rounded-3xl border border-border bg-card p-10 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+              Our mission
             </p>
-            <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-foreground mb-8 leading-[1.05]">
-              For a planet that grows more,
-              <br />
-              with less.
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-4">
+              Give each plant what it needs, and show how the decision was made.
             </h2>
-            <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
-              <p>
-                Water is the world's most precious resource. The way we use it to
-                grow food, plants and life around us deserves to be intentional,
-                intelligent and sustainable.
-              </p>
-              <p>
-                LINN began with a simple personal challenge — and evolved into a
-                long-term vision for how plants, water and people connect at every
-                scale.
-              </p>
-            </div>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              Irrigation should answer one question: what does this plant need right
+              now? Saving water follows from getting that right. Synk answers it plant
+              by plant, checks its own sensors before acting, explains every decision
+              in plain words, and keeps a record anyone can check.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-border bg-card p-10 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+              Where we are going
+            </p>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-4">
+              From one pot on a bench to multi-pot gardens, nurseries, and farms.
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              We are starting with a single-plant prototype (Synk Core) in India. Once
+              sensor self-checks, Designed pump limits, and tamper-evident records are
+              proven on real plants in pilot runs, we will bring the same loop to Synk
+              Home, Synk Grow, and Synk Field.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* What we stand for */}
-      <section className="py-24 md:py-32">
+      {/* Six Rules We Build By */}
+      <section className="py-20 md:py-28 bg-muted/30">
         <div className="container mx-auto px-6">
-          <div className="max-w-2xl mb-16">
+          <div className="max-w-2xl mb-14">
             <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
-              What we stand for
+              Six rules we build by
             </p>
             <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
-              Themes that guide every decision.
+              Same rules on the bench and in the field.
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {GUIDING_THEMES.map((theme) => {
-              const Icon = theme.icon;
-              return (
-                <div
-                  key={theme.title}
-                  tabIndex={0}
-                  className="card-interactive group rounded-3xl border border-border bg-card p-8 shadow-sm hover:border-primary/40 transition-all cursor-default"
-                >
-                  <IconBadge icon={Icon} className="mb-5" />
-                  <h3 className="text-lg font-semibold mb-2 text-foreground">
-                    {theme.title}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SIX_RULES.map((rule) => (
+              <div
+                key={rule.num}
+                tabIndex={0}
+                className="interactive-card rounded-3xl border border-border bg-card p-8 cursor-default flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block text-xs font-mono font-semibold text-primary mb-3">
+                    {rule.num}
+                  </span>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    {rule.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    {theme.desc}
+                    {rule.desc}
                   </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stage Today: Four Honesty Cards */}
+      <section className="py-20 md:py-28">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mb-14">
+            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+              Stage today
+            </p>
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+              What exists today, and what does not.
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {STAGE_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  tabIndex={0}
+                  className="interactive-card rounded-3xl border border-border bg-card p-7 cursor-default flex flex-col justify-between"
+                >
+                  <div>
+                    <IconBadge icon={Icon} className="mb-5" />
+                    <h3 className="text-lg font-semibold text-foreground mb-2">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {card.body}
+                    </p>
+                  </div>
                 </div>
               );
             })}
@@ -145,48 +184,34 @@ export const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Press & Investors */}
-      <section id="press" className="py-24 md:py-32 bg-muted/30">
+      {/* Collaborate (replaces Press & Investors and Careers) */}
+      <section id="collaborate" className="py-24 md:py-32 bg-muted/30">
         <div className="container mx-auto px-6 max-w-4xl text-center">
           <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
-            Press & investors
+            Collaborate
           </p>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight mb-6">
-            Partner with LINN.
+            Test with us or talk to us.
           </h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
-            We work with investors, distributors, retailers, commercial growers and
-            strategic partners building the future of intelligent irrigation.
+          <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
+            We are preparing small, collaborative pilot runs in India. If you grow
+            plants at home, run a nursery, or research irrigation and want to test a
+            prototype or share feedback, we would be glad to hear from you.
           </p>
-          <Link
-            to="/contact#partnerships"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
-          >
-            Get in touch <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Careers */}
-      <section id="careers" className="py-24 md:py-32">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
-            Careers
-          </p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight mb-6">
-            Build the future of intelligent irrigation with us.
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            We're a small, focused team working at the intersection of hardware,
-            software and the natural world. If that sounds like home — we'd love to
-            meet you.
-          </p>
-          <Link
-            to="/contact"
-            className="btn-nav inline-flex h-11 items-center justify-center rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground hover:bg-muted transition-colors"
-          >
-            Say hello <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#join-a-pilot"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+            >
+              Join a pilot <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
+            <a
+              href="mailto:info@synkcore.in"
+              className="nav-btn-interactive inline-flex h-12 items-center justify-center rounded-full border border-border bg-background px-6 text-base font-medium text-foreground"
+            >
+              Email info@synkcore.in
+            </a>
+          </div>
         </div>
       </section>
 

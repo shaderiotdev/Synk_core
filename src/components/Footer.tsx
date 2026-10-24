@@ -1,152 +1,138 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Leaf,
-  MapPin,
-  Mail,
-  Phone,
-  Globe,
-  ArrowRight,
-  ShieldCheck,
-  Award,
-  Recycle,
-  Linkedin,
-  Twitter,
-  Youtube,
-  Instagram,
-  CheckCircle2,
-} from 'lucide-react';
+import { MapPin, Mail, Globe } from 'lucide-react';
 import { IconBadge } from './IconBadge';
+import { SourceTag } from './SourceTag';
+import { type SourceType } from '../data/demoFixtures';
 
-const FOOTER_GROUPS = [
+const FOOTER_COLUMNS = [
   {
     title: 'Company',
     links: [
-      { label: 'About LINN', to: '/about' },
-      { label: 'Vision', to: '/about#vision' },
-      { label: 'Careers', to: '/about#careers' },
-      { label: 'Contact', to: '/contact' },
+      { label: 'Our mission', to: '/#our-mission' },
+      { label: 'Behind Synk', to: '/#behind-synk' },
+      { label: 'Where we are', to: '/#where-we-are' },
     ],
   },
   {
     title: 'Products',
     links: [
-      { label: 'LINN STARTER Rev-B', to: '/products/starter-rev-b' },
-      { label: 'LINN Home', to: '/products#home' },
-      { label: 'LINN Pro', to: '/products#pro' },
-      { label: 'LINN Agro', to: '/products#agro' },
+      { label: 'Synk Core (Prototype)', to: '/#the-device' },
+      { label: 'Synk Home (In development)', to: '/products#home' },
+      { label: 'Synk Grow (Vision)', to: '/products#grow' },
+      { label: 'Synk Field (Vision)', to: '/products#field' },
     ],
   },
   {
     title: 'Platform',
     links: [
-      { label: 'Environmental Intelligence', to: '/platform#intelligence' },
-      { label: 'Smart Monitoring', to: '/platform#monitoring' },
-      { label: 'Predictive Irrigation', to: '/platform#predictive' },
-      { label: 'AI Recommendations', to: '/platform#ai' },
+      { label: 'See it run', to: '/demo' },
+      { label: 'Synk Twin', to: '/#synk-twin' },
+      { label: 'Proof you can check', to: '/#proof-you-can-check' },
+      { label: 'Under the hood', to: '/#under-the-hood' },
     ],
   },
   {
-    title: 'Resources',
+    title: 'Get involved',
     links: [
-      { label: 'Documentation', to: '/technology' },
-      { label: 'Installation Guide', to: '/technology#install' },
-      { label: 'FAQ', to: '/#faq' },
-      { label: 'Support', to: '/contact' },
-    ],
-  },
-  {
-    title: 'Partner with LINN',
-    links: [
-      { label: 'Become a Distributor', to: '/#distributor' },
-      { label: 'Partnership Opportunities', to: '/contact#partnerships' },
-      { label: 'Commercial Inquiries', to: '/contact#partnerships' },
-      { label: 'Media Inquiries', to: '/contact' },
-      { label: 'Press Kit', to: '/about#press' },
+      { label: 'Join a pilot', to: '/#join-a-pilot' },
+      { label: 'Questions', to: '/#questions' },
+      {
+        label: 'Partnership enquiries by email',
+        href: 'mailto:info@synkcore.in?subject=Synk%20Enquiry',
+      },
     ],
   },
 ];
 
-const CERTIFICATIONS = [
-  { label: 'CE Ready Design', Icon: ShieldCheck },
-  { label: 'IP65 Enclosure', Icon: Award },
-  { label: 'RoHS Compliant Components', Icon: Recycle },
+const TAG_LEGEND_ITEMS: Array<{ type: SourceType; desc: string }> = [
+  { type: 'SIMULATED', desc: 'Demo-day sample value' },
+  { type: 'COMPUTED', desc: 'Worked out from other values' },
+  { type: 'LIVE', desc: 'Real sensor reading (none yet)' },
+  { type: 'AWAITING SENSOR', desc: 'Hardware not connected yet' },
 ];
 
 export const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setTimeout(() => {
-        setEmail('');
-        setSubscribed(false);
-      }, 4000);
-    }
-  };
-
   return (
-    <footer className="bg-foreground text-background pt-20 pb-10">
+    <footer className="bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] border-t border-[#E8E9DF]/15 pt-20 pb-10">
       <div className="container mx-auto px-6">
-        {/* Top Section with Company Bio & Navigation Links */}
-        <div className="grid lg:grid-cols-12 gap-12 pb-16 border-b border-background/10">
+        <div className="grid lg:grid-cols-12 gap-12 pb-14 border-b border-[#E8E9DF]/15">
           <div className="lg:col-span-4">
-            <Link to="/" className="flex items-center gap-2 mb-6 group">
-              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center transition-transform group-hover:scale-105">
-                <Leaf className="h-4 w-4 text-primary-foreground" />
+            <Link to="/" className="flex items-center gap-2.5 mb-6 group">
+              <div className="w-9 h-9 rounded-xl bg-[#2E3D28] border border-[#A9B887]/50 flex items-center justify-center transition-transform group-hover:scale-105 text-[#E8E9DF] shadow-sm">
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  strokeWidth="13"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                >
+                  <path d="M 297.02 248.5 L 208.97 160.45 L 251.39 118.03 L 385.08 248.5 Z" />
+                  <path d="M 297.02 263.5 L 385.08 263.5 L 251.39 393.97 L 208.97 351.55 Z" />
+                  <path d="M 284.05 256.0 L 207.69 179.64 L 165.26 222.06 L 199.2 256.0 L 165.26 289.94 L 207.69 332.36 Z" />
+                </svg>
               </div>
-              <span className="text-xl font-semibold tracking-tight">LINN</span>
+              <span className="text-xl font-semibold tracking-tight text-[#E8E9DF]">
+                Synk
+              </span>
             </Link>
 
-            <p className="text-background/70 leading-relaxed mb-6 max-w-sm">
-              LINN is building the future of intelligent irrigation and environmental intelligence.
+            <p className="text-[#E8E9DF] leading-relaxed mb-3 max-w-md font-medium">
+              Irrigation you can verify.
             </p>
-            <p className="text-background/50 text-sm leading-relaxed max-w-sm mb-8">
-              From home gardens to commercial agriculture, LINN helps growers make smarter decisions through data-driven insights.
+            <p className="text-[#B9C0AD] text-sm leading-relaxed max-w-md mb-8">
+              An irrigation system that gives each plant what it needs, checks its
+              own sensors, explains every decision and keeps a tamper-evident record,
+              online or off, from a single plant to a whole farm.
             </p>
 
-            <div className="space-y-2.5 text-sm text-background/70">
+            <div className="space-y-2.5 text-sm text-[#B9C0AD]">
               <div className="flex items-center gap-2.5 group">
                 <IconBadge icon={MapPin} size="sm" />
-                <span>Bangalore, India</span>
+                <span>India</span>
               </div>
               <div className="flex items-center gap-2.5 group">
                 <IconBadge icon={Mail} size="sm" />
-                <a href="mailto:hello@linnagro.com" className="hover:text-background transition-colors">
-                  hello@linnagro.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5 group">
-                <IconBadge icon={Phone} size="sm" />
-                <a href="tel:+918000000000" className="hover:text-background transition-colors">
-                  +91 80 0000 0000
+                <a
+                  href="mailto:info@synkcore.in"
+                  className="hover:text-[#E8E9DF] transition-colors"
+                >
+                  info@synkcore.in
                 </a>
               </div>
               <div className="flex items-center gap-2.5 group">
                 <IconBadge icon={Globe} size="sm" />
-                <span>linnagro.com</span>
+                <span>synkcore.in</span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-5 gap-8">
-            {FOOTER_GROUPS.map((group) => (
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            {FOOTER_COLUMNS.map((group) => (
               <div key={group.title}>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-background/60 mb-4">
+                <h4 className="text-xs font-semibold uppercase tracking-widest text-[#A9B887] mb-4">
                   {group.title}
                 </h4>
-                <ul className="space-y-3">
+                <ul className="space-y-2.5">
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <Link
-                        to={link.to}
-                        className="text-sm text-background/80 hover:text-background transition-colors"
-                      >
-                        {link.label}
-                      </Link>
+                      {'href' in link && link.href ? (
+                        <a
+                          href={link.href}
+                          className="text-sm text-[#B9C0AD] hover:text-[#E8E9DF] transition-colors"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.to!}
+                          className="text-sm text-[#B9C0AD] hover:text-[#E8E9DF] transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -155,94 +141,42 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Newsletter & Certifications */}
-        <div className="grid lg:grid-cols-2 gap-10 py-12 border-b border-background/10">
-          <div>
-            <h4 className="text-lg font-semibold mb-2">Stay ahead of the season</h4>
-            <p className="text-sm text-background/60 mb-5 max-w-md">
-              Product updates, pilot results and launch news — a few times a year, never spam.
-            </p>
-            {subscribed ? (
-              <div className="flex items-center gap-2 text-sm text-secondary bg-background/10 px-4 py-3 rounded-xl max-w-md">
-                <CheckCircle2 className="h-5 w-5 text-secondary" />
-                <span>You're on the list. We'll share product updates and launch news.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  aria-label="Email address"
-                  className="flex h-10 w-full rounded-md border border-background/20 bg-background/10 px-3 py-2 text-sm text-background placeholder:text-background/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        {/* Compact 4-tag Source Legend Strip above Copyright Bar */}
+        <div className="py-5 border-b border-[#E8E9DF]/15 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <span className="font-semibold uppercase tracking-wider text-[#A9B887]">
+            How to read this site:
+          </span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+            {TAG_LEGEND_ITEMS.map((item) => (
+              <div key={item.type} className="flex items-center gap-2">
+                <SourceTag
+                  type={item.type}
+                  className={
+                    item.type === 'SIMULATED'
+                      ? '!text-[#E8E9DF] !border-[#A9B887]'
+                      : item.type === 'AWAITING SENSOR'
+                      ? '!text-[#B9C0AD] !border-[#B9C0AD]'
+                      : ''
+                  }
                 />
-                <button
-                  type="submit"
-                  className="inline-flex h-10 items-center justify-center shrink-0 rounded-md bg-secondary px-4 text-sm font-medium text-secondary-foreground shadow hover:bg-secondary/90 transition-colors"
-                >
-                  Subscribe <ArrowRight className="ml-2 h-4 w-4" />
-                </button>
-              </form>
-            )}
-          </div>
-
-          <div className="lg:justify-self-end">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-background/60 mb-4">
-              Standards & Certifications
-            </h4>
-            <ul className="space-y-3">
-              {CERTIFICATIONS.map(({ label, Icon }) => (
-                <li key={label} tabIndex={0} className="flex items-center gap-3 text-sm text-background/70 group cursor-default">
-                  <IconBadge icon={Icon} size="sm" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Social Icons & Pilot Notice */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 py-8 border-b border-background/10">
-          <div className="flex items-center gap-3">
-            {[
-              { Icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-              { Icon: Twitter, href: 'https://twitter.com', label: 'X' },
-              { Icon: Youtube, href: 'https://youtube.com', label: 'YouTube' },
-              { Icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
-            ].map(({ Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="w-10 h-10 rounded-full border border-background/15 flex items-center justify-center hover:bg-background hover:text-foreground transition-colors"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
+                <span className="text-[#B9C0AD]">{item.desc}</span>
+              </div>
             ))}
           </div>
-          <p className="text-sm text-background/60 max-w-2xl md:text-right">
-            Currently accepting pilot partnerships for home gardens, nurseries and controlled growing environments.
-          </p>
         </div>
 
-        {/* Bottom Bar: Copyright & Legal */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-xs text-background/50">
-          <p>© 2026 LINN Technologies Pvt. Ltd. All rights reserved. Bangalore, India.</p>
-          <div className="flex items-center gap-6">
-            <a href="#privacy" className="hover:text-background transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#terms" className="hover:text-background transition-colors">
-              Terms of Service
-            </a>
-            <a href="#cookies" className="hover:text-background transition-colors">
-              Cookie Policy
-            </a>
-          </div>
+        {/* Bottom Bar */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 text-xs text-[#B9C0AD]">
+          <p>© 2026 Synk · synkcore.in · India</p>
+          <p>
+            Prototype in progress · Nothing is deployed or sold today ·{' '}
+            <Link
+              to="/#join-a-pilot"
+              className="text-[#A9B887] hover:underline font-medium"
+            >
+              Join a pilot
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

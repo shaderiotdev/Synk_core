@@ -1,237 +1,270 @@
 import React, { useState, useEffect } from 'react';
+import { type DecisionEntry } from '../data/demoFixtures';
 import { calculateSha256 } from '../lib/crypto';
-import type { DecisionEntry } from '../data/demoFixtures';
+import { SourceTag } from './SourceTag';
 import {
   X,
   ShieldCheck,
   ShieldAlert,
   RotateCcw,
-  KeyRound,
-  FileText,
+  Sparkles,
   CheckCircle2,
+  AlertOctagon,
+  Lock,
 } from 'lucide-react';
 
 interface VerifyModalProps {
-  entries: DecisionEntry[];
   isOpen: boolean;
   onClose: () => void;
+  entries: DecisionEntry[];
   initialEntryId?: string;
 }
 
 export const VerifyModal: React.FC<VerifyModalProps> = ({
-  entries,
   isOpen,
   onClose,
+  entries,
   initialEntryId,
 }) => {
-  const [selectedEntryId, setSelectedEntryId] = useState<string>(
-    initialEntryId || entries[0].id
+  const [selectedId, setSelectedId] = useState<string>(
+    initialEntryId ?? entries[0]?.id ?? 'dec-4'
   );
-  const selectedEntry = entries.find((e) => e.id === selectedEntryId) || entries[0];
-
-  const [rawText, setRawText] = useState<string>(selectedEntry.rawText);
-  const [canonicalHash, setCanonicalHash] = useState<string>('');
+  const [payloadText, setPayloadText] = useState<string>('');
   const [computedHash, setComputedHash] = useState<string>('');
-  const [isMatch, setIsMatch] = useState<boolean>(true);
+  const [expectedHash, setExpectedHash] = useState<string>('');
+  const [chainValid, setChainValid] = useState<boolean>(true);
 
-  // When selected entry changes, calculate its genuine original hash
-  useEffect(() => {
-    setRawText(selectedEntry.rawText);
-    calculateSha256(selectedEntry.rawText).then((hash) => {
-      setCanonicalHash(hash);
-      setComputedHash(hash);
-      setIsMatch(true);
-    });
-  }, [selectedEntryId, selectedEntry]);
+  const selectedEntry =
+    entries.find((e) => e.id === selectedId) ?? entries[0];
 
-  // When rawText is edited by visitor, dynamically recompute SHA-256 in real time!
+  // Sync selectedId when initialEntryId changes or modal opens
   useEffect(() => {
-    let isCurrent = true;
-    calculateSha256(rawText).then((hash) => {
-      if (!isCurrent) return;
-      setComputedHash(hash);
-      setIsMatch(hash.toLowerCase() === canonicalHash.toLowerCase());
-    });
+    if (isOpen && entries.length > 0) {
+      const targetId = initialEntryId ?? entries[0].id;
+      setSelectedId(targetId);
+      const target = entries.find((e) => e.id === targetId) ?? entries[0];
+      if (target) {
+        setPayloadText(target.rawText);
+      }
+    }
+  }, [isOpen, initialEntryId, entries]);
+
+  // Recompute live SHA-256 whenever payloadText or selectedEntry changes
+  useEffect(() => {
+    let active = true;
+    async function updateLiveHash() {
+      if (!selectedEntry) return;
+      const liveHash = await calculateSha256(payloadText);
+      const canonicalHash = await calculateSha256(selectedEntry.rawText);
+      if (active) {
+        setComputedHash(liveHash);
+        setExpectedHash(canonicalHash);
+        setChainValid(liveHash === canonicalHash);
+      }
+    }
+    updateLiveHash();
     return () => {
-      isCurrent = false;
+      active = false;
     };
-  }, [rawText, canonicalHash]);
+  }, [payloadText, selectedEntry]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !selectedEntry) return null;
+
+  const handleSelectEntry = (entry: DecisionEntry) => {
+    setSelectedId(entry.id);
+    setPayloadText(entry.rawText);
+  };
+
+  const handleSimulateTamper = () => {
+    if (payloadText.includes('110ml')) {
+      setPayloadText(payloadText.replace('110ml', '250ml'));
+    } else if (payloadText.includes('0ml')) {
+      setPayloadText(payloadText.replace('0ml', '95ml'));
+    } else {
+      setPayloadText(payloadText + '|TAMPERED');
+    }
+  };
 
   const handleReset = () => {
-    setRawText(selectedEntry.rawText);
+    setPayloadText(selectedEntry.rawText);
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E3D28]/75 backdrop-blur-xs animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="verify-modal-title"
     >
-      <div className="relative w-full max-w-2xl rounded-3xl border border-border bg-card p-6 md:p-8 shadow-2xl text-foreground max-h-[90vh] overflow-y-auto">
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
-          aria-label="Close verification modal"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        {/* Modal Header */}
-        <div className="flex items-center gap-3 mb-2">
-          <span className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-            <KeyRound className="h-5 w-5" />
-          </span>
-          <div>
-            <h3 id="verify-modal-title" className="text-xl font-bold tracking-tight">
-              Cryptographic Entry Verification
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Powered by native browser Web Crypto API (SHA-256)
-            </p>
-          </div>
-        </div>
-
-        <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-          Every decision made by Synk is formatted into a canonical string and hashed with
-          SHA-256. If any character, timestamp, or value is altered, the cryptographic
-          fingerprint changes completely, creating a tamper-evident audit trail.
-        </p>
-
-        {/* Entry Selector */}
-        <div className="mb-5">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-            Select Decision Log Entry:
-          </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {entries.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedEntryId(item.id)}
-                className={`px-3 py-2 rounded-xl text-left border text-xs transition-all cursor-pointer ${
-                  selectedEntryId === item.id
-                    ? 'border-primary bg-primary/10 font-semibold text-primary shadow-sm'
-                    : 'border-border bg-background hover:bg-muted/50 text-foreground'
-                }`}
-              >
-                <div className="font-mono text-[11px] text-muted-foreground">
-                  {item.time}
-                </div>
-                <div className="truncate font-medium">{item.decision}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Verification Status Banner */}
+      <div className="bg-card border border-border rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 md:p-7 text-foreground">
+        {/* Top Banner: Chain Status */}
         <div
-          className={`p-4 rounded-2xl border mb-6 transition-all duration-300 ${
-            isMatch
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-950 dark:text-emerald-100'
-              : 'border-destructive/40 bg-destructive/10 text-destructive-foreground dark:text-destructive-foreground'
+          className={`flex items-start justify-between gap-4 p-4 rounded-2xl mb-6 ${
+            chainValid
+              ? 'border border-[#2E3D28]/40 dark:border-[#A9B887]/50 bg-[#A9B887]/30 dark:bg-[#A9B887]/15 text-foreground'
+              : 'border-2 border-dashed border-[#2E3D28] bg-[#A9B887] text-[#2E3D28]'
           }`}
         >
           <div className="flex items-start gap-3">
-            {isMatch ? (
-              <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            {chainValid ? (
+              <ShieldCheck className="h-6 w-6 text-primary shrink-0 mt-0.5" />
             ) : (
-              <ShieldAlert className="h-6 w-6 text-destructive shrink-0 mt-0.5" />
+              <ShieldAlert className="h-6 w-6 text-[#2E3D28] shrink-0 mt-0.5" />
             )}
             <div>
-              <h4 className="font-bold text-sm">
-                {isMatch
-                  ? 'MATCH · Authentic record verified'
-                  : 'MISMATCH · Tampering detected!'}
-              </h4>
-              <p className="text-xs opacity-90 mt-0.5 leading-relaxed">
-                {isMatch
-                  ? 'The computed SHA-256 hash matches the anchored record in the Synk log.'
-                  : 'The content has been modified. The newly computed fingerprint does not match the anchored signature.'}
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 id="verify-modal-title" className="text-base font-bold">
+                  {chainValid
+                    ? 'Fingerprint Matches — Record Untouched'
+                    : 'Tamper Detected — Fingerprint Mismatch'}
+                </h2>
+                <SourceTag type="COMPUTED" />
+              </div>
+              <p
+                className={`text-xs mt-1 ${
+                  chainValid ? 'text-muted-foreground' : 'text-[#2E3D28] font-medium'
+                }`}
+              >
+                {chainValid
+                  ? 'The SHA-256 fingerprint computed directly in your browser matches the recorded log signature.'
+                  : 'The raw entry text below was modified. Its recomputed SHA-256 hash no longer matches the recorded fingerprint.'}
               </p>
             </div>
           </div>
-        </div>
-
-        {/* Canonical Record String Editable Area */}
-        <div className="mb-5">
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <FileText className="h-3.5 w-3.5" />
-              Canonical Entry Payload (Try editing text to test tampering):
-            </label>
-            {!isMatch && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer font-medium"
-              >
-                <RotateCcw className="h-3 w-3" />
-                Reset to original
-              </button>
-            )}
-          </div>
-          <textarea
-            value={rawText}
-            onChange={(e) => setRawText(e.target.value)}
-            rows={3}
-            className="w-full font-mono text-xs p-3 rounded-xl border border-input bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-foreground shadow-inner leading-relaxed"
-            placeholder="Edit any character to see the fingerprint change..."
-          />
-          <p className="text-[11px] text-muted-foreground mt-1.5 italic">
-            Format: [ISO8601 Timestamp]|[Decision Type]|[Sensor Reasoning]|[Delivered ml]
-          </p>
-        </div>
-
-        {/* Hashes Comparison Grid */}
-        <div className="space-y-3 p-4 rounded-2xl bg-muted/50 border border-border">
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
-              Anchored Fingerprint:
-            </span>
-            <div className="font-mono text-xs break-all bg-background px-3 py-2 rounded-lg border border-border text-foreground/80 flex items-center justify-between gap-2">
-              <span>{canonicalHash || 'Computing...'}</span>
-              <span className="shrink-0 text-[10px] font-semibold text-primary px-1.5 py-0.5 bg-primary/10 rounded">
-                ANCHORED
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
-              Live Computed SHA-256:
-            </span>
-            <div
-              className={`font-mono text-xs break-all px-3 py-2 rounded-lg border flex items-center justify-between gap-2 transition-colors ${
-                isMatch
-                  ? 'bg-background border-emerald-500/40 text-emerald-700 dark:text-emerald-400'
-                  : 'bg-destructive/5 border-destructive text-destructive font-semibold'
-              }`}
-            >
-              <span>{computedHash || 'Computing...'}</span>
-              <span
-                className={`shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded ${
-                  isMatch
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-destructive/15 text-destructive'
-                }`}
-              >
-                {isMatch ? 'MATCHES' : 'ALTERED'}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Modal Actions */}
-        <div className="mt-6 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl border border-border bg-background hover:bg-muted text-sm font-medium text-foreground transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-current opacity-80 hover:opacity-100 hover:bg-[#2E3D28]/10 transition-colors cursor-pointer"
+            aria-label="Close verification modal"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Entry Selector Tabs */}
+        <div className="mb-5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+            Select Log Entry to Verify
+          </label>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {entries.map((entry) => {
+              const active = entry.id === selectedEntry.id;
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  onClick={() => handleSelectEntry(entry)}
+                  className={`px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${
+                    active
+                      ? 'border-primary bg-primary/10 text-foreground font-semibold shadow-2xs'
+                      : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:border-primary/40'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs font-mono">
+                    <span>{entry.time}</span>
+                    {active && <Lock className="h-3 w-3 text-primary" />}
+                  </div>
+                  <div className="text-[11px] truncate mt-0.5">{entry.decision}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Hash Comparison Panel */}
+        <div className="grid grid-cols-1 gap-3 mb-5 p-4 rounded-2xl bg-muted/50 border border-border font-mono text-xs">
+          <div>
+            <div className="flex items-center justify-between text-muted-foreground mb-1">
+              <span>RECORDED SHA-256 FINGERPRINT ({selectedEntry.time})</span>
+              <span className="text-[10px] uppercase tracking-wider font-sans font-semibold text-primary">
+                Recorded Log
+              </span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-background border border-border break-all text-foreground select-all">
+              {expectedHash}
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-muted-foreground mb-1">
+              <span>RECOMPUTED SHA-256 IN BROWSER (WEB CRYPTO API)</span>
+              <span
+                className={`inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-sans font-bold px-2 py-0.5 rounded ${
+                  chainValid
+                    ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
+                    : 'bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28]'
+                }`}
+              >
+                {chainValid ? (
+                  <>
+                    <CheckCircle2 className="h-3 w-3" /> Match
+                  </>
+                ) : (
+                  <>
+                    <AlertOctagon className="h-3 w-3" /> Mismatch
+                  </>
+                )}
+              </span>
+            </div>
+            <div
+              className={`p-2.5 rounded-xl break-all select-all transition-colors ${
+                chainValid
+                  ? 'bg-background border border-[#2E3D28]/40 dark:border-[#A9B887]/50 text-foreground font-semibold'
+                  : 'bg-[#A9B887] border-2 border-dashed border-[#2E3D28] text-[#2E3D28] font-bold'
+              }`}
+            >
+              {computedHash}
+            </div>
+          </div>
+        </div>
+
+        {/* Editable Raw Text for Tamper Testing */}
+        <div className="mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label
+              htmlFor="canonical-payload-editor"
+              className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            >
+              Canonical Log Line (Edit any character to test tamper detection)
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleSimulateTamper}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#A9B887] text-[#2E3D28] border border-dashed border-[#2E3D28] hover:bg-[#A9B887]/85 transition-colors cursor-pointer"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Try changing a character
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-muted text-foreground border border-border hover:bg-muted/80 transition-colors cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="canonical-payload-editor"
+            value={payloadText}
+            onChange={(e) => setPayloadText(e.target.value)}
+            rows={3}
+            spellCheck={false}
+            className="w-full p-3.5 rounded-xl bg-background border border-border font-mono text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed"
+          />
+        </div>
+
+        {/* Footer */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-border text-xs text-muted-foreground">
+          <span>
+            Algorithm: <strong className="text-foreground font-mono">SHA-256</strong> · Computed in-browser via <code className="text-foreground">crypto.subtle.digest</code>
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors cursor-pointer self-end sm:self-auto"
           >
             Close
           </button>
