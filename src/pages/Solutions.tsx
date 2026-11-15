@@ -97,7 +97,7 @@ export const Solutions: React.FC = () => {
                   <div className="flex items-center justify-between gap-3 mb-6">
                     <IconBadge icon={Icon} active={isPrototype} />
                     <span
-                      className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                      className={`dm-11 px-3 py-1 rounded-full ${
                         isPrototype
                           ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                           : 'bg-muted text-muted-foreground border border-border'
@@ -107,13 +107,13 @@ export const Solutions: React.FC = () => {
                     </span>
                   </div>
 
-                  <h2 className="text-2xl font-semibold text-foreground mb-6">
+                  <h4 className="dm-22 text-foreground mb-6">
                     {sol.title}
-                  </h2>
+                  </h4>
 
                   <div className="space-y-5 text-sm">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">
+                      <p className="dm-11 uppercase text-muted-foreground mb-1">
                         Problem
                       </p>
                       <p className="text-foreground/90 leading-relaxed">
@@ -122,7 +122,7 @@ export const Solutions: React.FC = () => {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-1">
+                      <p className="dm-11 uppercase text-primary mb-1">
                         How Synk helps
                       </p>
                       <p className="text-foreground/90 leading-relaxed">
@@ -131,14 +131,14 @@ export const Solutions: React.FC = () => {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+                      <p className="dm-11 uppercase text-muted-foreground mb-2">
                         Tags
                       </p>
                       <ul className="flex flex-wrap gap-2">
                         {sol.tags.map((tag) => (
                           <li
                             key={tag}
-                            className="text-xs px-3 py-1.5 rounded-full bg-muted text-foreground"
+                            className="dm-11 px-3 py-1.5 rounded-full bg-muted text-foreground"
                           >
                             {tag}
                           </li>
@@ -149,7 +149,7 @@ export const Solutions: React.FC = () => {
                 </div>
 
                 <div className="pt-5 mt-6 border-t border-border text-sm">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">
+                  <p className="dm-11 uppercase text-muted-foreground mb-1">
                     What to expect
                   </p>
                   <p className="text-foreground font-medium leading-relaxed">

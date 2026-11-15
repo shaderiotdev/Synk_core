@@ -73,14 +73,14 @@ export const TechStack: React.FC = () => {
   return (
     <section
       id="under-the-hood"
-      className="py-24 md:py-32 bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] overflow-hidden scroll-mt-20"
+      className="py-24 md:py-32 bg-[#2E3D28] text-[#E8E9DF] overflow-hidden scroll-mt-20"
     >
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mb-16">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#A9B887] mb-4">
+          <p className="dm-11 uppercase text-[#A9B887] mb-4">
             Under the hood
           </p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-[#E8E9DF]">
+          <h2 className="tanker-h2 mb-6 text-[#E8E9DF]">
             Simple, inspectable parts — no black boxes.
           </h2>
           <p className="text-lg text-[#B9C0AD] leading-relaxed">
@@ -100,11 +100,11 @@ export const TechStack: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <IconBadge icon={Icon} size="sm" />
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#2E3D28] text-[#A9B887] border border-[#A9B887]/40">
+                  <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#2E3D28] text-[#A9B887] border border-[#A9B887]/40">
                     {status}
                   </span>
                 </div>
-                <h3 className="text-lg font-semibold text-[#E8E9DF] mb-1.5">{name}</h3>
+                <h4 className="dm-22 text-[#E8E9DF] mb-1.5">{name}</h4>
                 <p className="text-sm text-[#B9C0AD] leading-relaxed">{role}</p>
               </div>
             </div>

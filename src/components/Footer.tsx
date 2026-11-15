@@ -54,7 +54,7 @@ const TAG_LEGEND_ITEMS: Array<{ type: SourceType; desc: string }> = [
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] border-t border-[#E8E9DF]/15 pt-20 pb-10">
+    <footer className="bg-[#2E3D28] text-[#E8E9DF] border-t border-[#E8E9DF]/15 pt-20 pb-10">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-12 pb-14 border-b border-[#E8E9DF]/15">
           <div className="lg:col-span-4">
@@ -74,8 +74,8 @@ export const Footer: React.FC = () => {
                   <path d="M 284.05 256.0 L 207.69 179.64 L 165.26 222.06 L 199.2 256.0 L 165.26 289.94 L 207.69 332.36 Z" />
                 </svg>
               </div>
-              <span className="text-xl font-semibold tracking-tight text-[#E8E9DF]">
-                Synk
+              <span className="dm-22 uppercase text-[#E8E9DF]">
+                SYNK
               </span>
             </Link>
 
@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             {FOOTER_COLUMNS.map((group) => (
               <div key={group.title}>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-[#A9B887] mb-4">
+                <h4 className="dm-11 uppercase text-[#A9B887] mb-4">
                   {group.title}
                 </h4>
                 <ul className="space-y-2.5">
@@ -142,8 +142,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Compact 4-tag Source Legend Strip above Copyright Bar */}
-        <div className="py-5 border-b border-[#E8E9DF]/15 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <span className="font-semibold uppercase tracking-wider text-[#A9B887]">
+        <div className="py-5 border-b border-[#E8E9DF]/15 flex flex-wrap items-center justify-between gap-4 text-sm">
+          <span className="dm-11 uppercase text-[#A9B887]">
             How to read this site:
           </span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
@@ -153,26 +153,28 @@ export const Footer: React.FC = () => {
                   type={item.type}
                   className={
                     item.type === 'SIMULATED'
-                      ? '!text-[#E8E9DF] !border-[#A9B887]'
+                      ? '!text-[#E8E9DF] !border-[#E8E9DF]/70 [&>span]:!bg-[#E8E9DF]'
                       : item.type === 'AWAITING SENSOR'
-                      ? '!text-[#B9C0AD] !border-[#B9C0AD]'
+                      ? '!text-[#B9C0AD] !border-[#B9C0AD]/70 [&>span]:!bg-[#B9C0AD]'
+                      : item.type === 'LIVE'
+                      ? '!border-[#A9B887]'
                       : ''
                   }
                 />
-                <span className="text-[#B9C0AD]">{item.desc}</span>
+                <span className="text-sm text-[#B9C0AD]">{item.desc}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 text-xs text-[#B9C0AD]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 dm-11 text-[#B9C0AD]">
           <p>© 2026 Synk · synkcore.in · India</p>
           <p>
             Prototype in progress · Nothing is deployed or sold today ·{' '}
             <Link
               to="/#join-a-pilot"
-              className="text-[#A9B887] hover:underline font-medium"
+              className="dm-11 text-[#A9B887] hover:underline"
             >
               Join a pilot
             </Link>

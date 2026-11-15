@@ -80,12 +80,12 @@ export const About: React.FC = () => {
       <section id="vision" className="py-12 md:py-20">
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-10">
           <div className="rounded-3xl border border-border bg-card p-10 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+            <p className="dm-11 uppercase text-primary mb-3">
               Our mission
             </p>
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-4">
+            <h3 className="tanker-h3 text-foreground mb-4">
               Give each plant what it needs, and show how the decision was made.
-            </h2>
+            </h3>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               Irrigation should answer one question: what does this plant need right
               now? Saving water follows from getting that right. Synk answers it plant
@@ -95,12 +95,12 @@ export const About: React.FC = () => {
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-10 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+            <p className="dm-11 uppercase text-primary mb-3">
               Where we are going
             </p>
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground mb-4">
+            <h3 className="tanker-h3 text-foreground mb-4">
               From one pot on a bench to multi-pot gardens, nurseries, and farms.
-            </h2>
+            </h3>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               We are starting with a single-plant prototype (Synk Core) in India. Once
               sensor self-checks, Designed pump limits, and tamper-evident records are
@@ -115,10 +115,10 @@ export const About: React.FC = () => {
       <section className="py-20 md:py-28 bg-muted/30">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-14">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               Six rules we build by
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               Same rules on the bench and in the field.
             </h2>
           </div>
@@ -131,12 +131,12 @@ export const About: React.FC = () => {
                 className="interactive-card rounded-3xl border border-border bg-card p-8 cursor-default flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block text-xs font-mono font-semibold text-primary mb-3">
+                  <span className="inline-block dm-11 text-primary mb-3">
                     {rule.num}
                   </span>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <h4 className="dm-22 text-foreground mb-2">
                     {rule.title}
-                  </h3>
+                  </h4>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {rule.desc}
                   </p>
@@ -151,10 +151,10 @@ export const About: React.FC = () => {
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-14">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               Stage today
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               What exists today, and what does not.
             </h2>
           </div>
@@ -170,9 +170,9 @@ export const About: React.FC = () => {
                 >
                   <div>
                     <IconBadge icon={Icon} className="mb-5" />
-                    <h3 className="text-lg font-semibold text-foreground mb-2">
+                    <h4 className="dm-22 text-foreground mb-2">
                       {card.title}
-                    </h3>
+                    </h4>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {card.body}
                     </p>
@@ -187,10 +187,10 @@ export const About: React.FC = () => {
       {/* Collaborate (replaces Press & Investors and Careers) */}
       <section id="collaborate" className="py-24 md:py-32 bg-muted/30">
         <div className="container mx-auto px-6 max-w-4xl text-center">
-          <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+          <p className="dm-11 uppercase text-primary mb-4">
             Collaborate
           </p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight mb-6">
+          <h2 className="tanker-h2 text-foreground mb-6">
             Test with us or talk to us.
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
@@ -201,13 +201,13 @@ export const About: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href="#join-a-pilot"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+              className="dm-16 inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-primary-foreground shadow hover:bg-primary/90 transition-colors"
             >
               Join a pilot <ArrowRight className="ml-2 h-4 w-4" />
             </a>
             <a
               href="mailto:info@synkcore.in"
-              className="nav-btn-interactive inline-flex h-12 items-center justify-center rounded-full border border-border bg-background px-6 text-base font-medium text-foreground"
+              className="dm-16 nav-btn-interactive inline-flex h-12 items-center justify-center rounded-full border border-border bg-background px-6 text-foreground"
             >
               Email info@synkcore.in
             </a>

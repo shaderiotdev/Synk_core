@@ -52,7 +52,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-xl bg-[#2E3D28] dark:border dark:border-[#A9B887]/50 flex items-center justify-center transition-transform group-hover:scale-105 text-[#E8E9DF] shadow-sm">
+            <div className="w-8 h-8 rounded-xl bg-[#2E3D28] border border-[#2E3D28] flex items-center justify-center transition-transform group-hover:scale-105 text-[#E8E9DF] shadow-sm">
               <svg
                 className="w-4.5 h-4.5"
                 viewBox="0 0 512 512"
@@ -67,13 +67,13 @@ export const Navbar: React.FC = () => {
                 <path d="M 284.05 256.0 L 207.69 179.64 L 165.26 222.06 L 199.2 256.0 L 165.26 289.94 L 207.69 332.36 Z" />
               </svg>
             </div>
-            <span className="text-lg font-semibold tracking-tight text-[#2E3D28] dark:text-[#E8E9DF]">
-              Synk
+            <span className="dm-22 uppercase text-[#2E3D28]">
+              SYNK
             </span>
           </Link>
 
           {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-6">
             {NAV_LINKS.map((link) => {
               if (link.to === '/platform') {
                 return (
@@ -81,9 +81,9 @@ export const Navbar: React.FC = () => {
                     <NavLink
                       to={link.to}
                       className={({ isActive }) =>
-                        `text-sm font-medium transition flex items-center gap-1 ${
+                        `dm-16 transition flex items-center gap-1 ${
                           isActive
-                            ? 'text-foreground font-semibold'
+                            ? 'text-foreground underline underline-offset-4'
                             : 'text-muted-foreground hover:text-foreground'
                         }`
                       }
@@ -91,14 +91,14 @@ export const Navbar: React.FC = () => {
                       {link.label}
                     </NavLink>
                     {/* Link inside / beneath Platform */}
-                    <div className="absolute left-0 top-full pt-2 opacity-0 translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 min-w-[175px]">
+                    <div className="absolute left-0 top-full pt-2 opacity-0 translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50 min-w-[210px]">
                       <div className="rounded-xl border border-border bg-card/95 backdrop-blur-xl p-1.5 shadow-lg">
                         <NavLink
                           to="/platform"
                           className={({ isActive }) =>
-                            `block px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                            `block px-3 py-1.5 dm-16 rounded-lg transition-colors ${
                               isActive
-                                ? 'bg-primary/10 text-primary font-semibold'
+                                ? 'bg-primary/10 text-primary'
                                 : 'text-foreground hover:bg-muted'
                             }`
                           }
@@ -108,15 +108,15 @@ export const Navbar: React.FC = () => {
                         <NavLink
                           to="/demo"
                           className={({ isActive }) =>
-                            `px-3 py-1.5 text-xs font-medium rounded-lg transition-colors flex items-center justify-between gap-2 ${
+                            `px-3 py-1.5 dm-16 rounded-lg transition-colors flex items-center justify-between gap-2 ${
                               isActive
-                                ? 'bg-primary/10 text-primary font-semibold'
+                                ? 'bg-primary/10 text-primary'
                                 : 'text-foreground hover:bg-muted'
                             }`
                           }
                         >
                           <span>See it run</span>
-                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] uppercase">
+                          <span className="dm-11 px-1.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] uppercase">
                             Demo
                           </span>
                         </NavLink>
@@ -131,9 +131,9 @@ export const Navbar: React.FC = () => {
                   key={link.to}
                   to={link.to}
                   className={({ isActive }) =>
-                    `text-sm font-medium transition ${
+                    `dm-16 transition ${
                       isActive
-                        ? 'text-foreground font-semibold'
+                        ? 'text-foreground underline underline-offset-4'
                         : 'text-muted-foreground hover:text-foreground'
                     }`
                   }
@@ -146,7 +146,7 @@ export const Navbar: React.FC = () => {
             <a
               href="#join-a-pilot"
               onClick={handleJoinPilotClick}
-              className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring"
+              className="dm-16 inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring"
             >
               Join a pilot
             </a>
@@ -169,17 +169,17 @@ export const Navbar: React.FC = () => {
               <React.Fragment key={link.to}>
                 <Link
                   to={link.to}
-                  className="block w-full text-left py-2.5 text-muted-foreground font-medium hover:text-foreground transition-colors"
+                  className="dm-16 block w-full text-left py-2.5 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {link.label}
                 </Link>
                 {link.to === '/platform' && (
                   <Link
                     to="/demo"
-                    className="flex items-center justify-between w-full text-left py-2 pl-4 pr-2 text-xs font-medium text-primary bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors"
+                    className="dm-16 flex items-center justify-between w-full text-left py-2 pl-4 pr-2 text-primary bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors"
                   >
                     <span>↳ See it run</span>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] uppercase">
+                    <span className="dm-11 px-1.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] uppercase">
                       Demo
                     </span>
                   </Link>
@@ -189,7 +189,7 @@ export const Navbar: React.FC = () => {
             <a
               href="#join-a-pilot"
               onClick={handleJoinPilotClick}
-              className="inline-flex items-center justify-center w-full rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 mt-2"
+              className="dm-16 inline-flex items-center justify-center w-full rounded-full bg-primary px-5 py-2.5 text-primary-foreground shadow transition-colors hover:bg-primary/90 mt-2"
             >
               Join a pilot
             </a>

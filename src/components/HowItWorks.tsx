@@ -66,10 +66,10 @@ export const HowItWorks: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               How Synk decides
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               From reading to record, in one continuous loop.
             </h2>
           </div>
@@ -78,7 +78,7 @@ export const HowItWorks: React.FC = () => {
             type="button"
             onClick={() => setOfflineMode((prev) => !prev)}
             aria-pressed={offlineMode}
-            className={`group inline-flex items-center gap-3 rounded-full border px-5 py-3 text-sm font-medium transition-all duration-500 cursor-pointer ${
+            className={`dm-16 group inline-flex items-center gap-3 rounded-full border px-5 py-3 transition-all duration-500 cursor-pointer ${
               offlineMode
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -129,22 +129,22 @@ export const HowItWorks: React.FC = () => {
                             active={isPassedOrCurrent}
                             size="md"
                           />
-                          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                          <span className="dm-11 uppercase text-muted-foreground">
                             Step {idx + 1}
                           </span>
                         </div>
                         <SourceTag type={step.tag} />
                       </div>
 
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h4 className="dm-22 text-foreground mb-2">
                         {idx + 1} {step.title}
-                      </h3>
+                      </h4>
                       <p className="text-sm leading-relaxed text-muted-foreground mb-3">
                         {step.desc}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-border/60 text-xs font-mono text-foreground/90">
+                    <div className="mt-4 pt-3 border-t border-border/60 dm-11 text-foreground/90">
                       {step.example}
                     </div>
                   </button>
@@ -175,7 +175,7 @@ export const HowItWorks: React.FC = () => {
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
-              <span className="text-xs font-mono px-2.5 py-1 rounded-full border border-border bg-background text-foreground">
+              <span className="dm-11 px-2.5 py-1 rounded-full border border-border bg-background text-foreground">
                 {offlineMode ? 'Sync: Queued on device' : 'Sync: Active'}
               </span>
               <SourceTag type="SIMULATED" />

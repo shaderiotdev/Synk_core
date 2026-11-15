@@ -131,18 +131,18 @@ export const LivePlatformDashboard: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <p className="text-sm font-medium uppercase tracking-widest text-primary">
+              <p className="dm-11 uppercase text-primary">
                 See it run
               </p>
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+              <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                 Working in demo
               </span>
               <SourceTag type="SIMULATED" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               One plant, one day, every decision.
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-base md:text-lg text-muted-foreground leading-[1.6] max-w-[62ch]">
               A simulated day on a demo plot. Replay it, and open any decision to
               see why it happened.
             </p>
@@ -151,13 +151,13 @@ export const LivePlatformDashboard: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="#proof-you-can-check"
-              className="nav-btn-interactive inline-flex h-11 items-center justify-center rounded-xl border border-border bg-background px-5 text-sm font-medium text-foreground"
+              className="dm-16 nav-btn-interactive inline-flex h-11 items-center justify-center rounded-xl border border-border bg-background px-5 text-foreground"
             >
               Verify SHA-256 log
             </a>
             <Link
               to="/demo"
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+              className="dm-16 inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-primary-foreground shadow hover:bg-primary/90 transition-colors"
             >
               Open full demo page <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
@@ -176,7 +176,7 @@ export const LivePlatformDashboard: React.FC = () => {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-70 animate-ping" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
               </span>
-              <p className="text-sm font-semibold text-foreground">
+              <p className="dm-16 text-foreground">
                 Demo plot · {DEMO_DATA.pot.id} ({DEMO_DATA.pot.crop}, {DEMO_DATA.pot.stage})
               </p>
               <SourceTag type="SIMULATED" />
@@ -186,17 +186,17 @@ export const LivePlatformDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReplayDay}
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3.5 py-1.5 text-xs font-semibold transition-colors hover:bg-primary/90 cursor-pointer"
+                className="dm-16 inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-4 py-1.5 transition-colors hover:bg-primary/90 cursor-pointer"
               >
-                <Play className="h-3 w-3" />
+                <Play className="h-3.5 w-3.5" />
                 Replay the day
               </button>
               <button
                 type="button"
                 onClick={handleReplayJump}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background text-foreground px-3.5 py-1.5 text-xs font-semibold transition-colors hover:bg-muted cursor-pointer"
+                className="dm-16 inline-flex items-center gap-1.5 rounded-full border border-border bg-background text-foreground px-4 py-1.5 transition-colors hover:bg-muted cursor-pointer"
               >
-                <RotateCcw className="h-3 w-3 text-primary" />
+                <RotateCcw className="h-3.5 w-3.5 text-primary" />
                 Replay the sensor jump
               </button>
             </div>
@@ -207,7 +207,7 @@ export const LivePlatformDashboard: React.FC = () => {
             <div className="flex items-center gap-3 flex-1">
               <label
                 htmlFor="demo-time-slider"
-                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground shrink-0"
+                className="dm-11 uppercase text-muted-foreground shrink-0"
               >
                 Time of day ({currentSnapshot.time})
               </label>
@@ -226,7 +226,7 @@ export const LivePlatformDashboard: React.FC = () => {
                 }}
                 className="w-full max-w-xs accent-[#2E3D28] cursor-pointer"
               />
-              <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+              <div className="hidden sm:flex items-center gap-1.5 dm-11 text-muted-foreground">
                 {TIMELINE_SNAPSHOTS.map((snap) => (
                   <button
                     key={snap.time}
@@ -236,9 +236,9 @@ export const LivePlatformDashboard: React.FC = () => {
                       setStepIdx(snap.index);
                       setSelectedDecisionId(snap.activeDecisionId);
                     }}
-                    className={`px-2 py-0.5 rounded cursor-pointer ${
+                    className={`dm-11 px-2 py-0.5 rounded cursor-pointer ${
                       snap.index === stepIdx
-                        ? 'bg-primary text-primary-foreground font-semibold'
+                        ? 'bg-primary text-primary-foreground'
                         : 'hover:text-foreground'
                     }`}
                   >
@@ -247,7 +247,7 @@ export const LivePlatformDashboard: React.FC = () => {
                 ))}
               </div>
             </div>
-            <p className="text-xs font-medium text-foreground/90">{currentSnapshot.banner}</p>
+            <p className="text-sm font-medium text-foreground/90">{currentSnapshot.banner}</p>
           </div>
 
           {/* Main Grid */}
@@ -259,58 +259,58 @@ export const LivePlatformDashboard: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="rounded-2xl border border-border bg-background p-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                    <span className="dm-11 uppercase text-muted-foreground flex items-center gap-2">
                       <IconBadge icon={Thermometer} size="sm" />
                       Soil Temp
                     </span>
                     <SourceTag type="SIMULATED" />
                   </div>
                   <div className="flex items-baseline gap-1 mt-2">
-                    <span className="text-2xl font-bold tabular-nums text-foreground">
+                    <span className="dm-22 text-foreground">
                       {currentSnapshot.soilTemp.toFixed(1)}
                     </span>
-                    <span className="text-sm text-muted-foreground">°C</span>
+                    <span className="dm-11 text-muted-foreground">°C</span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     DS18B20 probe · Trusted
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-border bg-background p-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                    <span className="dm-11 uppercase text-muted-foreground flex items-center gap-2">
                       <IconBadge icon={Wind} size="sm" />
                       Air &amp; Humidity
                     </span>
                     <SourceTag type="SIMULATED" />
                   </div>
                   <div className="flex items-baseline gap-1 mt-2">
-                    <span className="text-2xl font-bold tabular-nums text-foreground">
+                    <span className="dm-22 text-foreground">
                       {currentSnapshot.airTemp.toFixed(1)}°C
                     </span>
-                    <span className="text-sm text-muted-foreground">
+                    <span className="dm-11 text-muted-foreground">
                       / {currentSnapshot.humidity.toFixed(0)}%
                     </span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     AHT10 sensor · Trusted
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-border bg-background p-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                    <span className="dm-11 uppercase text-muted-foreground flex items-center gap-2">
                       <IconBadge icon={Waves} size="sm" />
                       Pump run today
                     </span>
                     <SourceTag type="COMPUTED" />
                   </div>
                   <div className="flex items-baseline gap-1 mt-2">
-                    <span className="text-2xl font-bold tabular-nums text-foreground">
+                    <span className="dm-22 text-foreground">
                       {currentSnapshot.pumpRunToday}
                     </span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     Computed from logged runs
                   </p>
                 </div>
@@ -319,7 +319,7 @@ export const LivePlatformDashboard: React.FC = () => {
               {/* Selectable Decisions List */}
               <div className="rounded-2xl border border-border bg-background p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-semibold text-foreground">
+                  <h4 className="dm-22 text-foreground">
                     Decisions on demo plot (click any decision to inspect)
                   </h4>
                   <SourceTag type="SIMULATED" />
@@ -338,17 +338,17 @@ export const LivePlatformDashboard: React.FC = () => {
                             : 'border-border bg-card hover:border-primary/40'
                         }`}
                       >
-                        <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-mono font-semibold text-foreground">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="dm-11 text-foreground">
                             {entry.time} · {entry.decision}
                           </span>
-                          <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-muted text-foreground">
+                          <span className="dm-11 px-2 py-0.5 rounded-full bg-muted text-foreground">
                             {entry.tag}
                           </span>
                         </div>
-                        <p className="text-xs text-muted-foreground">{entry.reason}</p>
+                        <p className="text-sm text-muted-foreground">{entry.reason}</p>
                         {isSelected && (
-                          <p className="text-[11px] font-mono text-primary mt-2 pt-2 border-t border-border/60 truncate">
+                          <p className="dm-11 text-primary mt-2 pt-2 border-t border-border/60 truncate">
                             SHA-256: {entry.fingerprint}
                           </p>
                         )}
@@ -367,8 +367,8 @@ export const LivePlatformDashboard: React.FC = () => {
                   <div className="flex items-center gap-2.5">
                     <IconBadge icon={Waves} size="sm" />
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground">Pump status</h4>
-                      <p className="text-xs text-muted-foreground">
+                      <h4 className="dm-22 text-foreground">Pump status</h4>
+                      <p className="text-sm text-muted-foreground">
                         60 s max, 10 min cooldown (Designed)
                       </p>
                     </div>
@@ -376,18 +376,18 @@ export const LivePlatformDashboard: React.FC = () => {
                   <SourceTag type={DEMO_DATA.actuators.pump.source} />
                 </div>
 
-                <div className="flex items-center justify-between my-3 text-sm">
-                  <span className="inline-flex items-center gap-2 font-semibold text-foreground">
+                <div className="flex items-center justify-between my-3">
+                  <span className="dm-16 inline-flex items-center gap-2 text-foreground">
                     <span className="h-2 w-2 rounded-full bg-primary" />
                     {currentSnapshot.pumpState}
                   </span>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="dm-11 text-muted-foreground">
                     Last run: {DEMO_DATA.actuators.pump.last_run}
                   </span>
                 </div>
 
-                <div className="pt-3 border-t border-border text-xs text-muted-foreground space-y-1">
-                  <p className="font-semibold text-foreground">Safety limits (Designed):</p>
+                <div className="pt-3 border-t border-border text-sm text-muted-foreground space-y-1">
+                  <p className="font-medium text-foreground">Safety limits (Designed):</p>
                   <p>
                     60 s maximum run · 10 min cooldown · dry-run guard (Designed)
                   </p>
@@ -400,8 +400,8 @@ export const LivePlatformDashboard: React.FC = () => {
                   <div className="flex items-center gap-2.5">
                     <IconBadge icon={Droplets} size="sm" />
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground">Tank</h4>
-                      <p className="text-xs text-muted-foreground">
+                      <h4 className="dm-22 text-foreground">Tank</h4>
+                      <p className="text-sm text-muted-foreground">
                         Estimated from pumped volume (COMPUTED)
                       </p>
                     </div>
@@ -410,10 +410,10 @@ export const LivePlatformDashboard: React.FC = () => {
                 </div>
 
                 <div className="flex items-baseline justify-between mb-1.5">
-                  <span className="text-2xl font-bold text-foreground tabular-nums">
+                  <span className="dm-22 text-foreground">
                     {currentSnapshot.tankPct}%
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">
+                  <span className="dm-11 text-muted-foreground">
                     {currentSnapshot.tankMl.toLocaleString()} ml remaining
                   </span>
                 </div>
@@ -423,7 +423,7 @@ export const LivePlatformDashboard: React.FC = () => {
                     style={{ width: `${currentSnapshot.tankPct}%` }}
                   />
                 </div>
-                <div className="pt-2.5 border-t border-border flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                <div className="pt-2.5 border-t border-border flex items-center justify-between gap-2 text-sm text-muted-foreground">
                   <span>Direct tank-level sensor:</span>
                   <SourceTag type="AWAITING SENSOR" />
                 </div>
@@ -434,12 +434,12 @@ export const LivePlatformDashboard: React.FC = () => {
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <IconBadge icon={ShieldCheck} size="sm" />
-                    <h4 className="text-sm font-semibold text-foreground">Sensor self-check</h4>
+                    <h4 className="dm-22 text-foreground">Sensor self-check</h4>
                   </div>
                   <SourceTag type="COMPUTED" />
                 </div>
 
-                <ul className="space-y-2 text-xs">
+                <ul className="space-y-2 text-sm">
                   {DEMO_DATA.sensor_checks.map((chk) => (
                     <li
                       key={chk.id}
@@ -448,7 +448,7 @@ export const LivePlatformDashboard: React.FC = () => {
                       <span className="text-foreground font-medium">{chk.label}</span>
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                          className={`dm-11 inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${
                             chk.status === 'Trusted'
                               ? 'bg-[#A9B887] text-[#2E3D28]'
                               : 'bg-muted text-muted-foreground'
@@ -469,11 +469,11 @@ export const LivePlatformDashboard: React.FC = () => {
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <IconBadge icon={Wifi} size="sm" />
-                    <h4 className="text-sm font-semibold text-foreground">Connection</h4>
+                    <h4 className="dm-22 text-foreground">Connection</h4>
                   </div>
                   <SourceTag type={DEMO_DATA.connection.source} />
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {DEMO_DATA.connection.note}. Last decision at 13:20 (Automation resumed after
                   13:05 flagged jump was ignored).
                 </p>

@@ -64,12 +64,12 @@ export const ComparisonTable: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-16">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+            <p className="dm-11 uppercase text-primary">
               The quiet failure
             </p>
             <SourceTag type="COMPUTED" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-foreground">
+          <h2 className="tanker-h2 mb-6 text-foreground">
             Three ways to water. One can show its work.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
@@ -103,9 +103,9 @@ export const ComparisonTable: React.FC = () => {
                     <IconBadge icon={Icon} active={isSelected} />
                     <span
                       className={cn(
-                        'text-xs uppercase tracking-wider rounded-full px-3 py-1 font-medium',
+                        'dm-11 uppercase rounded-full px-3 py-1',
                         item.featured
-                          ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35 font-semibold'
+                          ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                           : 'text-muted-foreground border border-border bg-muted/50'
                       )}
                     >
@@ -113,7 +113,7 @@ export const ComparisonTable: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-semibold mb-1.5 text-foreground">{item.name}</h3>
+                  <h4 className="dm-22 mb-1.5 text-foreground">{item.name}</h4>
                   <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                     {item.tagline}
                   </p>
@@ -144,18 +144,14 @@ export const ComparisonTable: React.FC = () => {
                               verdict === 'yes' &&
                                 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35',
                               verdict === 'no' &&
-                                'bg-muted text-muted-foreground border border-dashed border-border',
+                                'bg-muted text-foreground border border-dashed border-border',
                               verdict === 'partial' &&
                                 'bg-muted text-foreground border border-border'
                             )}
                           >
                             <VerdictIcon className="h-3 w-3" />
                           </span>
-                          <span
-                            className={
-                              verdict === 'no' ? 'text-muted-foreground' : 'text-foreground'
-                            }
-                          >
+                          <span className="text-foreground">
                             {criterion}
                           </span>
                         </li>
@@ -166,13 +162,13 @@ export const ComparisonTable: React.FC = () => {
 
                 <div className="mt-8 pt-6 border-t border-border space-y-3 text-xs">
                   <div>
-                    <p className="uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">
+                    <p className="dm-11 uppercase text-muted-foreground mb-0.5">
                       When it goes wrong
                     </p>
                     <p className="text-foreground/90 leading-relaxed">{item.whenWrong}</p>
                   </div>
                   <div>
-                    <p className="uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">
+                    <p className="dm-11 uppercase text-muted-foreground mb-0.5">
                       What you can see afterwards
                     </p>
                     <p className="text-foreground/90 leading-relaxed">{item.seeAfterwards}</p>

@@ -90,7 +90,7 @@ export const Contact: React.FC = () => {
                   <div className="flex items-center justify-between gap-2 mb-5">
                     <IconBadge icon={Icon} active={item.highlight} />
                     <span
-                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                      className={`dm-11 px-2.5 py-0.5 rounded-full ${
                         item.highlight
                           ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                           : 'bg-muted text-muted-foreground border border-border'
@@ -99,9 +99,9 @@ export const Contact: React.FC = () => {
                       {item.status}
                     </span>
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2">
+                  <h4 className="dm-22 text-foreground mb-2">
                     {item.title}
-                  </h3>
+                  </h4>
                   <p className="text-muted-foreground leading-relaxed text-sm">
                     {item.desc}
                   </p>
@@ -123,10 +123,10 @@ export const Contact: React.FC = () => {
         <div id="partnerships" className="sr-only" aria-hidden="true" />
         <div className="container mx-auto px-6 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               Reach us
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight mb-6">
+            <h2 className="tanker-h2 text-foreground mb-6">
               Direct contact.
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
@@ -136,12 +136,12 @@ export const Contact: React.FC = () => {
             <div className="space-y-4 text-foreground">
               <div className="flex items-center gap-3 group">
                 <IconBadge icon={MapPin} size="sm" />
-                <span>India</span>
+                <span className="dm-16">India</span>
               </div>
               <div className="flex items-center gap-3 group">
                 <IconBadge icon={Mail} size="sm" />
                 <a
-                  className="hover:underline transition-colors font-medium"
+                  className="dm-16 hover:underline transition-colors"
                   href="mailto:info@synkcore.in"
                 >
                   info@synkcore.in
@@ -149,16 +149,16 @@ export const Contact: React.FC = () => {
               </div>
               <div className="flex items-center gap-3 group">
                 <IconBadge icon={Globe} size="sm" />
-                <span>synkcore.in</span>
+                <span className="dm-16">synkcore.in</span>
               </div>
             </div>
           </div>
 
           <div id="faq" className="lg:col-span-7">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               Questions
             </p>
-            <h3 className="text-2xl font-semibold mb-6 text-foreground">
+            <h3 className="tanker-h3 mb-6 text-foreground">
               Common questions
             </h3>
             <div className="space-y-4">
@@ -167,7 +167,7 @@ export const Contact: React.FC = () => {
                   key={faq.q}
                   className="rounded-2xl border border-border bg-card p-5"
                 >
-                  <p className="font-semibold text-foreground mb-1.5">{faq.q}</p>
+                  <h4 className="tanker-h3 text-foreground mb-1.5">{faq.q}</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {faq.a}
                   </p>

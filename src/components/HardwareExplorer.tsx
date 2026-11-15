@@ -87,14 +87,14 @@ export const HardwareExplorer: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-16">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary">
+            <p className="dm-11 uppercase text-primary">
               The device
             </p>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+            <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
               Synk Core · Prototype
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+          <h2 className="tanker-h2 text-foreground">
             What exists on the bench today — and what is planned next.
           </h2>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
@@ -109,11 +109,11 @@ export const HardwareExplorer: React.FC = () => {
           {/* Clean 3-Colour SVG Hardware Concept Diagram with Interactive Hotspots */}
           <div>
             <div className="relative rounded-3xl border border-border bg-card p-6 md:p-8 shadow-sm">
-              <div className="flex items-center justify-between gap-2 mb-4 text-xs">
-                <span className="font-semibold uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="dm-11 uppercase text-muted-foreground">
                   Synk Core Architecture Diagram
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] font-semibold">
+                <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28]">
                   Concept · Prototype
                 </span>
               </div>
@@ -178,67 +178,67 @@ export const HardwareExplorer: React.FC = () => {
                     rx="10"
                     fill="#A9B887"
                   />
-                  <text x="320" y="134" textAnchor="middle" fill="#2E3D28" className="text-[14px] font-bold">
+                  <text x="320" y="134" textAnchor="middle" fill="#2E3D28" className="dm-16">
                     SYNK CORE
                   </text>
-                  <text x="320" y="154" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-mono font-semibold">
+                  <text x="320" y="156" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     ESP32-S3 Controller
                   </text>
-                  <text x="320" y="176" textAnchor="middle" fill="#2E3D28" className="text-[10px]">
-                    Local Checks · SHA-256 Log
+                  <text x="320" y="176" textAnchor="middle" fill="#2E3D28" className="dm-11">
+                    Local Checks · SHA-256
                   </text>
-                  <text x="320" y="232" textAnchor="middle" fill="#E8E9DF" className="text-[10.5px] font-mono">
-                    USB-C Power &amp; Serial · Offline-First
+                  <text x="320" y="232" textAnchor="middle" fill="#E8E9DF" className="dm-11">
+                    USB-C Power · Offline-First
                   </text>
 
                   {/* Left Top: AHT10 */}
                   <rect x="44" y="88" width="150" height="72" rx="12" fill="#EFF0E8" stroke="#2E3D28" strokeWidth="2" />
-                  <text x="119" y="116" textAnchor="middle" fill="#2E3D28" className="text-[11.5px] font-bold">
+                  <text x="119" y="114" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     AHT10 Sensor
                   </text>
-                  <text x="119" y="134" textAnchor="middle" fill="#4E5D46" className="text-[10px]">
+                  <text x="119" y="132" textAnchor="middle" fill="#4E5D46" className="dm-11">
                     Air temp &amp; humidity
                   </text>
-                  <text x="119" y="150" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono font-semibold">
+                  <text x="119" y="150" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     PROTOTYPE
                   </text>
 
                   {/* Left Bottom: Capacitive Soil Moisture */}
                   <rect x="44" y="254" width="150" height="76" rx="12" fill="#EFF0E8" stroke="#2E3D28" strokeWidth="2" />
-                  <text x="119" y="282" textAnchor="middle" fill="#2E3D28" className="text-[11.5px] font-bold">
+                  <text x="119" y="280" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     Soil Moisture Probe
                   </text>
-                  <text x="119" y="300" textAnchor="middle" fill="#4E5D46" className="text-[10px]">
+                  <text x="119" y="298" textAnchor="middle" fill="#4E5D46" className="dm-11">
                     Capacitive root-zone
                   </text>
-                  <text x="119" y="316" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono font-semibold">
+                  <text x="119" y="316" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     PROTOTYPE
                   </text>
 
                   {/* Bottom Center-Left: DS18B20 Soil Temp */}
                   <rect x="168" y="346" width="156" height="66" rx="12" fill="#EFF0E8" stroke="#2E3D28" strokeWidth="2" />
-                  <text x="246" y="372" textAnchor="middle" fill="#2E3D28" className="text-[11.5px] font-bold">
+                  <text x="246" y="370" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     DS18B20 Probe
                   </text>
-                  <text x="246" y="389" textAnchor="middle" fill="#4E5D46" className="text-[10px]">
+                  <text x="246" y="387" textAnchor="middle" fill="#4E5D46" className="dm-11">
                     Soil temperature
                   </text>
-                  <text x="246" y="403" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono font-semibold">
+                  <text x="246" y="403" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     PROTOTYPE
                   </text>
 
                   {/* Right Bottom: Small Pump with Safety Limits */}
                   <rect x="432" y="254" width="168" height="90" rx="12" fill="#A9B887" stroke="#2E3D28" strokeWidth="2" />
-                  <text x="516" y="280" textAnchor="middle" fill="#2E3D28" className="text-[11.5px] font-bold">
+                  <text x="516" y="278" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     Pump &amp; Safety Guard
                   </text>
-                  <text x="516" y="298" textAnchor="middle" fill="#2E3D28" className="text-[10px]">
-                    60 s max · 10 min cooldown
+                  <text x="516" y="296" textAnchor="middle" fill="#2E3D28" className="dm-11">
+                    60 s max · 10 min cool
                   </text>
-                  <text x="516" y="314" textAnchor="middle" fill="#2E3D28" className="text-[10px]">
+                  <text x="516" y="314" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     Dry-run guard
                   </text>
-                  <text x="516" y="332" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono font-bold">
+                  <text x="516" y="332" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     DESIGNED LIMITS
                   </text>
 
@@ -254,16 +254,16 @@ export const HardwareExplorer: React.FC = () => {
                     strokeWidth="2"
                     strokeDasharray="5 4"
                   />
-                  <text x="516" y="108" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-bold">
+                  <text x="516" y="106" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     Planned Expansion
                   </text>
-                  <text x="516" y="125" textAnchor="middle" fill="#4E5D46" className="text-[9.5px]">
-                    LoRa · Tank-level sensor
+                  <text x="516" y="124" textAnchor="middle" fill="#4E5D46" className="dm-11">
+                    LoRa · Tank sensor
                   </text>
-                  <text x="516" y="140" textAnchor="middle" fill="#4E5D46" className="text-[9.5px]">
+                  <text x="516" y="140" textAnchor="middle" fill="#4E5D46" className="dm-11">
                     Pump-run check
                   </text>
-                  <text x="516" y="156" textAnchor="middle" fill="#4E5D46" className="text-[9px] font-mono font-semibold">
+                  <text x="516" y="156" textAnchor="middle" fill="#4E5D46" className="dm-11">
                     PLANNED
                   </text>
                 </svg>
@@ -294,7 +294,7 @@ export const HardwareExplorer: React.FC = () => {
                               : 'border-[#2E3D28] bg-[#A9B887] text-[#2E3D28] hover:scale-105'
                           }`}
                         >
-                          <span className="text-[10px] font-bold font-mono">{idx + 1}</span>
+                          <span className="dm-11">{idx + 1}</span>
                         </span>
                       </span>
                     </button>
@@ -318,10 +318,10 @@ export const HardwareExplorer: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <IconBadge icon={activeHotspot.icon} active={true} />
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">
+                    <h4 className="dm-22 text-foreground">
                       {activeHotspot.label}
-                    </h3>
-                    <span className="text-xs font-medium text-primary">
+                    </h4>
+                    <span className="dm-11 text-primary">
                       Status: {activeHotspot.status}
                     </span>
                   </div>
@@ -351,10 +351,10 @@ export const HardwareExplorer: React.FC = () => {
                       <div className="flex items-center gap-3 min-w-0">
                         <IconBadge icon={Icon} active={isSelected} size="sm" />
                         <div className="truncate">
-                          <span className="text-sm font-medium text-foreground block truncate">
+                          <span className="dm-16 text-foreground block truncate">
                             {hotspot.label}
                           </span>
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="dm-11 text-muted-foreground">
                             {hotspot.status}
                           </span>
                         </div>

@@ -113,7 +113,7 @@ export const Products: React.FC = () => {
                 tabIndex={0}
                 className={`group scroll-mt-32 rounded-3xl border p-8 md:p-12 transition-all cursor-default ${
                   isFlagship
-                    ? 'bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] border-[#2E3D28] dark:border-[#A9B887]/40 shadow-2xl'
+                    ? 'bg-[#2E3D28] text-[#E8E9DF] border-[#2E3D28] shadow-2xl'
                     : 'interactive-card bg-card border-border'
                 }`}
               >
@@ -122,7 +122,7 @@ export const Products: React.FC = () => {
                     <div className="flex items-center gap-3 mb-4">
                       <IconBadge icon={Icon} active={isFlagship || isPrototype} />
                       <span
-                        className={`text-xs px-3 py-1 rounded-full font-semibold ${
+                        className={`dm-11 px-3 py-1 rounded-full ${
                           isPrototype
                             ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                             : isFlagship
@@ -135,14 +135,14 @@ export const Products: React.FC = () => {
                     </div>
 
                     <h2
-                      className={`text-3xl md:text-4xl font-semibold mb-2 ${
+                      className={`tanker-h2 mb-2 ${
                         isFlagship ? 'text-[#E8E9DF]' : 'text-foreground'
                       }`}
                     >
                       {prod.name}
                     </h2>
                     <p
-                      className={`text-lg font-medium mb-4 ${
+                      className={`dm-16 mb-4 ${
                         isFlagship ? 'text-[#A9B887]' : 'text-primary'
                       }`}
                     >
@@ -178,7 +178,7 @@ export const Products: React.FC = () => {
                     {prod.cta.isHash ? (
                       <a
                         href={prod.cta.to}
-                        className={`inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold transition-colors shadow ${
+                        className={`dm-16 inline-flex h-12 items-center justify-center rounded-xl px-6 transition-colors shadow ${
                           isFlagship
                             ? 'bg-[#A9B887] text-[#2E3D28] hover:bg-[#A9B887]/90'
                             : 'bg-primary text-primary-foreground hover:bg-primary/90'
@@ -189,7 +189,7 @@ export const Products: React.FC = () => {
                     ) : (
                       <Link
                         to={prod.cta.to}
-                        className={`inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold transition-colors shadow ${
+                        className={`dm-16 inline-flex h-12 items-center justify-center rounded-xl px-6 transition-colors shadow ${
                           isFlagship
                             ? 'bg-[#A9B887] text-[#2E3D28] hover:bg-[#A9B887]/90'
                             : 'bg-primary text-primary-foreground hover:bg-primary/90'
@@ -203,8 +203,8 @@ export const Products: React.FC = () => {
                   <div className="lg:col-span-5">
                     {prod.hasSvgDiagram ? (
                       <div className="rounded-2xl border border-border bg-background/70 p-4 shadow-md">
-                        <div className="flex items-center justify-between gap-2 mb-3 text-xs">
-                          <span className="font-semibold uppercase tracking-wider text-muted-foreground">
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="dm-11 uppercase text-muted-foreground">
                             Synk Core Benchtop Loop
                           </span>
                           <SourceTag type="SIMULATED" />
@@ -233,20 +233,20 @@ export const Products: React.FC = () => {
                             strokeWidth="2"
                           />
                           <rect x="38" y="56" width="126" height="54" rx="8" fill="#A9B887" />
-                          <text x="101" y="79" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-bold">
+                          <text x="101" y="79" textAnchor="middle" fill="#2E3D28" className="dm-16">
                             SYNK CORE
                           </text>
-                          <text x="101" y="96" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-mono font-semibold">
+                          <text x="101" y="98" textAnchor="middle" fill="#2E3D28" className="dm-11">
                             ESP32-S3 · PROTOTYPE
                           </text>
-                          <text x="101" y="136" textAnchor="middle" fill="#E8E9DF" className="text-[9.5px] font-mono">
-                            AHT10 · DS18B20 · CAP
+                          <text x="101" y="136" textAnchor="middle" fill="#E8E9DF" className="dm-11">
+                            AHT10 · DS18B20
                           </text>
-                          <text x="101" y="156" textAnchor="middle" fill="#A9B887" className="text-[9px] font-mono">
-                            60s MAX · 10m COOLDOWN
+                          <text x="101" y="156" textAnchor="middle" fill="#A9B887" className="dm-11">
+                            60s MAX · 10m COOL
                           </text>
-                          <text x="101" y="172" textAnchor="middle" fill="#E8E9DF" className="text-[8.5px] font-mono">
-                            SHA-256 LOG ON DEVICE
+                          <text x="101" y="174" textAnchor="middle" fill="#E8E9DF" className="dm-11">
+                            SHA-256 LOG
                           </text>
 
                           {/* Plant & Pot */}
@@ -284,18 +284,18 @@ export const Products: React.FC = () => {
                             strokeWidth="2"
                           />
                           <rect x="358" y="148" width="72" height="71" rx="6" fill="#A9B887" />
-                          <text x="394" y="128" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-bold">
+                          <text x="394" y="128" textAnchor="middle" fill="#2E3D28" className="dm-11">
                             PUMP GUARD
                           </text>
-                          <text x="394" y="182" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono font-bold">
+                          <text x="394" y="182" textAnchor="middle" fill="#2E3D28" className="dm-11">
                             DESIGNED
                           </text>
-                          <text x="394" y="198" textAnchor="middle" fill="#2E3D28" className="text-[8.5px] font-mono">
-                            DRY-RUN GUARD
+                          <text x="394" y="198" textAnchor="middle" fill="#2E3D28" className="dm-11">
+                            DRY-RUN
                           </text>
 
                           {/* Caption inside SVG */}
-                          <text x="230" y="264" textAnchor="middle" fill="#2E3D28" className="text-[10.5px] font-mono font-semibold">
+                          <text x="230" y="264" textAnchor="middle" fill="#2E3D28" className="dm-11">
                             34.0% &lt; 35% band → Water 110 ml (22 s) · SIMULATED
                           </text>
                         </svg>
@@ -319,7 +319,7 @@ export const Products: React.FC = () => {
                           active={isFlagship}
                         />
                         <span
-                          className={`text-xs font-semibold px-3 py-1 rounded-full mb-3 ${
+                          className={`dm-11 px-3 py-1 rounded-full mb-3 ${
                             isFlagship
                               ? 'bg-[#A9B887] text-[#2E3D28]'
                               : 'bg-background text-foreground border border-border'
@@ -328,7 +328,7 @@ export const Products: React.FC = () => {
                           {prod.status}
                         </span>
                         <h4
-                          className={`text-lg font-semibold mb-2 ${
+                          className={`dm-22 mb-2 ${
                             isFlagship ? 'text-[#E8E9DF]' : 'text-foreground'
                           }`}
                         >

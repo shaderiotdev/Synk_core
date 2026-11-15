@@ -79,40 +79,40 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-border">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap mb-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="dm-11 uppercase text-muted-foreground">
               Soil Moisture (Root Zone)
             </span>
             <SourceTag type={data.metrics.soil_moisture.source} />
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+            <span className="dm-11 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
               <CheckCircle2 className="h-3 w-3" />
               Trusted · {data.metrics.soil_moisture.statusText}
             </span>
           </div>
 
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-4xl md:text-5xl font-bold tracking-tight tabular-nums text-foreground">
+            <span className="dm-22 text-foreground">
               {data.metrics.soil_moisture.value.toFixed(1)}
               {data.metrics.soil_moisture.unit}
             </span>
-            <span className="text-xs text-muted-foreground font-medium">
+            <span className="dm-11 text-muted-foreground">
               Target band: {targetMin}% – {targetMax}%
             </span>
           </div>
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-4 dm-11 text-muted-foreground">
           <div className="flex items-center gap-1.5">
             <span className="w-5 h-0.5 bg-foreground inline-block rounded-full" />
-            <span className="text-foreground font-medium">Recorded (SIMULATED)</span>
+            <span className="text-foreground">Recorded (SIMULATED)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-5 h-0.5 border-b-2 border-dashed border-foreground inline-block" />
-            <span className="text-foreground font-medium">Forecast (COMPUTED)</span>
+            <span className="text-foreground">Forecast (COMPUTED)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3.5 h-2.5 rounded-xs bg-[#A9B887]/55 border border-dashed border-[#2E3D28] dark:border-[#A9B887] inline-block" />
-            <span className="text-foreground font-medium">Target band ({targetMin}–{targetMax}%)</span>
+            <span className="w-3.5 h-2.5 rounded-xs bg-[#A9B887]/55 border border-dashed border-[#2E3D28] inline-block" />
+            <span className="text-foreground">Target band ({targetMin}–{targetMax}%)</span>
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
                   x={padLeft - 10}
                   y={y + 4}
                   textAnchor="end"
-                  className="text-[11px] fill-muted-foreground font-mono"
+                  className="dm-11 fill-muted-foreground"
                 >
                   {tick}%
                 </text>
@@ -186,23 +186,23 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
             strokeDasharray="4 4"
           />
           <rect
-            x={width - padRight - 138}
+            x={width - padRight - 148}
             y={getY(targetMax) + 6}
-            width="132"
-            height="17"
+            width="142"
+            height="19"
             rx="4"
             fill="#A9B887"
             stroke="#2E3D28"
             strokeWidth="0.75"
           />
           <text
-            x={width - padRight - 72}
-            y={getY(targetMax) + 17.5}
+            x={width - padRight - 77}
+            y={getY(targetMax) + 19}
             textAnchor="middle"
             fill="#2E3D28"
-            className="text-[9.5px] font-bold uppercase tracking-wider"
+            className="dm-11 uppercase"
           >
-            Target Band ({targetMin}–{targetMax}%)
+            Target ({targetMin}–{targetMax}%)
           </text>
 
           {/* Forecast Divider at 14:00 */}
@@ -232,10 +232,10 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
           {/* Direct Label on Main Series */}
           <g transform={`translate(${getX(2)}, ${getY(series[2].moisture) - 24})`}>
             <rect
-              x="-34"
+              x="-38"
               y="0"
-              width="68"
-              height="16"
+              width="76"
+              height="18"
               rx="4"
               fill="var(--surface)"
               stroke="var(--ink)"
@@ -243,10 +243,10 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
             />
             <text
               x="0"
-              y="11"
+              y="13"
               textAnchor="middle"
               fill="var(--ink)"
-              className="text-[9px] font-semibold"
+              className="dm-11"
             >
               Recorded
             </text>
@@ -265,10 +265,10 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
 
           <g transform={`translate(${getX(series.length - 3)}, ${getY(series[series.length - 3].moisture) - 24})`}>
             <rect
-              x="-34"
+              x="-38"
               y="0"
-              width="68"
-              height="16"
+              width="76"
+              height="18"
               rx="4"
               fill="#A9B887"
               stroke="#2E3D28"
@@ -277,10 +277,10 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
             />
             <text
               x="0"
-              y="11"
+              y="13"
               textAnchor="middle"
               fill="#2E3D28"
-              className="text-[9px] font-bold"
+              className="dm-11"
             >
               Forecast
             </text>
@@ -305,9 +305,9 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
                 })`}
               >
                 <rect
-                  x="-64"
+                  x="-72"
                   y="0"
-                  width="128"
+                  width="144"
                   height="20"
                   rx="6"
                   fill="#2E3D28"
@@ -316,10 +316,10 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
                 />
                 <text
                   x="0"
-                  y="13.5"
+                  y="14"
                   textAnchor="middle"
                   fill="#E8E9DF"
-                  className="text-[9.5px] font-semibold"
+                  className="dm-11"
                 >
                   06:12 · Watered {wateredPoint.wateredAmount} ml
                 </text>
@@ -327,7 +327,7 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
             </g>
           )}
 
-          {/* Flagged Anomaly Spike Marker at 13:05 — Deep Olive dashed outline + Sage fill + Deep Olive icon/text */}
+          {/* Flagged Anomaly Spike Marker at 13:05 */}
           {flaggedPoint && (
             <g>
               <line
@@ -346,9 +346,9 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
                 })`}
               >
                 <rect
-                  x="-74"
+                  x="-82"
                   y="0"
-                  width="148"
+                  width="164"
                   height="21"
                   rx="6"
                   fill="#A9B887"
@@ -358,10 +358,10 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
                 />
                 <text
                   x="0"
-                  y="14"
+                  y="14.5"
                   textAnchor="middle"
                   fill="#2E3D28"
-                  className="text-[9.5px] font-bold"
+                  className="dm-11"
                 >
                   ▲ 13:05 · Reading Flagged
                 </text>
@@ -378,7 +378,7 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
                 x={getX(i)}
                 y={height - 10}
                 textAnchor="middle"
-                className="text-[10.5px] fill-muted-foreground font-mono"
+                className="dm-11 fill-muted-foreground"
               >
                 {pt.time}
               </text>
@@ -475,24 +475,24 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
         </svg>
 
         {/* Bottom Callout / Hover Status Bar */}
-        <div className="mt-4 px-4 py-2.5 rounded-2xl bg-muted/50 border border-border flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="mt-4 px-4 py-2.5 rounded-2xl bg-muted/50 border border-border flex flex-wrap items-center justify-between gap-3 text-sm">
           {hoveredPoint ? (
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="font-mono font-bold text-foreground">
+              <span className="dm-11 text-foreground">
                 {hoveredPoint.time}
               </span>
-              <span className="font-semibold text-foreground">
+              <span className="dm-11 text-foreground">
                 {hoveredPoint.moisture.toFixed(1)}% soil moisture
               </span>
               <SourceTag type={hoveredPoint.forecast ? 'COMPUTED' : 'SIMULATED'} />
               {hoveredPoint.watered && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2E3D28] text-[#E8E9DF] font-semibold">
+                <span className="dm-11 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#2E3D28] text-[#E8E9DF]">
                   <Droplets className="h-3 w-3 text-[#A9B887]" />
                   Watered {hoveredPoint.wateredAmount} ml
                 </span>
               )}
               {hoveredPoint.flagged && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] border border-dashed border-[#2E3D28] font-bold">
+                <span className="dm-11 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] border border-dashed border-[#2E3D28]">
                   <AlertTriangle className="h-3 w-3 text-[#2E3D28]" />
                   Flagged spike (+18 pts in 2s) — ignored by controller
                 </span>
@@ -500,17 +500,17 @@ export const MoistureChart: React.FC<MoistureChartProps> = ({ data }) => {
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 text-foreground font-medium">
+              <span className="dm-11 inline-flex items-center gap-1.5 text-foreground">
                 <Droplets className="h-3.5 w-3.5 text-primary" />
                 06:12 · Watered 110 ml when moisture crossed 35% floor
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28] font-semibold">
+              <span className="dm-11 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28]">
                 <AlertTriangle className="h-3.5 w-3.5 text-[#2E3D28]" />
                 13:05 · Unphysical spike (59.8%) flagged &amp; ignored
               </span>
             </div>
           )}
-          <span className="text-[11px] text-muted-foreground ml-auto">
+          <span className="dm-11 text-muted-foreground ml-auto">
             Hover any point to inspect
           </span>
         </div>

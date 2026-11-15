@@ -150,18 +150,18 @@ export const SynkTwinSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <p className="text-sm font-medium uppercase tracking-widest text-primary">
+              <p className="dm-11 uppercase text-primary">
                 Synk Twin
               </p>
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+              <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                 Working in demo
               </span>
               <SourceTag type="SIMULATED" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               Every pot or plot, mapped to its own decisions.
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-base md:text-lg text-muted-foreground leading-[1.6] max-w-[62ch]">
               Synk Twin pairs each physical plant, tank, and sensor with a live spatial view.
               Click any marker in the terrace or farm scene to inspect its sensor check, target
               band, and decision log.
@@ -179,7 +179,7 @@ export const SynkTwinSection: React.FC = () => {
               role="tab"
               aria-selected={scene === 'terrace'}
               onClick={() => setScene('terrace')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              className={`dm-16 px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 scene === 'terrace'
                   ? 'bg-[#2E3D28] text-[#E8E9DF] shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -192,7 +192,7 @@ export const SynkTwinSection: React.FC = () => {
               role="tab"
               aria-selected={scene === 'farm'}
               onClick={() => setScene('farm')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              className={`dm-16 px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 scene === 'farm'
                   ? 'bg-[#2E3D28] text-[#E8E9DF] shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -206,9 +206,9 @@ export const SynkTwinSection: React.FC = () => {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Interactive 3-Colour SVG Spatial Twin Canvas */}
           <div className="lg:col-span-8 rounded-3xl border border-border bg-card p-4 md:p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-border text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-border">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-foreground">
+                <span className="dm-16 text-foreground">
                   {scene === 'terrace'
                     ? 'Terrace Twin — 3 Pots, 5 L Reservoir & Synk Core Node'
                     : 'Farm Twin — Multi-Plot Layout, Header Tank & Planned LoRa Node'}
@@ -300,7 +300,7 @@ export const SynkTwinSection: React.FC = () => {
                     stroke="#2E3D28"
                     strokeWidth="2.5"
                   />
-                  {/* Water Body (84% level — reads as water via wave crest, highlight lines & bubbles) */}
+                  {/* Water Body */}
                   <path
                     d="M 53 176 Q 78 170, 105 176 T 157 176 L 157 331 L 53 331 Z"
                     fill="#A9B887"
@@ -317,11 +317,11 @@ export const SynkTwinSection: React.FC = () => {
                   <line x1="82" y1="208" x2="138" y2="208" stroke="#E8E9DF" strokeWidth="1.5" strokeLinecap="round" />
                   <line x1="62" y1="186" x2="62" y2="318" stroke="#E8E9DF" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.7" />
                   {/* Tank Label Badge */}
-                  <rect x="60" y="236" width="90" height="38" rx="6" fill="#2E3D28" />
-                  <text x="105" y="253" textAnchor="middle" fill="#E8E9DF" className="text-[11px] font-bold">
+                  <rect x="56" y="236" width="98" height="40" rx="6" fill="#2E3D28" />
+                  <text x="105" y="253" textAnchor="middle" fill="#E8E9DF" className="dm-11">
                     TANK · 84%
                   </text>
-                  <text x="105" y="267" textAnchor="middle" fill="#A9B887" className="text-[9px] font-mono">
+                  <text x="105" y="269" textAnchor="middle" fill="#A9B887" className="dm-11">
                     COMPUTED
                   </text>
                 </g>
@@ -336,9 +336,9 @@ export const SynkTwinSection: React.FC = () => {
                 >
                   {selectedTerraceId === 'controller' && (
                     <rect
-                      x="187"
+                      x="183"
                       y="157"
-                      width="96"
+                      width="104"
                       height="112"
                       rx="14"
                       fill="none"
@@ -348,23 +348,23 @@ export const SynkTwinSection: React.FC = () => {
                     />
                   )}
                   <rect
-                    x="195"
+                    x="191"
                     y="165"
-                    width="80"
+                    width="88"
                     height="96"
                     rx="10"
                     fill="#2E3D28"
                     stroke="#A9B887"
                     strokeWidth="2"
                   />
-                  <rect x="207" y="177" width="56" height="28" rx="4" fill="#A9B887" />
-                  <text x="235" y="195" textAnchor="middle" fill="#2E3D28" className="text-[10px] font-bold font-mono">
+                  <rect x="201" y="177" width="68" height="28" rx="4" fill="#A9B887" />
+                  <text x="235" y="195" textAnchor="middle" fill="#2E3D28" className="dm-11">
                     ESP32-S3
                   </text>
-                  <text x="235" y="224" textAnchor="middle" fill="#E8E9DF" className="text-[10px] font-semibold">
+                  <text x="235" y="224" textAnchor="middle" fill="#E8E9DF" className="dm-11">
                     Synk Core
                   </text>
-                  <text x="235" y="238" textAnchor="middle" fill="#A9B887" className="text-[8.5px] font-mono">
+                  <text x="235" y="241" textAnchor="middle" fill="#A9B887" className="dm-11">
                     PROTOTYPE
                   </text>
                 </g>
@@ -450,10 +450,10 @@ export const SynkTwinSection: React.FC = () => {
 
                       {/* Reading Pill on Pot */}
                       <rect
-                        x={pot.x - 38}
+                        x={pot.x - 40}
                         y="265"
-                        width="76"
-                        height="42"
+                        width="80"
+                        height="44"
                         rx="6"
                         fill={pot.flagged ? '#A9B887' : '#2E3D28'}
                         stroke="#2E3D28"
@@ -465,16 +465,16 @@ export const SynkTwinSection: React.FC = () => {
                         y="283"
                         textAnchor="middle"
                         fill={pot.flagged ? '#2E3D28' : '#E8E9DF'}
-                        className="text-[11px] font-bold font-mono"
+                        className="dm-11"
                       >
                         {pot.val}
                       </text>
                       <text
                         x={pot.x}
-                        y="298"
+                        y="300"
                         textAnchor="middle"
                         fill={pot.flagged ? '#2E3D28' : '#A9B887'}
-                        className="text-[8.5px] font-semibold uppercase"
+                        className="dm-11 uppercase"
                       >
                         {pot.id.toUpperCase()}
                       </text>
@@ -484,10 +484,10 @@ export const SynkTwinSection: React.FC = () => {
 
                 {/* Bottom Legend Bar inside SVG */}
                 <rect x="24" y="370" width="752" height="42" rx="10" fill="#E8E9DF" stroke="#2E3D28" strokeWidth="1.5" />
-                <text x="44" y="395" fill="#2E3D28" className="text-[11px] font-semibold">
+                <text x="44" y="395" fill="#2E3D28" className="dm-11">
                   Click any pot, sensor pin, controller, or water tank to inspect its live check &amp; source tag.
                 </text>
-                <text x="756" y="395" textAnchor="end" fill="#4E5D46" className="text-[11px] font-mono">
+                <text x="756" y="395" textAnchor="end" fill="#4E5D46" className="dm-11">
                   3-Colour Spatial Twin · SIMULATED
                 </text>
               </svg>
@@ -560,11 +560,11 @@ export const SynkTwinSection: React.FC = () => {
                   />
                   <path d="M 47 202 Q 78 195, 108 202 T 169 202" fill="none" stroke="#2E3D28" strokeWidth="2" />
                   <line x1="64" y1="220" x2="132" y2="220" stroke="#E8E9DF" strokeWidth="2" strokeLinecap="round" />
-                  <rect x="56" y="246" width="104" height="44" rx="6" fill="#2E3D28" />
-                  <text x="108" y="264" textAnchor="middle" fill="#E8E9DF" className="text-[11px] font-bold">
+                  <rect x="52" y="246" width="112" height="44" rx="6" fill="#2E3D28" />
+                  <text x="108" y="264" textAnchor="middle" fill="#E8E9DF" className="dm-11">
                     HEADER TANK
                   </text>
-                  <text x="108" y="280" textAnchor="middle" fill="#A9B887" className="text-[9.5px] font-mono">
+                  <text x="108" y="281" textAnchor="middle" fill="#A9B887" className="dm-11">
                     78% · COMPUTED
                   </text>
                 </g>
@@ -635,9 +635,9 @@ export const SynkTwinSection: React.FC = () => {
                       ))}
                       {/* Plot Label Box */}
                       <rect
-                        x={plot.x + 12}
+                        x={plot.x + 8}
                         y="272"
-                        width="136"
+                        width="144"
                         height="44"
                         rx="6"
                         fill="#2E3D28"
@@ -647,16 +647,16 @@ export const SynkTwinSection: React.FC = () => {
                         y="290"
                         textAnchor="middle"
                         fill="#E8E9DF"
-                        className="text-[10.5px] font-bold"
+                        className="dm-11"
                       >
                         {plot.title}
                       </text>
                       <text
                         x={plot.x + 80}
-                        y="306"
+                        y="307"
                         textAnchor="middle"
                         fill="#A9B887"
-                        className="text-[9px] font-mono"
+                        className="dm-11"
                       >
                         {plot.sub}
                       </text>
@@ -665,10 +665,10 @@ export const SynkTwinSection: React.FC = () => {
                 })}
 
                 <rect x="24" y="370" width="752" height="42" rx="10" fill="#E8E9DF" stroke="#2E3D28" strokeWidth="1.5" />
-                <text x="44" y="395" fill="#2E3D28" className="text-[11px] font-semibold">
+                <text x="44" y="395" fill="#2E3D28" className="dm-11">
                   Farm Twin (Vision / Planned LoRa multi-node view) — click any plot or header tank to inspect.
                 </text>
-                <text x="756" y="395" textAnchor="end" fill="#4E5D46" className="text-[11px] font-mono">
+                <text x="756" y="395" textAnchor="end" fill="#4E5D46" className="dm-11">
                   SIMULATED &amp; AWAITING SENSOR
                 </text>
               </svg>
@@ -679,57 +679,57 @@ export const SynkTwinSection: React.FC = () => {
           <div className="lg:col-span-4 space-y-5">
             <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                <span className="dm-11 uppercase text-primary">
                   Selected Twin Node
                 </span>
                 <SourceTag type={activeNode.tag} />
               </div>
 
-              <h3 className="text-xl font-semibold text-foreground mb-1">
+              <h4 className="dm-22 text-foreground mb-1">
                 {activeNode.label}
-              </h3>
-              <p className="text-xs text-muted-foreground mb-5">{activeNode.role}</p>
+              </h4>
+              <p className="text-sm text-muted-foreground mb-5">{activeNode.role}</p>
 
               <div className="space-y-3 text-sm border-t border-border pt-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-muted-foreground">Status</span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted text-foreground">
+                  <span className="dm-11 uppercase text-muted-foreground">Status</span>
+                  <span className="dm-11 px-2.5 py-0.5 rounded-full bg-muted text-foreground">
                     {activeNode.status}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-xs text-muted-foreground block mb-0.5">
+                  <span className="dm-11 uppercase text-muted-foreground block mb-1">
                     Current reading
                   </span>
-                  <span className="font-mono font-semibold text-foreground">
+                  <span className="dm-22 text-foreground">
                     {activeNode.reading}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-xs text-muted-foreground block mb-0.5">
+                  <span className="dm-11 uppercase text-muted-foreground block mb-1">
                     Target / Guardrail
                   </span>
-                  <span className="text-xs font-medium text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     {activeNode.target}
                   </span>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-muted/50 border border-border">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                  <span className="dm-11 uppercase text-muted-foreground block mb-1">
                     Sensor self-check
                   </span>
-                  <p className="text-xs text-foreground leading-relaxed">
+                  <p className="text-sm text-foreground leading-relaxed">
                     {activeNode.checkNote}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-background border border-border">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
+                  <span className="dm-11 uppercase text-muted-foreground block mb-1">
                     Last logged decision
                   </span>
-                  <p className="text-xs font-medium text-foreground leading-relaxed">
+                  <p className="text-sm font-medium text-foreground leading-relaxed">
                     {activeNode.lastDecision}
                   </p>
                 </div>
@@ -738,7 +738,7 @@ export const SynkTwinSection: React.FC = () => {
 
             {/* Quick Node Selector List */}
             <div className="rounded-3xl border border-border bg-card p-5 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+              <p className="dm-11 uppercase text-muted-foreground mb-3">
                 Jump to node
               </p>
               <div className="space-y-1.5">
@@ -749,14 +749,21 @@ export const SynkTwinSection: React.FC = () => {
                       key={n.id}
                       type="button"
                       onClick={() => handleSelect(n.id)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                      className={`dm-16 w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                         isCurrent
-                          ? 'bg-primary text-primary-foreground font-semibold'
+                          ? 'bg-primary text-primary-foreground'
                           : 'bg-background hover:bg-muted text-foreground border border-border/60'
                       }`}
                     >
                       <span className="truncate">{n.label}</span>
-                      <SourceTag type={n.tag} />
+                      <SourceTag
+                        type={n.tag}
+                        className={
+                          isCurrent && (n.tag === 'SIMULATED' || n.tag === 'AWAITING SENSOR')
+                            ? '!text-[#E8E9DF] !border-[#E8E9DF]/70 [&>span]:!bg-[#E8E9DF]'
+                            : ''
+                        }
+                      />
                     </button>
                   );
                 })}

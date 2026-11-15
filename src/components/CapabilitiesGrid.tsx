@@ -86,14 +86,14 @@ export const CapabilitiesGrid: React.FC = () => {
         <div className="grid lg:grid-cols-12 gap-12 items-center mb-16">
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+              <p className="dm-11 uppercase text-primary">
                 Built for the field
               </p>
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+              <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                 Designed
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-foreground leading-tight">
+            <h2 className="tanker-h2 mb-6 text-foreground">
               Designed around what goes wrong in real growing setups.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-4">
@@ -110,11 +110,11 @@ export const CapabilitiesGrid: React.FC = () => {
           {/* Clean 3-Colour SVG Field & Safety Concept Diagram */}
           <div className="lg:col-span-6">
             <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-              <div className="flex items-center justify-between gap-2 mb-3 text-xs">
-                <span className="font-semibold uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="dm-11 uppercase text-muted-foreground">
                   Safety &amp; Autonomy Guardrails
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] font-semibold">
+                <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28]">
                   Concept · Designed
                 </span>
               </div>
@@ -132,61 +132,61 @@ export const CapabilitiesGrid: React.FC = () => {
                 {/* Block 1: Sensor Check */}
                 <rect x="25" y="55" width="160" height="150" rx="14" fill="#EFF0E8" stroke="#2E3D28" strokeWidth="2" />
                 <rect x="42" y="72" width="126" height="24" rx="6" fill="#A9B887" />
-                <text x="105" y="88" textAnchor="middle" fill="#2E3D28" className="text-[10px] font-bold uppercase">
-                  1. Sensor Self-Check
+                <text x="105" y="88" textAnchor="middle" fill="#2E3D28" className="dm-11 uppercase">
+                  1. Sensor Check
                 </text>
-                <text x="105" y="122" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-semibold">
+                <text x="105" y="122" textAnchor="middle" fill="#2E3D28" className="dm-11">
                   Bounds &amp; jump filter
                 </text>
-                <text x="105" y="142" textAnchor="middle" fill="#4E5D46" className="text-[9.5px]">
+                <text x="105" y="142" textAnchor="middle" fill="#4E5D46" className="dm-11">
                   +18 pt jump in 2 s →
                 </text>
-                <text x="105" y="158" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-bold">
+                <text x="105" y="158" textAnchor="middle" fill="#2E3D28" className="dm-11">
                   Flagged &amp; held off
                 </text>
-                <text x="105" y="188" textAnchor="middle" fill="#4E5D46" className="text-[9px] font-mono">
+                <text x="105" y="188" textAnchor="middle" fill="#4E5D46" className="dm-11">
                   WORKING IN DEMO
                 </text>
 
                 {/* Block 2: Pump Guardrails (Designed) */}
                 <rect x="220" y="55" width="160" height="150" rx="14" fill="#2E3D28" stroke="#2E3D28" strokeWidth="2" />
                 <rect x="237" y="72" width="126" height="24" rx="6" fill="#A9B887" />
-                <text x="300" y="88" textAnchor="middle" fill="#2E3D28" className="text-[10px] font-bold uppercase">
+                <text x="300" y="88" textAnchor="middle" fill="#2E3D28" className="dm-11 uppercase">
                   2. Pump Limits
                 </text>
-                <text x="300" y="122" textAnchor="middle" fill="#E8E9DF" className="text-[11px] font-semibold">
+                <text x="300" y="122" textAnchor="middle" fill="#E8E9DF" className="dm-11">
                   60 s maximum run
                 </text>
-                <text x="300" y="142" textAnchor="middle" fill="#A9B887" className="text-[10.5px] font-semibold">
+                <text x="300" y="142" textAnchor="middle" fill="#A9B887" className="dm-11">
                   10 min cooldown
                 </text>
-                <text x="300" y="160" textAnchor="middle" fill="#E8E9DF" className="text-[10px]">
+                <text x="300" y="160" textAnchor="middle" fill="#E8E9DF" className="dm-11">
                   Dry-run guard
                 </text>
-                <text x="300" y="188" textAnchor="middle" fill="#A9B887" className="text-[9px] font-mono font-bold">
+                <text x="300" y="188" textAnchor="middle" fill="#A9B887" className="dm-11">
                   DESIGNED
                 </text>
 
                 {/* Block 3: Local Signed Log */}
                 <rect x="415" y="55" width="160" height="150" rx="14" fill="#EFF0E8" stroke="#2E3D28" strokeWidth="2" />
                 <rect x="432" y="72" width="126" height="24" rx="6" fill="#A9B887" />
-                <text x="495" y="88" textAnchor="middle" fill="#2E3D28" className="text-[10px] font-bold uppercase">
+                <text x="495" y="88" textAnchor="middle" fill="#2E3D28" className="dm-11 uppercase">
                   3. Signed Record
                 </text>
-                <text x="495" y="122" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-semibold">
+                <text x="495" y="122" textAnchor="middle" fill="#2E3D28" className="dm-11">
                   SHA-256 per decision
                 </text>
-                <text x="495" y="142" textAnchor="middle" fill="#4E5D46" className="text-[9.5px]">
+                <text x="495" y="142" textAnchor="middle" fill="#4E5D46" className="dm-11">
                   Saved offline locally
                 </text>
-                <text x="495" y="158" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-bold">
+                <text x="495" y="158" textAnchor="middle" fill="#2E3D28" className="dm-11">
                   Verifiable batch hash
                 </text>
-                <text x="495" y="188" textAnchor="middle" fill="#4E5D46" className="text-[9px] font-mono">
+                <text x="495" y="188" textAnchor="middle" fill="#4E5D46" className="dm-11">
                   WORKING IN DEMO
                 </text>
 
-                <text x="300" y="248" textAnchor="middle" fill="#4E5D46" className="text-[10.5px] font-mono">
+                <text x="300" y="248" textAnchor="middle" fill="#4E5D46" className="dm-11">
                   Illustration. Concept diagram of Synk Core local safety loop.
                 </text>
               </svg>
@@ -217,8 +217,8 @@ export const CapabilitiesGrid: React.FC = () => {
                     <SourceTag type={tag} />
                   </div>
 
-                  <h3 className="text-lg font-semibold mb-1 text-foreground">{title}</h3>
-                  <p className="text-xs font-medium text-primary mb-2">{status}</p>
+                  <h4 className="dm-22 mb-1 text-foreground">{title}</h4>
+                  <p className="dm-11 text-primary mb-2">{status}</p>
                   <p className="text-sm text-muted-foreground">{short}</p>
 
                   <div

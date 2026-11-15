@@ -83,17 +83,17 @@ export const PioneerProgram: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <div className="inline-flex items-center gap-2 mb-4">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary">
+            <p className="dm-11 uppercase text-primary">
               Join a pilot
             </p>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+            <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
               In progress
             </span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-foreground mb-6 leading-[1.05]">
+          <h2 className="tanker-h2 text-foreground mb-6">
             Apply to test a Synk Core prototype.
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="text-base md:text-lg text-muted-foreground leading-[1.6] max-w-[62ch] mx-auto">
             Nothing is sold today. We are preparing small, collaborative pilot runs in
             India to test sensor self-checks, explained decisions and tamper-evident
             records on real plants.
@@ -112,7 +112,7 @@ export const PioneerProgram: React.FC = () => {
                   className="interactive-card group rounded-2xl border border-border bg-card p-5 cursor-default"
                 >
                   <IconBadge icon={Icon} className="mb-3" />
-                  <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
+                  <h4 className="dm-22 text-foreground mb-1">{item.title}</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {item.desc}
                   </p>
@@ -132,15 +132,15 @@ export const PioneerProgram: React.FC = () => {
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-semibold text-sm">
+                      <h4 className="font-medium text-sm">
                         Email draft prepared for info@synkcore.in
                       </h4>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="text-sm text-muted-foreground mt-0.5">
                         If your email client did not open automatically, copy the
                         application details below and send them to{' '}
                         <a
                           href="mailto:info@synkcore.in"
-                          className="underline font-semibold text-foreground"
+                          className="underline font-medium text-foreground"
                         >
                           info@synkcore.in
                         </a>
@@ -151,7 +151,7 @@ export const PioneerProgram: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyFallback}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E3D28] text-[#E8E9DF] text-xs font-semibold shrink-0 cursor-pointer hover:opacity-90"
+                    className="dm-11 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E3D28] text-[#E8E9DF] shrink-0 cursor-pointer hover:opacity-90"
                   >
                     {copied ? (
                       <>
@@ -166,7 +166,7 @@ export const PioneerProgram: React.FC = () => {
                     )}
                   </button>
                 </div>
-                <pre className="text-xs font-mono bg-background p-3 rounded-xl border border-border overflow-x-auto text-foreground">
+                <pre className="dm-11 bg-background p-3 rounded-xl border border-border overflow-x-auto text-foreground">
                   {submittedText}
                 </pre>
               </div>
@@ -174,7 +174,7 @@ export const PioneerProgram: React.FC = () => {
 
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block dm-11 uppercase text-muted-foreground mb-1.5">
                   Name
                 </label>
                 <input
@@ -183,11 +183,11 @@ export const PioneerProgram: React.FC = () => {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block dm-11 uppercase text-muted-foreground mb-1.5">
                   Email
                 </label>
                 <input
@@ -196,19 +196,19 @@ export const PioneerProgram: React.FC = () => {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </div>
             </div>
 
             <div className="mb-4">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block dm-11 uppercase text-muted-foreground mb-1.5">
                 Growing setup
               </label>
               <select
                 value={formData.setupType}
                 onChange={(e) => setFormData({ ...formData, setupType: e.target.value })}
-                className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {GROWING_SETUPS.map((setup) => (
                   <option key={setup} value={setup}>
@@ -219,7 +219,7 @@ export const PioneerProgram: React.FC = () => {
             </div>
 
             <div className="mb-6">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+              <label className="block dm-11 uppercase text-muted-foreground mb-1.5">
                 About your plants or setup (optional)
               </label>
               <textarea
@@ -227,26 +227,26 @@ export const PioneerProgram: React.FC = () => {
                 placeholder="Tell us what you grow and what you would like to test..."
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                className="flex w-full rounded-xl border border-input bg-background p-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex w-full rounded-xl border border-input bg-background p-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 cursor-pointer"
+                className="dm-16 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-primary-foreground shadow transition-colors hover:bg-primary/90 cursor-pointer"
               >
                 Join a pilot
               </button>
               <a
                 href="mailto:info@synkcore.in?subject=Synk%20Pilot%20Inquiry"
-                className="nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-base font-medium text-foreground"
+                className="dm-16 nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-foreground"
               >
                 Email info@synkcore.in
               </a>
             </div>
 
-            <p className="text-xs text-muted-foreground text-center mt-4">
+            <p className="dm-11 text-muted-foreground text-center mt-4">
               Pilot applications open · India · synkcore.in
             </p>
           </form>

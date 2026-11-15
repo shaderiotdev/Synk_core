@@ -156,17 +156,17 @@ export const Technology: React.FC = () => {
       <section className="py-12 md:py-20">
         <div className="container mx-auto px-6 space-y-14">
           <div>
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-3">
+            <p className="dm-11 uppercase text-primary mb-3">
               1. Three layers
             </p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
+            <h2 className="tanker-h2 text-foreground">
               On the device, between devices, and in the record.
             </h2>
           </div>
 
           {THREE_LAYERS.map((layer) => (
             <div key={layer.groupTitle} className="space-y-5">
-              <h3 className="text-xl font-semibold text-foreground border-b border-border pb-3">
+              <h3 className="tanker-h3 text-foreground border-b border-border pb-3">
                 {layer.groupTitle}
               </h3>
               <div className="grid md:grid-cols-3 gap-6">
@@ -182,7 +182,7 @@ export const Technology: React.FC = () => {
                         <div className="flex items-center justify-between gap-2 mb-5">
                           <IconBadge icon={Icon} active={item.highlight} />
                           <span
-                            className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                            className={`dm-11 px-2.5 py-0.5 rounded-full ${
                               item.highlight
                                 ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                                 : 'bg-muted text-muted-foreground border border-border'
@@ -191,7 +191,7 @@ export const Technology: React.FC = () => {
                             {item.status}
                           </span>
                         </div>
-                        <h4 className="text-lg font-semibold mb-2 text-foreground">
+                        <h4 className="dm-22 mb-2 text-foreground">
                           {item.title}
                         </h4>
                         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -216,16 +216,16 @@ export const Technology: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex items-center gap-3">
                   <IconBadge icon={Sliders} active />
-                  <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+                  <span className="dm-11 uppercase text-primary">
                     2. Rules, not a black box
                   </span>
                 </div>
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+                <span className="dm-11 px-3 py-1 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                   Working in demo
                 </span>
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+              <h3 className="tanker-h3 text-foreground mb-4">
                 Every decision names the rule that triggered it.
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-6">
@@ -238,7 +238,7 @@ export const Technology: React.FC = () => {
             <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-border">
               <div className="rounded-2xl border border-border bg-background p-4">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-mono font-semibold text-foreground">
+                  <span className="dm-11 text-foreground">
                     06:12 · Watered
                   </span>
                   <SourceTag type="SIMULATED" />
@@ -246,14 +246,14 @@ export const Technology: React.FC = () => {
                 <p className="text-sm text-foreground font-medium">
                   34.0% is below 35%, so water.
                 </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
+                <p className="dm-11 text-muted-foreground mt-1">
                   110 ml · 22 s run (within 60 s Designed limit)
                 </p>
               </div>
 
               <div className="rounded-2xl border border-dashed border-border bg-background p-4">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-mono font-semibold text-foreground">
+                  <span className="dm-11 text-foreground">
                     13:05 · Held
                   </span>
                   <SourceTag type="SIMULATED" />
@@ -261,7 +261,7 @@ export const Technology: React.FC = () => {
                 <p className="text-sm text-foreground font-medium">
                   +18 points in one minute is held.
                 </p>
-                <p className="text-xs text-muted-foreground mt-1 font-mono">
+                <p className="dm-11 text-muted-foreground mt-1">
                   Implausible jump · Pump kept off
                 </p>
               </div>
@@ -273,12 +273,12 @@ export const Technology: React.FC = () => {
             <div>
               <div className="flex items-center gap-3 mb-5">
                 <IconBadge icon={ShieldAlert} />
-                <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+                <span className="dm-11 uppercase text-primary">
                   3. What we don&apos;t use yet
                 </span>
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+              <h3 className="tanker-h3 text-foreground mb-4">
                 Plain rules today.
               </h3>
               <p className="text-muted-foreground leading-relaxed">
@@ -300,10 +300,10 @@ export const Technology: React.FC = () => {
         <div className="container mx-auto px-6 space-y-16">
           {/* 4. How to read the data labels */}
           <div>
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-3">
+            <p className="dm-11 uppercase text-primary mb-3">
               4. How to read the data labels
             </p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-8">
+            <h2 className="tanker-h2 text-foreground mb-8">
               Four source tags across the entire site.
             </h2>
 
@@ -327,10 +327,10 @@ export const Technology: React.FC = () => {
 
           {/* 5. What we are testing next */}
           <div>
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-3">
+            <p className="dm-11 uppercase text-primary mb-3">
               5. What we are testing next
             </p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-8">
+            <h2 className="tanker-h2 text-foreground mb-8">
               Bench and pilot checks on the list.
             </h2>
 
@@ -344,13 +344,13 @@ export const Technology: React.FC = () => {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <IconBadge icon={FlaskConical} size="sm" />
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
+                      <span className="dm-11 px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
                         Next
                       </span>
                     </div>
-                    <h3 className="text-base font-semibold text-foreground mb-2">
+                    <h4 className="dm-22 text-foreground mb-2">
                       {item.title}
-                    </h3>
+                    </h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">
                       {item.desc}
                     </p>
@@ -365,10 +365,10 @@ export const Technology: React.FC = () => {
       {/* Our Approach */}
       <section className="py-24 md:py-32 bg-muted/30">
         <div className="container mx-auto px-6 max-w-4xl">
-          <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+          <p className="dm-11 uppercase text-primary mb-4">
             Our approach
           </p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight mb-6">
+          <h2 className="tanker-h2 text-foreground mb-6">
             The best technology is the kind you can inspect.
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">

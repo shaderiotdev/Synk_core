@@ -1,6 +1,44 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Tanker";
+  src: url("/fonts/Tanker-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
   --color-ground: var(--ground);
   --color-ground-alt: var(--ground-alt);
   --color-ink: var(--ink);
@@ -36,6 +74,11 @@
 
 @layer base {
   :root {
+    color-scheme: light;
+    --font-display: "Tanker", "Arial Narrow", system-ui, sans-serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-mono: "Departure Mono", "IBM Plex Mono", ui-monospace, monospace;
+
     /* Canonical Three-Hue Palette Roles (Light Mode) */
     --ground: #E8E9DF;
     --ground-alt: #DFE1D4;
@@ -124,13 +167,140 @@
   body {
     background-color: var(--ground);
     color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    font-synthesis: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
   }
 
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
+}
+
+/* ==========================================================================
+   THREE-FONT SYSTEM: TANKER, MANROPE, DEPARTURE MONO
+   ========================================================================== */
+
+/* 1. Tanker Display Headlines (Regular 400 only, never < 24px, never bold/italic) */
+.tanker-h1 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.tanker-h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  font-size: clamp(1.85rem, 3.6vw, 3.25rem) !important;
+  line-height: 1.0 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.tanker-h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* 2. Departure Mono (ONLY 22px, 16.5px, and 11px; Regular 400 only; no letter-spacing) */
+.dm-22 {
+  font-family: var(--font-mono) !important;
+  font-size: 22px !important;
+  line-height: 28px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .dm-22 {
+    font-size: 16.5px !important;
+    line-height: 22px !important;
+  }
+}
+
+.dm-16 {
+  font-family: var(--font-mono) !important;
+  font-size: 16.5px !important;
+  line-height: 22px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-11 {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fallback for any raw .font-mono, code, or pre without explicit tier */
+.font-mono:not(.dm-22):not(.dm-16),
+code:not(.dm-22):not(.dm-16),
+pre:not(.dm-22):not(.dm-16) {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Manrope Body Text (weights 400 and 500 only; cap any 600/700/800 to 500) */
+.font-body {
+  font-family: var(--font-body) !important;
+}
+
+strong,
+b,
+.font-medium,
+.font-semibold,
+.font-bold {
+  font-weight: 500;
+}
+
+:is(h1, h2, h3, .tanker-h1, .tanker-h2, .tanker-h3, .dm-22, .dm-16, .dm-11, .font-mono, code, pre) {
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
 }
 
 /* Custom Synk Animations */
@@ -426,4 +596,14 @@
 .interactive-card[aria-selected="true"] .icon-badge :is(svg, .lucide) {
   color: hsl(var(--primary-foreground)) !important;
   stroke: currentColor !important;
+}
+
+/* Home Hero Full-Viewport Height (keeps Trust Strip cleanly below the fold) */
+.hero-full-viewport {
+  min-height: 100vh;
+}
+@supports (min-height: 100svh) {
+  .hero-full-viewport {
+    min-height: 100svh;
+  }
 }

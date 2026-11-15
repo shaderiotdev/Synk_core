@@ -72,15 +72,15 @@ export const ProofSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <p className="text-sm font-medium uppercase tracking-widest text-primary">
+              <p className="dm-11 uppercase text-primary">
                 Proof you can check
               </p>
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+              <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                 Working in demo
               </span>
               <SourceTag type="COMPUTED" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               Every decision explained — and sealed with SHA-256.
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
@@ -95,7 +95,7 @@ export const ProofSection: React.FC = () => {
             <button
               type="button"
               onClick={() => openVerifyFor(decisionsWithHashes[0].id)}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors cursor-pointer"
+              className="dm-16 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-primary-foreground shadow hover:bg-primary/90 transition-colors cursor-pointer"
             >
               <KeyRound className="h-4 w-4" />
               Verify an entry in browser
@@ -103,7 +103,7 @@ export const ProofSection: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="nav-btn-interactive inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 text-sm font-medium text-foreground cursor-pointer"
+              className="dm-16 nav-btn-interactive inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 text-foreground cursor-pointer"
             >
               <Download className="h-4 w-4" />
               Download proof.json
@@ -116,7 +116,7 @@ export const ProofSection: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h3 className="text-xl font-semibold text-foreground">
+                <h3 className="tanker-h3 text-foreground">
                   Demo-day decision log (Pot A · Tomato seedling)
                 </h3>
                 <SourceTag type="SIMULATED" />
@@ -132,12 +132,12 @@ export const ProofSection: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
-                  <th className="py-3 px-4 font-semibold">Time</th>
-                  <th className="py-3 px-4 font-semibold">Decision</th>
-                  <th className="py-3 px-4 font-semibold">Plain-language reason</th>
-                  <th className="py-3 px-4 font-semibold">Amount</th>
-                  <th className="py-3 px-4 font-semibold text-right">SHA-256 Fingerprint</th>
+                <tr className="border-b border-border dm-11 uppercase text-muted-foreground">
+                  <th className="py-3 px-4">Time</th>
+                  <th className="py-3 px-4">Decision</th>
+                  <th className="py-3 px-4">Plain-language reason</th>
+                  <th className="py-3 px-4">Amount</th>
+                  <th className="py-3 px-4 text-right">SHA-256 Fingerprint</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -152,20 +152,20 @@ export const ProofSection: React.FC = () => {
                       className="hover:bg-muted/40 transition-colors group cursor-pointer"
                       title="Click to verify this entry in your browser"
                     >
-                      <td className="py-4 px-4 font-mono font-semibold text-foreground whitespace-nowrap">
+                      <td className="py-4 px-4 dm-16 text-foreground whitespace-nowrap">
                         {entry.time}
                       </td>
-                      <td className="py-4 px-4 font-semibold text-foreground whitespace-nowrap">
+                      <td className="py-4 px-4 dm-16 text-foreground whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span>{entry.decision}</span>
                           {isFlagged && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28]">
+                            <span className="dm-11 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28]">
                               <AlertTriangle className="h-3 w-3" />
                               Reading flagged
                             </span>
                           )}
                           {isWatered && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-primary/15 text-primary border border-primary/30">
+                            <span className="dm-11 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/15 text-primary border border-primary/30">
                               <Droplets className="h-3 w-3" />
                               Executed
                             </span>
@@ -175,16 +175,16 @@ export const ProofSection: React.FC = () => {
                       <td className="py-4 px-4 text-muted-foreground max-w-md">
                         {entry.reason}
                       </td>
-                      <td className="py-4 px-4 font-mono text-foreground whitespace-nowrap">
+                      <td className="py-4 px-4 dm-16 text-foreground whitespace-nowrap">
                         {entry.amount}
                       </td>
-                      <td className="py-4 px-4 text-right whitespace-nowrap font-mono text-xs">
+                      <td className="py-4 px-4 text-right whitespace-nowrap dm-11">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-background border border-border group-hover:border-primary text-foreground transition-colors">
                           <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                           <span>
                             {entry.fingerprint.slice(0, 10)}…{entry.fingerprint.slice(-6)}
                           </span>
-                          <span className="ml-1 text-[10px] font-sans font-semibold uppercase text-primary">
+                          <span className="ml-1 dm-11 uppercase text-primary">
                             Verify
                           </span>
                         </span>
@@ -199,14 +199,14 @@ export const ProofSection: React.FC = () => {
           {/* Batch Fingerprint Bar */}
           <div className="mt-6 pt-6 border-t border-border">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="dm-11 uppercase text-muted-foreground">
                 Daily Batch Fingerprint (SHA-256 over all 4 decision fingerprints):
               </span>
               <SourceTag type="COMPUTED" />
             </div>
-            <div className="font-mono text-xs break-all bg-background p-4 rounded-2xl border border-border text-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="dm-11 break-all bg-background p-4 rounded-2xl border border-border text-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span>{computedBatchHash}</span>
-              <span className="shrink-0 text-xs text-primary font-semibold inline-flex items-center gap-1.5">
+              <span className="shrink-0 dm-11 text-primary inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4" />
                 Verified in browser (Web Crypto API)
               </span>

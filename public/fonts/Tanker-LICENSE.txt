@@ -1,0 +1,19 @@
+Indian Type Foundry (ITF) Free Font License (Fontshare)
+=======================================================
+Font Family: Tanker (Tanker-Regular)
+Foundry: Indian Type Foundry (https://www.fontshare.com/fonts/tanker)
+
+1. Grant of License
+Indian Type Foundry (ITF) grants you a perpetual, worldwide, non-exclusive,
+royalty-free license to use the Font Software (Tanker) for personal and
+commercial purposes, including embedding on websites via @font-face (self-hosted
+WOFF2/WOFF/TTF files), desktop documents, mobile applications, and print media.
+
+2. Conditions & Restrictions
+- You may self-host the webfont files on your own servers or repositories for
+  displaying text on websites and web applications.
+- You may not sell, rent, lease, sublicense, or redistribute the Font Software
+  as a standalone font product or claim authorship of the typeface.
+- This license notice must be retained alongside the self-hosted font files.
+
+Copyright (c) Indian Type Foundry. All rights reserved.

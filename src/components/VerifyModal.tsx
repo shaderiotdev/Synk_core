@@ -101,7 +101,7 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
         <div
           className={`flex items-start justify-between gap-4 p-4 rounded-2xl mb-6 ${
             chainValid
-              ? 'border border-[#2E3D28]/40 dark:border-[#A9B887]/50 bg-[#A9B887]/30 dark:bg-[#A9B887]/15 text-foreground'
+              ? 'border border-[#2E3D28]/40 bg-[#A9B887]/30 text-foreground'
               : 'border-2 border-dashed border-[#2E3D28] bg-[#A9B887] text-[#2E3D28]'
           }`}
         >
@@ -113,15 +113,15 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
             )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 id="verify-modal-title" className="text-base font-bold">
+                <h4 id="verify-modal-title" className="dm-22">
                   {chainValid
                     ? 'Fingerprint Matches — Record Untouched'
                     : 'Tamper Detected — Fingerprint Mismatch'}
-                </h2>
+                </h4>
                 <SourceTag type="COMPUTED" />
               </div>
               <p
-                className={`text-xs mt-1 ${
+                className={`text-sm mt-1 ${
                   chainValid ? 'text-muted-foreground' : 'text-[#2E3D28] font-medium'
                 }`}
               >
@@ -143,7 +143,7 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
 
         {/* Entry Selector Tabs */}
         <div className="mb-5">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+          <label className="block dm-11 uppercase text-muted-foreground mb-2">
             Select Log Entry to Verify
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -156,15 +156,15 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
                   onClick={() => handleSelectEntry(entry)}
                   className={`px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${
                     active
-                      ? 'border-primary bg-primary/10 text-foreground font-semibold shadow-2xs'
+                      ? 'border-primary bg-primary/10 text-foreground shadow-2xs'
                       : 'border-border bg-muted/40 text-muted-foreground hover:text-foreground hover:border-primary/40'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-mono">
+                  <div className="flex items-center justify-between dm-11">
                     <span>{entry.time}</span>
                     {active && <Lock className="h-3 w-3 text-primary" />}
                   </div>
-                  <div className="text-[11px] truncate mt-0.5">{entry.decision}</div>
+                  <div className="dm-11 truncate mt-0.5">{entry.decision}</div>
                 </button>
               );
             })}
@@ -172,15 +172,15 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
         </div>
 
         {/* Hash Comparison Panel */}
-        <div className="grid grid-cols-1 gap-3 mb-5 p-4 rounded-2xl bg-muted/50 border border-border font-mono text-xs">
+        <div className="grid grid-cols-1 gap-3 mb-5 p-4 rounded-2xl bg-muted/50 border border-border dm-11">
           <div>
             <div className="flex items-center justify-between text-muted-foreground mb-1">
               <span>RECORDED SHA-256 FINGERPRINT ({selectedEntry.time})</span>
-              <span className="text-[10px] uppercase tracking-wider font-sans font-semibold text-primary">
+              <span className="dm-11 uppercase text-primary">
                 Recorded Log
               </span>
             </div>
-            <div className="p-2.5 rounded-xl bg-background border border-border break-all text-foreground select-all">
+            <div className="dm-11 p-2.5 rounded-xl bg-background border border-border break-all text-foreground select-all">
               {expectedHash}
             </div>
           </div>
@@ -189,7 +189,7 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
             <div className="flex items-center justify-between text-muted-foreground mb-1">
               <span>RECOMPUTED SHA-256 IN BROWSER (WEB CRYPTO API)</span>
               <span
-                className={`inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-sans font-bold px-2 py-0.5 rounded ${
+                className={`dm-11 inline-flex items-center gap-1 uppercase px-2 py-0.5 rounded ${
                   chainValid
                     ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                     : 'bg-[#A9B887] text-[#2E3D28] border-[1.5px] border-dashed border-[#2E3D28]'
@@ -207,10 +207,10 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
               </span>
             </div>
             <div
-              className={`p-2.5 rounded-xl break-all select-all transition-colors ${
+              className={`dm-11 p-2.5 rounded-xl break-all select-all transition-colors ${
                 chainValid
-                  ? 'bg-background border border-[#2E3D28]/40 dark:border-[#A9B887]/50 text-foreground font-semibold'
-                  : 'bg-[#A9B887] border-2 border-dashed border-[#2E3D28] text-[#2E3D28] font-bold'
+                  ? 'bg-background border border-[#2E3D28]/40 text-foreground'
+                  : 'bg-[#A9B887] border-2 border-dashed border-[#2E3D28] text-[#2E3D28]'
               }`}
             >
               {computedHash}
@@ -223,7 +223,7 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <label
               htmlFor="canonical-payload-editor"
-              className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+              className="dm-11 uppercase text-muted-foreground"
             >
               Canonical Log Line (Edit any character to test tamper detection)
             </label>
@@ -231,7 +231,7 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
               <button
                 type="button"
                 onClick={handleSimulateTamper}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#A9B887] text-[#2E3D28] border border-dashed border-[#2E3D28] hover:bg-[#A9B887]/85 transition-colors cursor-pointer"
+                className="dm-16 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#A9B887] text-[#2E3D28] border border-dashed border-[#2E3D28] hover:bg-[#A9B887]/85 transition-colors cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Try changing a character
@@ -239,7 +239,7 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-muted text-foreground border border-border hover:bg-muted/80 transition-colors cursor-pointer"
+                className="dm-16 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-muted text-foreground border border-border hover:bg-muted/80 transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -252,19 +252,19 @@ export const VerifyModal: React.FC<VerifyModalProps> = ({
             onChange={(e) => setPayloadText(e.target.value)}
             rows={3}
             spellCheck={false}
-            className="w-full p-3.5 rounded-xl bg-background border border-border font-mono text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed"
+            className="w-full p-3.5 rounded-xl bg-background border border-border text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 leading-relaxed"
           />
         </div>
 
         {/* Footer */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-border text-xs text-muted-foreground">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-border text-sm text-muted-foreground">
           <span>
-            Algorithm: <strong className="text-foreground font-mono">SHA-256</strong> · Computed in-browser via <code className="text-foreground">crypto.subtle.digest</code>
+            Algorithm: <span className="dm-11 text-foreground">SHA-256</span> · Computed in-browser via <code className="dm-11 text-foreground">crypto.subtle.digest</code>
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors cursor-pointer self-end sm:self-auto"
+            className="dm-16 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer self-end sm:self-auto"
           >
             Close
           </button>

@@ -94,10 +94,10 @@ export const Roadmap: React.FC = () => {
     >
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mb-16">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary mb-4">
+          <p className="dm-11 uppercase text-primary mb-4">
             Where we are
           </p>
-          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-foreground">
+          <h2 className="tanker-h2 mb-6 text-foreground">
             From prototype bench to field pilots.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
@@ -108,8 +108,8 @@ export const Roadmap: React.FC = () => {
 
         {/* Honest Stage Progress Bar */}
         <div className="mb-12">
-          <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-            <span className="font-semibold text-foreground">
+          <div className="flex items-center justify-between dm-11 text-muted-foreground mb-2">
+            <span className="text-foreground">
               Current stage: Prototype &amp; Demo Verification
             </span>
             <span>Pilot applications open</span>
@@ -144,12 +144,12 @@ export const Roadmap: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-semibold text-muted-foreground font-mono">
+                    <span className="dm-11 text-muted-foreground">
                       0{idx + 1}
                     </span>
                     <span
                       className={cn(
-                        'text-xs font-semibold px-2.5 py-0.5 rounded-full',
+                        'dm-11 px-2.5 py-0.5 rounded-full',
                         item.highlight
                           ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                           : 'bg-muted text-muted-foreground border border-border'
@@ -158,16 +158,16 @@ export const Roadmap: React.FC = () => {
                       {item.status}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <h4 className="dm-22 text-foreground mb-2">
                     {item.title}
-                  </h3>
+                  </h4>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {item.body}
                   </p>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-border">
-                  <p className="text-xs font-medium text-foreground/75">
+                  <p className="dm-11 text-foreground/75">
                     {item.period}
                   </p>
                 </div>

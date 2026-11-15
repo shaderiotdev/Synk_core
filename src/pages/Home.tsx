@@ -16,8 +16,6 @@ import {
 } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { IconBadge } from '../components/IconBadge';
-import { IrrigationFlow } from '../components/IrrigationFlow';
-import { LiveTelemetryWidget } from '../components/LiveTelemetryWidget';
 import { ComparisonTable } from '../components/ComparisonTable';
 import { HowItWorks } from '../components/HowItWorks';
 import { LivePlatformDashboard } from '../components/LivePlatformDashboard';
@@ -32,10 +30,10 @@ import { PioneerProgram } from '../components/PioneerProgram';
 import { SourceTag } from '../components/SourceTag';
 
 const HERO_PILLS = [
-  { icon: WifiOff, label: 'Offline operation' },
-  { icon: ShieldCheck, label: 'Sensor self-check' },
-  { icon: FileText, label: 'Explained decisions' },
-  { icon: KeyRound, label: 'Tamper-evident log' },
+  { code: '01', icon: WifiOff, label: 'Offline operation' },
+  { code: '02', icon: ShieldCheck, label: 'Sensor self-check' },
+  { code: '03', icon: FileText, label: 'Explained decisions' },
+  { code: '04', icon: KeyRound, label: 'Tamper-evident log' },
 ];
 
 const TRUST_STRIP = [
@@ -98,180 +96,200 @@ const SYNK_FAMILY_TIERS = [
 export const Home: React.FC = () => {
   return (
     <Layout>
-      {/* 1. HOME */}
+      {/* 1. HOME — Asymmetric Editorial Canvas + Wide-Span Interactive System Stage */}
       <section
         id="home"
-        className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden scroll-mt-20"
+        className="hero-full-viewport relative flex flex-col justify-between overflow-hidden scroll-mt-20 bg-background"
       >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-muted/50 via-background to-background" />
-        <IrrigationFlow />
+        <div className="container mx-auto px-6 relative z-10 pt-20 pb-4 xl:pt-24 xl:pb-5 shrink-0">
+          {/* ZONE A: Upper Editorial Split */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+            {/* Left Context Rail (Cols 1-4): Identity, Status & 4 Core Guarantees */}
+            <div className="lg:col-span-4 lg:pt-2 border-l-2 border-primary/30 pl-5">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="dm-11 uppercase text-primary">Home</span>
+                <span className="text-muted-foreground/40">·</span>
+                <span className="dm-11 uppercase text-muted-foreground">India</span>
+              </div>
 
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4">
-                Home
+              <h2 className="tanker-h3 text-foreground mb-2.5">
+                What is Synk?
+              </h2>
+
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6">
+                Synk builds offline-first hardware and open verification records
+                for plant watering in India, designed to check every sensor
+                reading before a pump ever turns on.
               </p>
 
-              {/* Feature Pills */}
-              <div className="flex flex-wrap gap-2 mb-6">
+              {/* Indexed 4 Core System Guarantees */}
+              <div className="grid grid-cols-2 gap-2.5 mb-6">
                 {HERO_PILLS.map((pill) => {
                   const Icon = pill.icon;
                   return (
-                    <span
+                    <div
                       key={pill.label}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1 text-xs font-medium text-foreground/85 backdrop-blur-sm"
+                      className="rounded-xl border border-border bg-card/70 px-3 py-2.5 flex flex-col gap-1"
                     >
-                      <Icon className="h-3.5 w-3.5 text-primary" />
-                      {pill.label}
-                    </span>
+                      <div className="flex items-center justify-between">
+                        <span className="dm-11 text-primary">{pill.code}</span>
+                        <Icon className="h-3.5 w-3.5 text-primary" />
+                      </div>
+                      <span className="dm-11 text-foreground">{pill.label}</span>
+                    </div>
                   );
                 })}
               </div>
 
-              {/* Main Headline */}
-              <h1 className="text-5xl md:text-7xl font-semibold tracking-tight text-foreground leading-[1.05] mb-6">
-                Irrigation you can verify
-              </h1>
+              {/* Live Stage Status Dots */}
+              <div className="flex flex-col gap-2 pt-3 border-t border-border/70 dm-11 text-muted-foreground">
+                <span className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-primary" />
+                  Prototype in progress (Synk Core)
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                  Pilot applications open in India
+                </span>
+              </div>
+            </div>
 
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-8">
-                An irrigation system that gives each plant what it needs, checks
-                its own sensors, explains every decision and keeps a
-                tamper-evident record, online or off, from a single plant to a
-                whole farm.
-              </p>
+            {/* Offset Right Display Column (Cols 6-12): Commanding Tanker Headline & CTAs */}
+            <div className="lg:col-span-7 lg:col-start-6 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/80 px-3 py-1.5 mb-5">
+                  <span className="dm-11 uppercase text-primary">
+                    Synk Core · ESP32-S3 Prototype
+                  </span>
+                  <span className="text-muted-foreground/40">|</span>
+                  <SourceTag type="SIMULATED" />
+                </div>
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <h1 className="tanker-h1 text-foreground mb-6">
+                  Irrigation you can verify
+                </h1>
+
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-8">
+                  An irrigation system that gives each plant what it needs,
+                  checks its own sensors, explains every decision and keeps a
+                  tamper-evident record, online or off, from a single plant to a
+                  whole farm.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
                 <a
                   href="#see-it-run"
-                  className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-7 text-base font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
+                  className="dm-16 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-7 text-primary-foreground shadow transition-colors hover:bg-primary/90"
                 >
                   See it run <ArrowRight className="ml-2 h-4 w-4" />
                 </a>
                 <a
                   href="#join-a-pilot"
-                  className="nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-7 text-base font-medium text-foreground"
+                  className="dm-16 nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-7 text-foreground"
                 >
                   Join a pilot
                 </a>
+                <a
+                  href="#the-device"
+                  className="dm-11 uppercase text-muted-foreground hover:text-foreground transition-colors sm:ml-2 py-2"
+                >
+                  Inspect hardware →
+                </a>
               </div>
+            </div>
+          </div>
+        </div>
 
-              {/* Status Line */}
-              <div className="flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-primary" />
-                  Prototype in progress
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-secondary" />
-                  Pilot applications open
+        {/* Full-Width Edge-to-Edge Hero Photo Band + Glass Status Card */}
+        <div className="relative w-full min-[1100px]:flex-1 min-[1100px]:min-h-[280px] grid grid-cols-1 min-[1100px]:grid-rows-[minmax(auto,1fr)]">
+          {/* Photo + Bottom-Left Synk Logo Mark & Label */}
+          <div className="relative w-full h-[240px] min-[1100px]:h-full min-[1100px]:col-start-1 min-[1100px]:row-start-1 overflow-hidden">
+            <img
+              src="/assets/aistudio/Geometric_Green_Crop_Rows_3ee831f6.png"
+              alt="Aerial view of crop rows with a sprayer tractor"
+              width={2054}
+              height={766}
+              loading="eager"
+              decoding="sync"
+              className="absolute inset-0 w-full h-full object-cover object-[50%_55%] block"
+            />
+
+            <div className="relative z-10 container mx-auto px-6 h-full flex items-end pb-5 min-[1100px]:pb-8 pointer-events-none">
+              <div className="flex items-center gap-3 text-[#E8E9DF] drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+                <svg
+                  className="w-11 h-11 shrink-0"
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  strokeWidth="13"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M 297.02 248.5 L 208.97 160.45 L 251.39 118.03 L 385.08 248.5 Z" />
+                  <path d="M 297.02 263.5 L 385.08 263.5 L 251.39 393.97 L 208.97 351.55 Z" />
+                  <path d="M 284.05 256.0 L 207.69 179.64 L 165.26 222.06 L 199.2 256.0 L 165.26 289.94 L 207.69 332.36 Z" />
+                </svg>
+                <span className="dm-11 text-[#E8E9DF]">
+                  Illustrative field photo
                 </span>
               </div>
             </div>
+          </div>
 
-            {/* Right Hero Visual with 3-Colour SVG Illustration (No Cloud, Phone Labelled App Planned) & Status Card */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-[0_40px_100px_-20px_hsl(var(--primary)/0.35)] border border-border bg-card p-5">
-                <svg
-                  viewBox="0 0 560 440"
-                  className="w-full h-auto rounded-2xl border border-border bg-[#E8E9DF] select-none"
-                  role="img"
-                  aria-label="Illustration of Synk Core controller connected to a potted plant, sensors, water reservoir and pump, with a planned app view"
-                >
-                  {/* Ground & Bench Surface */}
-                  <rect x="0" y="0" width="560" height="310" fill="#E8E9DF" />
-                  <rect x="0" y="310" width="560" height="130" fill="#D5D8C8" />
-                  <line x1="0" y1="310" x2="560" y2="310" stroke="#2E3D28" strokeWidth="2" />
+          {/* Glass Synk Core Status Card: bottom-right inside photo band at >= 1100px, stacked below photo < 1100px */}
+          <div className="container mx-auto px-6 py-5 min-[1100px]:col-start-1 min-[1100px]:row-start-1 min-[1100px]:z-10 min-[1100px]:self-end min-[1100px]:py-8 min-[1100px]:flex min-[1100px]:justify-end min-[1100px]:pointer-events-none">
+            <div className="w-full min-[1100px]:w-[min(360px,100%)] pointer-events-auto rounded-[20px] bg-[#E8E9DF]/90 min-[1100px]:bg-[#E8E9DF]/72 backdrop-blur-[16px] border border-[#2E3D28]/15 min-[1100px]:border-white/60 shadow-[0_12px_32px_rgba(18,26,14,0.22)] p-4 text-[#2E3D28]">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="dm-11 uppercase text-[#2E3D28]">
+                  SYNK CORE STATUS
+                </span>
+                <SourceTag type="SIMULATED" className="bg-[#E8E9DF]/90 shrink-0" />
+              </div>
 
-                  {/* Synk Core Device (Left-Center) */}
-                  <rect
-                    x="36"
-                    y="96"
-                    width="156"
-                    height="154"
-                    rx="16"
-                    fill="#2E3D28"
-                    stroke="#2E3D28"
-                    strokeWidth="2.5"
+              <ul className="space-y-1">
+                <li className="flex items-center gap-2.5 px-2 py-1 rounded-lg min-w-0">
+                  <span className="w-[7px] h-[7px] rounded-full border-[1.5px] border-[#2E3D28] shrink-0" />
+                  <span className="text-[13px] font-medium text-[#2E3D28] leading-tight min-w-0">
+                    Soil moisture
+                  </span>
+                  <span className="dm-11 text-[#2E3D28] ml-auto text-right">
+                    41.2% inside the band
+                  </span>
+                </li>
+                <li className="flex items-center gap-2.5 px-2 py-1 rounded-lg min-w-0">
+                  <span className="w-[7px] h-[7px] rounded-full border-[1.5px] border-[#2E3D28] shrink-0" />
+                  <span className="text-[13px] font-medium text-[#2E3D28] leading-tight min-w-0">
+                    Sensors checked
+                  </span>
+                </li>
+                <li className="flex items-center gap-2.5 px-2 py-1 rounded-lg min-w-0">
+                  <span className="w-[7px] h-[7px] rounded-full border-[1.5px] border-[#2E3D28] shrink-0" />
+                  <span className="text-[13px] font-medium text-[#2E3D28] leading-tight min-w-0">
+                    Last decision 09:40, no watering
+                  </span>
+                </li>
+                <li className="flex items-center gap-2.5 px-2 py-1 rounded-lg bg-[#EFF0E8]/90 min-w-0">
+                  <span className="w-[7px] h-[7px] rounded-full bg-[#2E3D28] shrink-0" />
+                  <span className="text-[13px] font-medium text-[#2E3D28] leading-tight min-w-0">
+                    Offline: decisions continue
+                  </span>
+                </li>
+              </ul>
+
+              <div className="mt-2.5 pt-2.5 border-t border-[#2E3D28]/20">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="dm-11 text-[#2E3D28]">
+                    Target band: 35% - 46%
+                  </span>
+                  <span className="dm-22 text-[#2E3D28]">41.2%</span>
+                </div>
+                <div className="mt-1.5 h-[5px] w-full rounded-full bg-[#2E3D28]/20 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#2E3D28]"
+                    style={{ width: '45%' }}
                   />
-                  <rect x="52" y="112" width="124" height="66" rx="8" fill="#A9B887" />
-                  <text x="114" y="138" textAnchor="middle" fill="#2E3D28" className="text-[12px] font-bold">
-                    SYNK CORE
-                  </text>
-                  <text x="114" y="156" textAnchor="middle" fill="#2E3D28" className="text-[10px] font-mono font-semibold">
-                    ESP32-S3 · OFFLINE OK
-                  </text>
-                  <text x="114" y="206" textAnchor="middle" fill="#E8E9DF" className="text-[10px] font-mono">
-                    SHA-256 LOG ACTIVE
-                  </text>
-                  <text x="114" y="226" textAnchor="middle" fill="#A9B887" className="text-[9.5px] font-mono">
-                    60s MAX · 10m COOLDOWN
-                  </text>
-
-                  {/* Potted Plant with Soil Moisture & DS18B20 Probes (Center-Right) */}
-                  <line x1="310" y1="210" x2="310" y2="115" stroke="#2E3D28" strokeWidth="4" strokeLinecap="round" />
-                  <path d="M 310 165 C 270 155, 265 125, 298 130 Z" fill="#A9B887" stroke="#2E3D28" strokeWidth="2" />
-                  <path d="M 310 145 C 350 135, 355 105, 322 112 Z" fill="#2E3D28" stroke="#2E3D28" strokeWidth="1.5" />
-                  <circle cx="310" cy="108" r="8" fill="#A9B887" stroke="#2E3D28" strokeWidth="2" />
-
-                  {/* Pot */}
-                  <polygon
-                    points="256,210 364,210 350,310 270,310"
-                    fill="#EFF0E8"
-                    stroke="#2E3D28"
-                    strokeWidth="2.5"
-                  />
-                  <rect x="258" y="210" width="104" height="16" rx="3" fill="#2E3D28" />
-
-                  {/* Probes wired from Controller to Pot */}
-                  <path d="M 192 185 L 288 185 L 288 265" fill="none" stroke="#2E3D28" strokeWidth="2.5" />
-                  <circle cx="288" cy="265" r="5" fill="#A9B887" stroke="#2E3D28" strokeWidth="2" />
-                  <path
-                    d="M 192 215 L 332 215 L 332 275"
-                    fill="none"
-                    stroke="#2E3D28"
-                    strokeWidth="2.5"
-                    strokeDasharray="4 3"
-                  />
-
-                  {/* Phone Outline Explicitly Labelled "App planned" (Top Right) */}
-                  <rect
-                    x="412"
-                    y="68"
-                    width="116"
-                    height="172"
-                    rx="16"
-                    fill="#EFF0E8"
-                    stroke="#2E3D28"
-                    strokeWidth="2"
-                    strokeDasharray="5 3"
-                  />
-                  <rect x="424" y="84" width="92" height="22" rx="5" fill="#A9B887" />
-                  <text x="470" y="99" textAnchor="middle" fill="#2E3D28" className="text-[9.5px] font-bold uppercase">
-                    App planned
-                  </text>
-                  <text x="470" y="130" textAnchor="middle" fill="#2E3D28" className="text-[11px] font-bold font-mono">
-                    41.2%
-                  </text>
-                  <text x="470" y="146" textAnchor="middle" fill="#4E5D46" className="text-[9px]">
-                    Inside 35–46% band
-                  </text>
-                  <text x="470" y="172" textAnchor="middle" fill="#2E3D28" className="text-[9px] font-mono">
-                    09:40 · No watering
-                  </text>
-                  <text x="470" y="192" textAnchor="middle" fill="#4E5D46" className="text-[8.5px] font-mono">
-                    SIMULATED
-                  </text>
-                </svg>
-
-                {/* Status Card Overlay */}
-                <div className="mt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <LiveTelemetryWidget />
-                  <p className="text-xs text-muted-foreground font-medium sm:text-right">
-                    Illustration. Prototype photo to follow.
-                  </p>
                 </div>
               </div>
             </div>
@@ -279,34 +297,37 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* TRUST STRIP */}
-      <section className="border-y border-border bg-background">
-        <div className="container mx-auto px-6 py-10 md:py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
+      {/* ARCHITECTURAL SPECIFICATION & TRUST LEDGER */}
+      <section className="border-y border-border bg-card/50">
+        <div className="container mx-auto px-6">
+          {/* Top Row: 4 Foundational Trust Markers */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-7 border-b border-border/70">
             {TRUST_STRIP.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={idx} tabIndex={0} className="group flex items-center gap-3 cursor-default">
+                <div
+                  key={idx}
+                  tabIndex={0}
+                  className="group flex items-center gap-3 cursor-default"
+                >
                   <IconBadge icon={Icon} size="md" />
-                  <span className="text-sm font-semibold text-foreground">
-                    {item.label}
-                  </span>
+                  <span className="dm-16 text-foreground">{item.label}</span>
                 </div>
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* STATS STRIP */}
-      <section className="border-b border-border bg-muted/30">
-        <div className="container mx-auto px-6 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {STATS.map((item) => (
-              <div key={item.label} className="flex flex-col">
-                <div className="text-3xl md:text-4xl font-semibold text-foreground tracking-tight">
-                  {item.stat}
-                </div>
+          {/* Bottom Row: 4 Technical Specification Counters */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8">
+            {STATS.map((item, idx) => (
+              <div
+                key={item.label}
+                className="flex flex-col border-l border-border pl-4"
+              >
+                <span className="dm-11 uppercase text-muted-foreground mb-1">
+                  Spec 0{idx + 1}
+                </span>
+                <div className="dm-22 text-foreground">{item.stat}</div>
                 <div className="text-sm text-muted-foreground mt-1">
                   {item.label}
                 </div>
@@ -318,7 +339,7 @@ export const Home: React.FC = () => {
 
       {/* 2. OUR MISSION (Moved dark philosophy band here + six principle cards below) */}
       <section id="our-mission" className="scroll-mt-20">
-        <div className="py-24 md:py-32 bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] relative overflow-hidden">
+        <div className="py-24 md:py-32 bg-[#2E3D28] text-[#E8E9DF] relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-15 pointer-events-none"
             style={{
@@ -328,10 +349,10 @@ export const Home: React.FC = () => {
             }}
           />
           <div className="relative container mx-auto px-6 max-w-4xl text-center">
-            <p className="text-sm font-medium uppercase tracking-widest text-[#A9B887] mb-4">
+            <p className="dm-11 uppercase text-[#A9B887] mb-4">
               Our mission
             </p>
-            <h2 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-6 text-[#E8E9DF]">
+            <h2 className="tanker-h2 mb-6 text-[#E8E9DF]">
               Give each plant what it needs.
             </h2>
             <p className="text-lg md:text-xl text-[#B9C0AD] leading-relaxed mb-8 max-w-2xl mx-auto">
@@ -341,7 +362,7 @@ export const Home: React.FC = () => {
             </p>
             <a
               href="#how-synk-decides"
-              className="nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-transparent bg-[#E8E9DF] px-7 text-base font-medium text-[#2E3D28] shadow"
+              className="dm-16 nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-transparent bg-[#E8E9DF] px-7 text-[#2E3D28] shadow"
             >
               See how Synk decides <ArrowRight className="ml-2 h-4 w-4" />
             </a>
@@ -390,12 +411,12 @@ export const Home: React.FC = () => {
                   className="interactive-card rounded-3xl border border-border bg-card p-7 flex flex-col justify-between cursor-default"
                 >
                   <div>
-                    <span className="inline-block text-xs font-mono font-semibold text-primary mb-3">
+                    <span className="inline-block dm-11 text-primary mb-3">
                       {card.num}
                     </span>
-                    <h3 className="text-lg font-semibold text-foreground mb-2">
+                    <h4 className="dm-22 text-foreground mb-2">
                       {card.title}
-                    </h3>
+                    </h4>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {card.desc}
                     </p>
@@ -435,10 +456,10 @@ export const Home: React.FC = () => {
       <section id="the-synk-family" className="py-24 md:py-32 bg-muted/30 scroll-mt-20">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-16">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               The Synk family
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               From a single plant to a whole farm.
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
@@ -457,7 +478,7 @@ export const Home: React.FC = () => {
                   tabIndex={0}
                   className={`group rounded-3xl border p-8 flex flex-col justify-between transition-all cursor-default ${
                     tier.flagship
-                      ? 'bg-[#2E3D28] dark:bg-[#263321] text-[#E8E9DF] border-[#2E3D28]'
+                      ? 'bg-[#2E3D28] text-[#E8E9DF] border-[#2E3D28]'
                       : 'interactive-card bg-card border-border'
                   }`}
                 >
@@ -465,7 +486,7 @@ export const Home: React.FC = () => {
                     <div className="flex items-center justify-between mb-4">
                       <IconBadge icon={Icon} active={tier.flagship} />
                       <span
-                        className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
+                        className={`dm-11 px-2.5 py-0.5 rounded-full ${
                           tier.active
                             ? 'bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35'
                             : tier.flagship
@@ -477,13 +498,13 @@ export const Home: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3
-                      className={`text-xl font-semibold mb-2 ${
+                    <h4
+                      className={`dm-22 mb-2 ${
                         tier.flagship ? 'text-[#E8E9DF]' : 'text-foreground'
                       }`}
                     >
                       {tier.name}
-                    </h3>
+                    </h4>
                     <p
                       className={`text-sm mb-6 leading-relaxed ${
                         tier.flagship ? 'text-[#B9C0AD]' : 'text-muted-foreground'
@@ -494,16 +515,16 @@ export const Home: React.FC = () => {
                   </div>
 
                   <div>
-                    <div className="pt-4 border-t border-border/40 text-xs flex justify-between items-center mb-4">
+                    <div className="pt-4 border-t border-border/40 flex justify-between items-center mb-4">
                       <span
-                        className={
+                        className={`dm-11 ${
                           tier.flagship ? 'text-[#B9C0AD]' : 'text-muted-foreground'
-                        }
+                        }`}
                       >
                         Target scale
                       </span>
                       <span
-                        className={`font-semibold ${
+                        className={`dm-11 ${
                           tier.flagship ? 'text-[#E8E9DF]' : 'text-foreground'
                         }`}
                       >
@@ -513,7 +534,7 @@ export const Home: React.FC = () => {
 
                     <a
                       href={tier.anchor}
-                      className={`inline-flex items-center text-xs font-semibold ${
+                      className={`dm-11 inline-flex items-center ${
                         tier.flagship
                           ? 'text-[#A9B887] hover:underline'
                           : 'text-primary hover:underline'
@@ -539,14 +560,14 @@ export const Home: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3 mb-4">
-                <p className="text-sm font-medium uppercase tracking-widest text-primary">
+                <p className="dm-11 uppercase text-primary">
                   Behind Synk
                 </p>
-                <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+                <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                   Prototype
                 </span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight mb-6">
+              <h2 className="tanker-h2 text-foreground mb-6">
                 Built openly, one verified decision at a time.
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
@@ -560,7 +581,7 @@ export const Home: React.FC = () => {
 
               <div className="rounded-2xl border border-dashed border-border bg-card p-6 mb-6">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="dm-11 uppercase text-muted-foreground">
                     Builder notes &amp; bench log
                   </span>
                   <SourceTag type="AWAITING SENSOR" />
@@ -574,7 +595,7 @@ export const Home: React.FC = () => {
 
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-border bg-card p-8 shadow-sm space-y-6">
-                <h3 className="text-xl font-semibold text-foreground">
+                <h3 className="tanker-h3 text-foreground">
                   Project facts today
                 </h3>
 
@@ -582,8 +603,8 @@ export const Home: React.FC = () => {
                   <li className="flex items-start gap-3">
                     <IconBadge icon={FlaskConical} size="sm" />
                     <div>
-                      <p className="font-semibold text-foreground">Current hardware</p>
-                      <p className="text-muted-foreground">
+                      <p className="dm-16 text-foreground">Current hardware</p>
+                      <p className="text-muted-foreground mt-0.5">
                         Synk Core prototype only (ESP32-S3, capacitive soil moisture,
                         DS18B20 soil temperature, AHT10 air temperature &amp; humidity,
                         small pump with Designed limits). Nothing is deployed or sold.
@@ -593,24 +614,24 @@ export const Home: React.FC = () => {
                   <li className="flex items-start gap-3">
                     <IconBadge icon={MapPin} size="sm" />
                     <div>
-                      <p className="font-semibold text-foreground">Location</p>
-                      <p className="text-muted-foreground">India</p>
+                      <p className="dm-16 text-foreground">Location</p>
+                      <p className="text-muted-foreground mt-0.5">India</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <IconBadge icon={Globe} size="sm" />
                     <div>
-                      <p className="font-semibold text-foreground">Domain</p>
-                      <p className="text-muted-foreground">synkcore.in</p>
+                      <p className="dm-16 text-foreground">Domain</p>
+                      <p className="dm-16 text-muted-foreground mt-0.5">synkcore.in</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <IconBadge icon={Mail} size="sm" />
                     <div>
-                      <p className="font-semibold text-foreground">Contact</p>
+                      <p className="dm-16 text-foreground">Contact</p>
                       <a
                         href="mailto:info@synkcore.in"
-                        className="text-primary hover:underline font-medium"
+                        className="dm-16 text-primary hover:underline block mt-0.5"
                       >
                         info@synkcore.in
                       </a>

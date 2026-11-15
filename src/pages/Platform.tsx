@@ -90,13 +90,13 @@ export const Platform: React.FC = () => {
         <div className="flex flex-wrap items-center gap-4">
           <Link
             to="/demo"
-            className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
+            className="dm-16 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-primary-foreground shadow hover:bg-primary/90 transition-colors"
           >
             See it run <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
           <a
             href="#capabilities"
-            className="nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-sm font-medium text-foreground"
+            className="dm-16 nav-btn-interactive inline-flex h-12 items-center justify-center rounded-xl border border-border bg-background px-6 text-foreground"
           >
             What it shows
           </a>
@@ -109,15 +109,15 @@ export const Platform: React.FC = () => {
           <div className="max-w-6xl mx-auto rounded-3xl border border-primary/30 bg-primary/5 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+                <span className="dm-11 uppercase text-primary">
                   Interactive Preview
                 </span>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+                <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                   SIMULATED DEMO
                 </span>
                 <SourceTag type="SIMULATED" />
               </div>
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
+              <h3 className="tanker-h3 text-foreground">
                 A look inside Synk Core
               </h3>
               <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
@@ -128,7 +128,7 @@ export const Platform: React.FC = () => {
             </div>
             <Link
               to="/demo"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors shrink-0"
+              className="dm-16 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-primary-foreground shadow hover:bg-primary/90 transition-colors shrink-0"
             >
               See it run <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
@@ -143,10 +143,10 @@ export const Platform: React.FC = () => {
       <section id="capabilities" className="py-24 md:py-32 scroll-mt-24">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-16">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               What it shows
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight">
+            <h2 className="tanker-h2 text-foreground">
               Six things you can inspect on every run.
             </h2>
           </div>
@@ -164,13 +164,13 @@ export const Platform: React.FC = () => {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-6">
                       <IconBadge icon={Icon} />
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
+                      <span className="dm-11 px-2.5 py-0.5 rounded-full bg-[#A9B887] text-[#2E3D28] border border-[#2E3D28]/35">
                         {cap.status}
                       </span>
                     </div>
-                    <h3 className="text-lg font-semibold mb-2 text-foreground">
+                    <h4 className="dm-22 mb-2 text-foreground">
                       {cap.title}
-                    </h3>
+                    </h4>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {cap.desc}
                     </p>
@@ -191,7 +191,7 @@ export const Platform: React.FC = () => {
               return (
                 <div key={pillar.title} tabIndex={0} className="group cursor-default">
                   <IconBadge icon={Icon} className="mb-5" />
-                  <h3 className="text-2xl font-semibold mb-3 text-foreground">
+                  <h3 className="tanker-h3 mb-3 text-foreground">
                     {pillar.title}
                   </h3>
                   <p className="text-muted-foreground leading-relaxed">

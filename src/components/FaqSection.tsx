@@ -41,10 +41,10 @@ export const FaqSection: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary mb-4">
+            <p className="dm-11 uppercase text-primary mb-4">
               Questions
             </p>
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6 text-foreground">
+            <h2 className="tanker-h2 mb-6 text-foreground">
               Straight answers.
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -62,12 +62,12 @@ export const FaqSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="flex w-full items-center justify-between text-left font-medium transition-colors hover:text-primary focus:outline-none cursor-pointer"
+                    className="flex w-full items-center justify-between text-left transition-colors hover:text-primary focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-lg md:text-xl font-semibold text-foreground pr-4">
+                    <h3 className="tanker-h3 text-foreground pr-4">
                       {faq.q}
-                    </span>
+                    </h3>
                     <ChevronDown
                       className={cn(
                         'h-5 w-5 text-muted-foreground transition-transform duration-300 shrink-0',
