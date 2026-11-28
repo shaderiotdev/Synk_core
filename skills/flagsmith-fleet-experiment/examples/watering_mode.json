@@ -1,0 +1,15 @@
+{
+  "name": "Synk eco watering test",
+  "flag": "watering_mode",
+  "hypothesis": "Eco watering (wait until nearly dry, top up just into the healthy band) uses less water than the current moisture trigger, without hurting plant health.",
+  "control": "moisture_trigger",
+  "variants": [
+    { "key": "eco_trigger", "value": "eco_trigger", "percentage": 50 }
+  ],
+  "kill_switch": "pump_enabled",
+  "metrics": [
+    { "name": "Water delivered", "event": "water_delivered", "aggregation": "sum", "direction": "down", "role": "primary" },
+    { "name": "Plant stress hours", "event": "plant_stress_hour", "aggregation": "count", "direction": "down", "role": "guardrail" },
+    { "name": "Time in healthy band", "event": "in_target_day", "aggregation": "mean", "direction": "up", "role": "guardrail" }
+  ]
+}

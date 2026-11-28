@@ -55,7 +55,7 @@ export const SourceTagLegend: React.FC = () => {
   const items: Array<{ type: SourceType; desc: string }> = [
     { type: 'SIMULATED', desc: 'Sample value from a recorded demo run' },
     { type: 'COMPUTED', desc: 'Worked out by the controller from other values' },
-    { type: 'LIVE', desc: 'Direct reading from a connected sensor (unused in demo)' },
+    { type: 'LIVE', desc: 'Reading from the real Synk Core, live via Flagsmith' },
     { type: 'AWAITING SENSOR', desc: 'Slot ready for hardware not connected yet' },
   ];
 

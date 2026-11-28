@@ -6,6 +6,7 @@ import { MoistureChart } from '../components/MoistureChart';
 import { VerifyModal } from '../components/VerifyModal';
 import { PioneerProgram } from '../components/PioneerProgram';
 import { IconBadge } from '../components/IconBadge';
+import { LiveDeviceCard } from '../components/LiveDeviceCard';
 import { DEMO_DATA, type DecisionEntry } from '../data/demoFixtures';
 import { calculateSha256, computeBatchFingerprint } from '../lib/crypto';
 import {
@@ -101,7 +102,7 @@ export const Demo: React.FC = () => {
               Demo environment
             </span>
             <span>·</span>
-            <span>Synk is in early development. This demo displays simulated data only.</span>
+            <span>Synk is in early development. The demo plot below is simulated; the real Synk Core card shows live readings when the device is on.</span>
           </div>
         </div>
       </PageHeader>
@@ -109,6 +110,9 @@ export const Demo: React.FC = () => {
       <div className="container mx-auto px-6 pb-24 space-y-10">
         {/* Source Tags Legend */}
         <SourceTagLegend />
+
+        {/* The real device, live via Flagsmith */}
+        <LiveDeviceCard />
 
         {/* 1. HEADER BAR */}
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">

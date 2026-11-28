@@ -73,6 +73,19 @@ FIXED_SCHEDULE_HOURS = (6, 18)
 FIXED_SCHEDULE_ML = 450
 TRIGGER_MAX_ML = 500
 TRIGGER_COOLDOWN_H = 3
+# eco_trigger: wait until the pot is nearly at wilting point, then top up only
+# just into the healthy band. Saves water, but risks plant stress on hot days.
+ECO_MARGIN_ABOVE_WILT = 2.0
+ECO_TOPUP_INTO_BAND = 1.0
+STRATEGIES = ("fixed_schedule", "moisture_trigger", "eco_trigger")
+RULES = {
+    "fixed_schedule": f"{FIXED_SCHEDULE_ML} ml at {FIXED_SCHEDULE_HOURS[0]:02d}:00 and "
+                      f"{FIXED_SCHEDULE_HOURS[1]:02d}:00 every day",
+    "moisture_trigger": "water only when moisture drops below the crop's healthy band, back to mid-band "
+                        f"(max {TRIGGER_MAX_ML} ml, {TRIGGER_COOLDOWN_H} h cooldown)",
+    "eco_trigger": f"wait until moisture is within {ECO_MARGIN_ABOVE_WILT:g} points of wilting, then top up "
+                   f"just {ECO_TOPUP_INTO_BAND:g} point into the healthy band",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -193,13 +206,21 @@ class Device:
         return 0.0
 
     def decide_ml(self, hour_of_day: int, abs_hour: int) -> int:
-        if self.strategy == CONTROL:
-            return FIXED_SCHEDULE_ML if hour_of_day in FIXED_SCHEDULE_HOURS else 0
         b = self.band
-        if self.moisture < b["low"] and abs_hour - self.last_water_h >= TRIGGER_COOLDOWN_H:
-            target = (b["low"] + b["high"]) / 2
-            return int(min(TRIGGER_MAX_ML, (target - self.moisture) * ML_PER_PERCENT))
-        return 0
+        cooled = abs_hour - self.last_water_h >= TRIGGER_COOLDOWN_H
+        if self.strategy == "fixed_schedule":
+            return FIXED_SCHEDULE_ML if hour_of_day in FIXED_SCHEDULE_HOURS else 0
+        if self.strategy == "moisture_trigger":
+            if self.moisture < b["low"] and cooled:
+                target = (b["low"] + b["high"]) / 2
+                return int(min(TRIGGER_MAX_ML, (target - self.moisture) * ML_PER_PERCENT))
+            return 0
+        if self.strategy == "eco_trigger":
+            if self.moisture < b["wilt"] + ECO_MARGIN_ABOVE_WILT and cooled:
+                target = b["low"] + ECO_TOPUP_INTO_BAND
+                return int(min(TRIGGER_MAX_ML, (target - self.moisture) * ML_PER_PERCENT))
+            return 0
+        raise ValueError(f"unknown strategy {self.strategy}")
 
     def step(self, abs_hour: int, pumps_on: bool, backend) -> None:
         h = abs_hour % 24
@@ -347,6 +368,7 @@ def summarise(devices: list[Device], days: int, seed: int) -> dict:
 # Main
 # --------------------------------------------------------------------------- #
 def main() -> int:
+    global STRATEGY_FLAG, KILL_SWITCH_FLAG, CONTROL, TREATMENT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--devices", type=int, default=120, help="fleet size (default 120)")
     ap.add_argument("--days", type=int, default=7, help="simulated days (default 7)")
@@ -357,7 +379,20 @@ def main() -> int:
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "public" / "field-test" / "results.json"),
                     help="where to write results JSON (default: public/field-test/results.json)")
     ap.add_argument("--event-log", default=None, help="dry-run only: write events to this .jsonl file")
+    ap.add_argument("--flag", default=STRATEGY_FLAG, help="experiment flag (default irrigation_strategy)")
+    ap.add_argument("--kill-switch", default=KILL_SWITCH_FLAG, help="kill-switch flag (default pump_enabled)")
+    ap.add_argument("--control", default=CONTROL, choices=STRATEGIES, help="control strategy (flag's control value)")
+    ap.add_argument("--treatment", default=TREATMENT, choices=STRATEGIES, help="treatment strategy (variant value)")
+    ap.add_argument("--id-prefix", default="synk-core",
+                    help="device id prefix; use a new one per experiment so events don't mix")
     args = ap.parse_args()
+    STRATEGY_FLAG, KILL_SWITCH_FLAG = args.flag, args.kill_switch
+    CONTROL, TREATMENT = args.control, args.treatment
+    if CONTROL == TREATMENT:
+        ap.error("--control and --treatment must differ")
+    if args.flag != "irrigation_strategy" and "--out" not in sys.argv:
+        # Keep the website's results.json for the main experiment.
+        args.out = str(Path(__file__).resolve().parent / f"results-{args.flag}.json")
 
     server_key = os.environ.get("FLAGSMITH_SERVER_KEY")
     if args.dry_run:
@@ -374,7 +409,7 @@ def main() -> int:
     devices: list[Device] = []
     print(f"Booting {args.devices} Synk Core devices ({'dry run' if args.dry_run else 'live Flagsmith'})…")
     for i in range(args.devices):
-        did = f"synk-core-{i + 1:03d}"
+        did = f"{args.id_prefix}-{i + 1:03d}"
         traits = {"climate_zone": climates[i % 3], "crop": crops[(i // 3) % 3], "hardware_rev": "rev-b"}
         strategy, enrolled = backend.assign(did, traits)
         d = Device(did, traits["climate_zone"], traits["crop"], strategy, enrolled, random.Random(rng.random()))
@@ -415,13 +450,12 @@ def main() -> int:
         "seed": args.seed,
         "events_sent": backend.events,
         "flags": {"experiment": STRATEGY_FLAG, "kill_switch": KILL_SWITCH_FLAG},
-        "hypothesis": "Watering on a soil-moisture trigger uses less water than a fixed twice-daily "
-                      "schedule, without increasing plant stress.",
-        "control": {"key": CONTROL, "rule": f"{FIXED_SCHEDULE_ML} ml at {FIXED_SCHEDULE_HOURS[0]:02d}:00 and "
-                                            f"{FIXED_SCHEDULE_HOURS[1]:02d}:00 every day"},
-        "treatment": {"key": TREATMENT, "rule": "water only when moisture drops below the crop's healthy band, "
-                                                f"back to mid-band (max {TRIGGER_MAX_ML} ml, "
-                                                f"{TRIGGER_COOLDOWN_H} h cooldown)"},
+        "hypothesis": (f"{TREATMENT} uses less water than {CONTROL}, without increasing plant stress."
+                       if (CONTROL, TREATMENT) != ("fixed_schedule", "moisture_trigger") else
+                       "Watering on a soil-moisture trigger uses less water than a fixed twice-daily "
+                       "schedule, without increasing plant stress."),
+        "control": {"key": CONTROL, "rule": RULES[CONTROL]},
+        "treatment": {"key": TREATMENT, "rule": RULES[TREATMENT]},
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

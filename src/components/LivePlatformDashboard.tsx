@@ -15,6 +15,7 @@ import {
 import { IconBadge } from './IconBadge';
 import { SourceTag, SourceTagLegend } from './SourceTag';
 import { MoistureChart } from './MoistureChart';
+import { LiveDeviceCard } from './LiveDeviceCard';
 import { DEMO_DATA, DEMO_DECISION_ENTRIES } from '../data/demoFixtures';
 
 const TIMELINE_SNAPSHOTS = [
@@ -167,6 +168,12 @@ export const LivePlatformDashboard: React.FC = () => {
         <div className="mb-6">
           <SourceTagLegend />
         </div>
+
+        <div className="mb-8">
+          <LiveDeviceCard />
+        </div>
+
+        <p className="dm-11 uppercase text-muted-foreground mb-3">Replay a recorded day on the demo plot</p>
 
         <div className="rounded-[2rem] border border-border bg-card shadow-[0_40px_120px_-60px_hsl(var(--primary)/0.45)] overflow-hidden">
           {/* Top Bar */}

@@ -3,6 +3,7 @@ import { Droplets, ShieldCheck, Target, Power, FlaskConical, Cpu, Trophy, Waves 
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { SourceTag } from '../components/SourceTag';
+import { LiveDeviceCard } from '../components/LiveDeviceCard';
 
 // Shape of public/field-test/results.json, written by field-test/simulator.py
 interface VariantStats {
@@ -147,7 +148,7 @@ export const FieldTest: React.FC = () => {
           <span className="inline-flex h-2 w-2 rounded-full bg-primary animate-pulse" />
           <span className="dm-11 text-foreground">Simulated fleet</span>
           <span>·</span>
-          <span>Devices and weather are simulated; the experiment, flags and events run through Flagsmith.</span>
+          <span>120 devices and their weather are simulated; one real ESP32 Synk Core runs on the same flags. The experiment, flags and events run through Flagsmith.</span>
         </div>
       </PageHeader>
 
@@ -308,6 +309,9 @@ const ResultsView: React.FC<{ data: Results }> = ({ data }) => {
           </p>
         </div>
       </section>
+
+      {/* The real device on the same flags */}
+      <LiveDeviceCard title="Device #121: a real Synk Core on the same flags" showFieldTestLink={false} />
 
       {/* How Flagsmith is used */}
       <section className="rounded-3xl border border-border bg-card p-6 md:p-8">

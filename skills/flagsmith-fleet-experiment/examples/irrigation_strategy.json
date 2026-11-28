@@ -1,0 +1,16 @@
+{
+  "name": "Synk irrigation field test",
+  "flag": "irrigation_strategy",
+  "hypothesis": "Watering on a soil-moisture trigger uses less water than a fixed twice-daily schedule, without increasing plant stress.",
+  "control": "fixed_schedule",
+  "variants": [
+    { "key": "Variant_1", "value": "moisture_trigger", "percentage": 50 }
+  ],
+  "kill_switch": "pump_enabled",
+  "metrics": [
+    { "name": "Water delivered", "event": "water_delivered", "aggregation": "sum", "direction": "down", "role": "primary" },
+    { "name": "Plant stress hours", "event": "plant_stress_hour", "aggregation": "count", "direction": "down", "role": "guardrail" },
+    { "name": "Time in healthy band", "event": "in_target_day", "aggregation": "mean", "direction": "up", "role": "guardrail" },
+    { "name": "Runoff", "event": "runoff", "aggregation": "sum", "direction": "down", "role": "guardrail" }
+  ]
+}
