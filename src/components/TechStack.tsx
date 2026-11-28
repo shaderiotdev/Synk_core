@@ -9,6 +9,7 @@ import {
   KeyRound,
   WifiOff,
   Radio,
+  Flag,
 } from 'lucide-react';
 import { IconBadge } from './IconBadge';
 
@@ -36,6 +37,12 @@ const TECH_STACK = [
     role: 'Ambient air temperature and relative humidity sensing',
     status: 'Prototype',
     icon: Wind,
+  },
+  {
+    name: 'Flagsmith',
+    role: 'Feature flags pick the watering strategy, a kill switch stops every pump, and A/B experiments prove what saves water',
+    status: 'Working',
+    icon: Flag,
   },
   {
     name: 'Sensor Self-Check',

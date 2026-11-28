@@ -144,6 +144,12 @@ export const FieldTest: React.FC = () => {
         title="Does Synk really save water?"
         description="We split a fleet of Synk Core controllers into two groups with a Flagsmith experiment: one waters on a fixed timer, the other only when its soil sensor says the pot is getting dry. Then we let the data pick the winner."
       >
+        <p className="dm-11 text-foreground mb-3">
+          Synk's entry for Toggle Wars (WeMakeDevs × Flagsmith) ·{' '}
+          <a href="https://github.com/shaderiotdev/Synk_core" target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">
+            code on GitHub
+          </a>
+        </p>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="inline-flex h-2 w-2 rounded-full bg-primary animate-pulse" />
           <span className="dm-11 text-foreground">Simulated fleet</span>
