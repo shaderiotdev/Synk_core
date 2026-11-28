@@ -3,6 +3,7 @@ import { Home } from './pages/Home';
 import { Products } from './pages/Products';
 import { Platform } from './pages/Platform';
 import { Demo } from './pages/Demo';
+import { FieldTest } from './pages/FieldTest';
 import { Solutions } from './pages/Solutions';
 import { Technology } from './pages/Technology';
 import { About } from './pages/About';
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/products/starter-rev-b" element={<Navigate to="/#the-device" replace />} />
         <Route path="/platform" element={<Platform />} />
         <Route path="/demo" element={<Demo />} />
+        <Route path="/field-test" element={<FieldTest />} />
         <Route path="/solutions" element={<Solutions />} />
         <Route path="/technology" element={<Technology />} />
         <Route path="/about" element={<About />} />

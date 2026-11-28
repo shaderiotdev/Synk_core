@@ -1,0 +1,158 @@
+{
+  "variants": {
+    "fixed_schedule": {
+      "devices": 64,
+      "water_l_per_device_day": 0.9,
+      "stress_hours_per_device_day": 0.089,
+      "runoff_l_per_device_day": 0.172,
+      "time_in_target_pct": 43.0,
+      "total_water_l": 403.2,
+      "waterings": 896,
+      "blocked_waterings": 0
+    },
+    "moisture_trigger": {
+      "devices": 56,
+      "water_l_per_device_day": 0.663,
+      "stress_hours_per_device_day": 0.0,
+      "runoff_l_per_device_day": 0.0,
+      "time_in_target_pct": 98.8,
+      "total_water_l": 260.0,
+      "waterings": 520,
+      "blocked_waterings": 0
+    }
+  },
+  "comparison": {
+    "water_change_pct": -26.3,
+    "prob_treatment_uses_less_water": 1.0,
+    "prob_treatment_no_more_stress": 1.0,
+    "winner": "moisture_trigger"
+  },
+  "series": [
+    {
+      "day": 1,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.0,
+        "in_target_pct": 82.2
+      },
+      "moisture_trigger": {
+        "water_l": 0.509,
+        "stress_hours": 0.0,
+        "in_target_pct": 97.5
+      }
+    },
+    {
+      "day": 2,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.0,
+        "in_target_pct": 60.1
+      },
+      "moisture_trigger": {
+        "water_l": 0.661,
+        "stress_hours": 0.0,
+        "in_target_pct": 99.5
+      }
+    },
+    {
+      "day": 3,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.0,
+        "in_target_pct": 47.2
+      },
+      "moisture_trigger": {
+        "water_l": 0.652,
+        "stress_hours": 0.0,
+        "in_target_pct": 98.9
+      }
+    },
+    {
+      "day": 4,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.0,
+        "in_target_pct": 38.2
+      },
+      "moisture_trigger": {
+        "water_l": 0.741,
+        "stress_hours": 0.0,
+        "in_target_pct": 99.3
+      }
+    },
+    {
+      "day": 5,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.09,
+        "in_target_pct": 31.6
+      },
+      "moisture_trigger": {
+        "water_l": 0.705,
+        "stress_hours": 0.0,
+        "in_target_pct": 98.8
+      }
+    },
+    {
+      "day": 6,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.17,
+        "in_target_pct": 23.6
+      },
+      "moisture_trigger": {
+        "water_l": 0.688,
+        "stress_hours": 0.0,
+        "in_target_pct": 98.2
+      }
+    },
+    {
+      "day": 7,
+      "fixed_schedule": {
+        "water_l": 0.9,
+        "stress_hours": 0.36,
+        "in_target_pct": 18.1
+      },
+      "moisture_trigger": {
+        "water_l": 0.688,
+        "stress_hours": 0.0,
+        "in_target_pct": 99.2
+      }
+    }
+  ],
+  "water_by_climate": {
+    "hot_dry": {
+      "fixed_schedule": 0.9,
+      "moisture_trigger": 0.977
+    },
+    "temperate": {
+      "fixed_schedule": 0.9,
+      "moisture_trigger": 0.609
+    },
+    "humid": {
+      "fixed_schedule": 0.9,
+      "moisture_trigger": 0.311
+    }
+  },
+  "meta": {
+    "generated_at": "2026-11-28T07:22:36+00:00",
+    "mode": "dry_run",
+    "devices": 120,
+    "days": 7,
+    "seed": 42,
+    "events_sent": 2746,
+    "flags": {
+      "experiment": "irrigation_strategy",
+      "kill_switch": "pump_enabled"
+    },
+    "hypothesis": "Watering on a soil-moisture trigger uses less water than a fixed twice-daily schedule, without increasing plant stress.",
+    "control": {
+      "key": "fixed_schedule",
+      "rule": "450 ml at 06:00 and 18:00 every day"
+    },
+    "treatment": {
+      "key": "moisture_trigger",
+      "rule": "water only when moisture drops below the crop's healthy band, back to mid-band (max 500 ml, 3 h cooldown)"
+    }
+  }
+}

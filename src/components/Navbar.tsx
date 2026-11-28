@@ -120,6 +120,21 @@ export const Navbar: React.FC = () => {
                             Demo
                           </span>
                         </NavLink>
+                        <NavLink
+                          to="/field-test"
+                          className={({ isActive }) =>
+                            `px-3 py-1.5 dm-16 rounded-lg transition-colors flex items-center justify-between gap-2 ${
+                              isActive
+                                ? 'bg-primary/10 text-primary'
+                                : 'text-foreground hover:bg-muted'
+                            }`
+                          }
+                        >
+                          <span>Field test</span>
+                          <span className="dm-11 px-1.5 py-0.5 rounded bg-[#2E3D28] text-[#E8E9DF] uppercase">
+                            A/B
+                          </span>
+                        </NavLink>
                       </div>
                     </div>
                   </div>
@@ -181,6 +196,17 @@ export const Navbar: React.FC = () => {
                     <span>↳ See it run</span>
                     <span className="dm-11 px-1.5 py-0.5 rounded bg-[#A9B887] text-[#2E3D28] uppercase">
                       Demo
+                    </span>
+                  </Link>
+                )}
+                {link.to === '/platform' && (
+                  <Link
+                    to="/field-test"
+                    className="dm-16 flex items-center justify-between w-full text-left py-2 pl-4 pr-2 text-primary bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors"
+                  >
+                    <span>↳ Field test</span>
+                    <span className="dm-11 px-1.5 py-0.5 rounded bg-[#2E3D28] text-[#E8E9DF] uppercase">
+                      A/B
                     </span>
                   </Link>
                 )}
