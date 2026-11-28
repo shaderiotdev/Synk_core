@@ -1,28 +1,28 @@
 {
   "variants": {
     "fixed_schedule": {
-      "devices": 64,
+      "devices": 60,
       "water_l_per_device_day": 0.9,
-      "stress_hours_per_device_day": 0.089,
-      "runoff_l_per_device_day": 0.172,
-      "time_in_target_pct": 43.0,
-      "total_water_l": 403.2,
-      "waterings": 896,
+      "stress_hours_per_device_day": 0.293,
+      "runoff_l_per_device_day": 0.181,
+      "time_in_target_pct": 42.8,
+      "total_water_l": 378.0,
+      "waterings": 840,
       "blocked_waterings": 0
     },
     "moisture_trigger": {
-      "devices": 56,
-      "water_l_per_device_day": 0.663,
+      "devices": 60,
+      "water_l_per_device_day": 0.664,
       "stress_hours_per_device_day": 0.0,
       "runoff_l_per_device_day": 0.0,
-      "time_in_target_pct": 98.8,
-      "total_water_l": 260.0,
-      "waterings": 520,
-      "blocked_waterings": 0
+      "time_in_target_pct": 99.8,
+      "total_water_l": 279.0,
+      "waterings": 558,
+      "blocked_waterings": 4
     }
   },
   "comparison": {
-    "water_change_pct": -26.3,
+    "water_change_pct": -26.2,
     "prob_treatment_uses_less_water": 1.0,
     "prob_treatment_no_more_stress": 1.0,
     "winner": "moisture_trigger"
@@ -33,12 +33,12 @@
       "fixed_schedule": {
         "water_l": 0.9,
         "stress_hours": 0.0,
-        "in_target_pct": 82.2
+        "in_target_pct": 77.8
       },
       "moisture_trigger": {
-        "water_l": 0.509,
+        "water_l": 0.417,
         "stress_hours": 0.0,
-        "in_target_pct": 97.5
+        "in_target_pct": 99.6
       }
     },
     {
@@ -46,101 +46,101 @@
       "fixed_schedule": {
         "water_l": 0.9,
         "stress_hours": 0.0,
-        "in_target_pct": 60.1
+        "in_target_pct": 59.2
       },
       "moisture_trigger": {
-        "water_l": 0.661,
+        "water_l": 0.658,
         "stress_hours": 0.0,
-        "in_target_pct": 99.5
+        "in_target_pct": 99.7
       }
     },
     {
       "day": 3,
       "fixed_schedule": {
         "water_l": 0.9,
-        "stress_hours": 0.0,
-        "in_target_pct": 47.2
+        "stress_hours": 0.02,
+        "in_target_pct": 45.2
       },
       "moisture_trigger": {
-        "water_l": 0.652,
+        "water_l": 0.683,
         "stress_hours": 0.0,
-        "in_target_pct": 98.9
+        "in_target_pct": 100.0
       }
     },
     {
       "day": 4,
       "fixed_schedule": {
         "water_l": 0.9,
-        "stress_hours": 0.0,
-        "in_target_pct": 38.2
+        "stress_hours": 0.15,
+        "in_target_pct": 36.0
       },
       "moisture_trigger": {
-        "water_l": 0.741,
+        "water_l": 0.742,
         "stress_hours": 0.0,
-        "in_target_pct": 99.3
+        "in_target_pct": 99.4
       }
     },
     {
       "day": 5,
       "fixed_schedule": {
         "water_l": 0.9,
-        "stress_hours": 0.09,
-        "in_target_pct": 31.6
+        "stress_hours": 0.25,
+        "in_target_pct": 32.2
       },
       "moisture_trigger": {
-        "water_l": 0.705,
+        "water_l": 0.692,
         "stress_hours": 0.0,
-        "in_target_pct": 98.8
+        "in_target_pct": 100.0
       }
     },
     {
       "day": 6,
       "fixed_schedule": {
         "water_l": 0.9,
-        "stress_hours": 0.17,
-        "in_target_pct": 23.6
+        "stress_hours": 0.5,
+        "in_target_pct": 26.9
       },
       "moisture_trigger": {
-        "water_l": 0.688,
+        "water_l": 0.733,
         "stress_hours": 0.0,
-        "in_target_pct": 98.2
+        "in_target_pct": 100.0
       }
     },
     {
       "day": 7,
       "fixed_schedule": {
         "water_l": 0.9,
-        "stress_hours": 0.36,
-        "in_target_pct": 18.1
+        "stress_hours": 1.13,
+        "in_target_pct": 22.2
       },
       "moisture_trigger": {
-        "water_l": 0.688,
+        "water_l": 0.725,
         "stress_hours": 0.0,
-        "in_target_pct": 99.2
+        "in_target_pct": 100.0
       }
     }
   ],
   "water_by_climate": {
     "hot_dry": {
       "fixed_schedule": 0.9,
-      "moisture_trigger": 0.977
+      "moisture_trigger": 0.969
     },
     "temperate": {
       "fixed_schedule": 0.9,
-      "moisture_trigger": 0.609
+      "moisture_trigger": 0.595
     },
     "humid": {
       "fixed_schedule": 0.9,
-      "moisture_trigger": 0.311
+      "moisture_trigger": 0.317
     }
   },
   "meta": {
-    "generated_at": "2026-11-28T07:22:36+00:00",
-    "mode": "dry_run",
+    "generated_at": "2026-11-28T09:14:53+00:00",
+    "mode": "live",
     "devices": 120,
     "days": 7,
     "seed": 42,
-    "events_sent": 2746,
+    "events_sent": 2793,
     "flags": {
       "experiment": "irrigation_strategy",
       "kill_switch": "pump_enabled"
