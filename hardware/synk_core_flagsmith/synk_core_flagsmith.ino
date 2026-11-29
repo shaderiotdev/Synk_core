@@ -45,26 +45,26 @@ const int PIN_RAIN     = 27;   // rain sensor DO (LOW = wet on most modules)
 const int PIN_ONEWIRE  = 4;    // DS18B20 data (internal pull-up; a 4.7k to 3.3V is more reliable)
 const int PIN_SDA      = 21;   // AHT10 (default I2C pins)
 const int PIN_SCL      = 22;
-const int PIN_RELAY    = 26;   // relay IN
+const int PIN_RELAY    = 26;   // relay IN, through 3 diodes in series (stripes toward D26)
 const int PIN_LED      = 25;   // WS2812 status LED, DI pin
 // Optional parts: set true only if they are wired.
 const bool HAS_RAIN_SENSOR = false;
 const bool HAS_AHT10       = false;
-const bool RELAY_ACTIVE_LOW = true;   // most blue relay modules switch ON when IN is LOW
 const bool RAIN_ACTIVE_LOW  = true;
 
 // Calibration: print raw values (see Serial) with the probe in dry air and in a cup of water
-const int MOISTURE_RAW_DRY = 3300;
-const int MOISTURE_RAW_WET = 1400;
+const int MOISTURE_RAW_DRY = 2500;   // your probe in dry air on 5V (~2450-2510)
+const int MOISTURE_RAW_WET = 1100;   // provisional: re-measure with the tip in water
 const float PUMP_ML_PER_SEC = 25.0;   // time how long your pump takes to fill 100 ml
 
 // Demo timing (minutes, not hours, so it shows on camera)
 const float LOW_PCT = 35.0, HIGH_PCT = 55.0, WILT_PCT = 20.0;
+const float STOP_PCT = 45.0;   // moisture_trigger: start below LOW_PCT, stop at STOP_PCT
 const unsigned long POLL_MS         = 2000;
 const unsigned long FIXED_PERIOD_MS = 60000;
 const unsigned long FIXED_RUN_MS    = 6000;   // long enough to flip the kill switch mid-run
-const unsigned long MAX_RUN_MS      = 8000;   // hard safety cap per watering
-const unsigned long COOLDOWN_MS     = 20000;
+const unsigned long MAX_RUN_MS      = 15000;  // hard safety cap per watering run
+const unsigned long COOLDOWN_MS     = 5000;   // pause after a run before re-checking
 
 const char* FLAGS_URL  = "https://edge.api.flagsmith.com/api/v1/identities/";
 const char* EVENTS_URL = "https://events.api.flagsmith.com/v1/events";
@@ -86,8 +86,10 @@ long waterTotalMl = 0;   // shown on the website as "water since power-on"
 String lastStrategy = "";
 
 // ----------------------------------------------------------------- helpers
+// Relay board: LOW on IN = ON, HIGH = OFF. Its 5V input leaks at the ESP32's 3.3V "high",
+// so 3 diodes in series on the IN wire (stripes toward D26) block the leak.
 void setRelay(bool on) {
-  digitalWrite(PIN_RELAY, (on ^ RELAY_ACTIVE_LOW) ? HIGH : LOW);
+  digitalWrite(PIN_RELAY, on ? LOW : HIGH);
 }
 
 void setLed(uint8_t red, uint8_t green, uint8_t blue) {
@@ -133,7 +135,9 @@ void connectWifi() {
 }
 
 void readSensors() {
-  r.raw = analogRead(PIN_MOISTURE);
+  long sum = 0;
+  for (int i = 0; i < 16; i++) { sum += analogRead(PIN_MOISTURE); delayMicroseconds(200); }
+  r.raw = sum / 16;  // average of 16 samples: steadier reading
   r.moisture = constrain(100.0 * (MOISTURE_RAW_DRY - r.raw) / (MOISTURE_RAW_DRY - MOISTURE_RAW_WET), 0.0, 100.0);
   ds18b20.requestTemperatures();
   r.soilC = ds18b20.getTempCByIndex(0);
@@ -249,22 +253,27 @@ void stopPump(const char* why) {
   sendEvent("water_delivered", String(ml));
 }
 
+// Called every poll (2 s). Starts and stops the pump from the soil reading.
 void decideWatering() {
-  if (pumping) return;
   unsigned long now = millis();
-  bool cooled = now - lastWaterAt > COOLDOWN_MS || lastWaterAt == 0;
-  float target = (LOW_PCT + HIGH_PCT) / 2;
+  bool cooled = lastWaterAt == 0 || now - lastWaterAt > COOLDOWN_MS;
+
   if (f.strategy == "fixed_schedule") {
-    if (now - lastFixedAt >= FIXED_PERIOD_MS || lastFixedAt == 0) {
+    // The wasteful timer: ignores the soil completely.
+    if (!pumping && (lastFixedAt == 0 || now - lastFixedAt >= FIXED_PERIOD_MS)) {
       lastFixedAt = now;
-      startPump(FIXED_RUN_MS, "fixed schedule");
+      startPump(FIXED_RUN_MS, "fixed schedule (ignores soil)");
     }
-  } else if (f.strategy == "eco_trigger") {
-    if (r.moisture < WILT_PCT + 2 && !r.raining && cooled)
-      startPump((unsigned long)((LOW_PCT + 1 - r.moisture) * 100), "eco: nearly wilting");
-  } else {  // moisture_trigger (also the safe default)
-    if (r.moisture < LOW_PCT && !r.raining && cooled)
-      startPump((unsigned long)((target - r.moisture) * 100), "soil dry");
+    return;
+  }
+
+  float startBelow = LOW_PCT, stopAt = STOP_PCT;           // moisture_trigger (default)
+  if (f.strategy == "eco_trigger") { startBelow = WILT_PCT + 2; stopAt = LOW_PCT + 1; }
+
+  if (pumping) {
+    if (r.moisture >= stopAt) stopPump("soil is wet enough");
+  } else if (r.moisture < startBelow && !r.raining && cooled) {
+    startPump(MAX_RUN_MS, "soil is dry");                   // runs until wet, or the safety cap
   }
 }
 
@@ -274,10 +283,11 @@ void showStatus() {
   else if (pumping)          setLed(0, 0, 255);     // blue: watering
   else if (r.raining)        setLed(255, 140, 0);   // amber: rain detected
   else                       setLed(0, 200, 0);     // green: ready
-  Serial.printf("[%s] strategy=%s%s kill_switch=%s moisture=%.0f%% (raw %d) soil=%.1fC pump=%s",
+  const char* soilState = r.moisture < LOW_PCT ? "DRY" : (r.moisture >= STOP_PCT ? "WET" : "OK");
+  Serial.printf("[%s] strategy=%s%s kill_switch=%s moisture=%.0f%% %s (raw %d) soil=%.1fC pump=%s",
                 f.ok ? "online" : "OFFLINE", f.strategy.c_str(),
                 f.inExperiment ? (" (experiment, variant " + f.variant + ")").c_str() : "",
-                f.pumpEnabled ? "ON" : "OFF", r.moisture, r.raw, r.soilC, pumping ? "RUNNING" : "off");
+                f.pumpEnabled ? "ON" : "OFF", r.moisture, soilState, r.raw, r.soilC, pumping ? "RUNNING" : "off");
   if (HAS_AHT10) Serial.printf(" air=%.1fC hum=%.0f%%", r.airC, r.humidity);
   if (HAS_RAIN_SENSOR) Serial.printf(" rain=%s", r.raining ? "yes" : "no");
   Serial.println();
@@ -290,7 +300,7 @@ void setup() {
   setRelay(false);  // pump off before anything else
   pinMode(PIN_RAIN, INPUT_PULLUP);
   led.begin();
-  led.setBrightness(80);  // bright enough for camera, not blinding
+  led.setBrightness(30);  // visible on camera, low current (avoids brownout resets)
   setLed(160, 0, 160);
   analogReadResolution(12);
   pinMode(PIN_ONEWIRE, INPUT_PULLUP);  // no external resistor on our board

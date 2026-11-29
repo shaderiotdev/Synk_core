@@ -82,7 +82,7 @@ Most small growers water on a fixed timer. A timer is one setting for every pot,
 2. Set up a new **"eco watering"** test (`watering_mode`: `moisture_trigger` vs `eco_trigger`), this time with guardrails, and started it after approval.
 3. Eco saved ~15% water but cut **time in the healthy band by ~80%** (95% CI −84% to −76%). The agent **paused the test by itself**, noticed that pausing left eco devices under-watering, recommended keeping control, and rolled back only after the human said yes.
 
-Token count for the demo run: _add from `/cost`_.
+Token use for the agent run (Claude Code, Opus 5.5): about **2.15M tokens** (2.1M cache read, 44.8K cache write, 7K output, 56 input), **\$1.01**, 98% cache hit. ([screenshot](docs/token-usage.png))
 
 ## Run it yourself
 
@@ -113,7 +113,7 @@ Then ask the agent: *"Use the flagsmith-fleet-experiment skill to set up and run
 
 ### 4. Real device (ESP32)
 
-![Wiring diagram](hardware/wiring.svg)
+![Synk Core block diagram](hardware/block-diagram.png)
 
 Wiring, libraries and calibration: [`hardware/README.md`](hardware/README.md). Set Wi-Fi and the environment's client-side key, flash, and the device appears in Flagsmith as `synk-core-real-01`.
 
@@ -132,5 +132,5 @@ Open `/field-test`.
 ## Screenshots
 | | |
 |---|---|
-| ![Experiment results](docs/experiment-results.png) | ![Eco guardrail breach](docs/eco-guardrail.png) |
+| ![Experiment results](docs/experiment-results.png) | ![Eco test: Flagsmith says eco wins on water, but Control was kept because the guardrail failed](docs/eco-guardrail.png) |
 | ![Agent pauses the test](docs/agent-pause.png) | ![Real Synk Core](docs/hardware.jpg) |
