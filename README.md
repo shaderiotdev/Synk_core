@@ -8,7 +8,7 @@ Most small growers water on a fixed timer. A timer is one setting for every pot,
 
 **Answer from Flagsmith Experimentation: yes. 25.0% less water (95% credible interval −33.1% to −16.9%), >99% chance to be best, 60 devices per arm.**
 
-- 🎬 Demo video: _add YouTube link_
+- 🎬 Demo video: https://youtu.be/fwKkl7gLtrI
 - 🌐 Live results page: https://synkcore.in/field-test
 - 🧠 Agent Skill: [`skills/flagsmith-fleet-experiment`](skills/flagsmith-fleet-experiment/SKILL.md)
 - 🔌 Real device firmware: [`hardware/`](hardware/README.md)
